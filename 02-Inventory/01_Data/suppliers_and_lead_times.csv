@@ -1,0 +1,25 @@
+supplier_id,supplier_name,sku_id,location_id,route,historical_lead_time_avg_days,historical_lead_time_std_days,promised_lead_time_days,lead_time_variability_pct,reliability_pct,observations_total,disruption_events,partial_deliveries,provenance_tag
+PLT-SHP,Shekhupura Plant (Nestlé Internal),FV-MG-200,DC-KHI,Shekhupura → Karachi DC,3.96,0.97,4.0,24.5,68.5,54,0,8,DERIVED from SYNTHETIC replenishment history
+PLT-SHP,Shekhupura Plant (Nestlé Internal),FV-MG-200,DC-LHR,Shekhupura → Lahore DC,1.51,0.8,1.5,53.0,98.1,53,1,4,DERIVED from SYNTHETIC replenishment history
+PLT-SHP,Shekhupura Plant (Nestlé Internal),FV-MG-200,DC-ISB,Shekhupura → Islamabad DC,2.41,0.57,2.5,23.6,55.6,54,0,7,DERIVED from SYNTHETIC replenishment history
+PLT-SHP,Shekhupura Plant (Nestlé Internal),FV-MG-200,DC-FSD,Shekhupura → Faisalabad DC,1.57,0.6,1.5,38.2,98.1,54,1,8,DERIVED from SYNTHETIC replenishment history
+PLT-SHP,Shekhupura Plant (Nestlé Internal),FV-MG-200,DC-MUL,Shekhupura → Multan DC,2.5,0.54,2.5,21.6,48.1,54,0,5,DERIVED from SYNTHETIC replenishment history
+PLT-SHP,Shekhupura Plant (Nestlé Internal),FV-MG-200,DC-PES,Shekhupura → Peshawar DC,4.04,0.91,4.0,22.6,72.2,54,0,5,DERIVED from SYNTHETIC replenishment history
+PLT-SHP,Shekhupura Plant (Nestlé Internal),FV-MG-200,DC-HYD,Shekhupura → Hyderabad DC,2.94,0.66,3.0,22.3,85.2,54,0,8,DERIVED from SYNTHETIC replenishment history
+PLT-SHP,Shekhupura Plant (Nestlé Internal),FV-MG-200,DC-QTA,Shekhupura → Quetta DC,4.64,1.34,5.0,28.9,78.2,55,0,4,DERIVED from SYNTHETIC replenishment history
+PLT-SHP,Shekhupura Plant (Nestlé Internal),FV-AP-200,DC-KHI,Shekhupura → Karachi DC,4.12,0.86,4.0,20.8,71.2,52,1,6,DERIVED from SYNTHETIC replenishment history
+PLT-SHP,Shekhupura Plant (Nestlé Internal),FV-AP-200,DC-LHR,Shekhupura → Lahore DC,1.39,0.68,1.5,49.3,98.1,54,1,5,DERIVED from SYNTHETIC replenishment history
+PLT-SHP,Shekhupura Plant (Nestlé Internal),FV-AP-200,DC-ISB,Shekhupura → Islamabad DC,2.7,0.69,2.5,25.5,37.0,54,1,5,DERIVED from SYNTHETIC replenishment history
+PLT-SHP,Shekhupura Plant (Nestlé Internal),FV-AP-200,DC-FSD,Shekhupura → Faisalabad DC,1.64,0.49,1.5,29.7,100.0,55,0,10,DERIVED from SYNTHETIC replenishment history
+PLT-SHP,Shekhupura Plant (Nestlé Internal),FV-AP-200,DC-MUL,Shekhupura → Multan DC,2.67,0.84,2.5,31.4,41.8,55,1,8,DERIVED from SYNTHETIC replenishment history
+PLT-SHP,Shekhupura Plant (Nestlé Internal),FV-AP-200,DC-PES,Shekhupura → Peshawar DC,3.83,0.82,4.0,21.4,81.5,54,0,9,DERIVED from SYNTHETIC replenishment history
+PLT-SHP,Shekhupura Plant (Nestlé Internal),FV-AP-200,DC-HYD,Shekhupura → Hyderabad DC,2.93,0.54,3.0,18.4,89.1,55,0,9,DERIVED from SYNTHETIC replenishment history
+PLT-SHP,Shekhupura Plant (Nestlé Internal),FV-AP-200,DC-QTA,Shekhupura → Quetta DC,5.02,1.33,5.0,26.5,63.3,49,0,4,DERIVED from SYNTHETIC replenishment history
+PLT-SHP,Shekhupura Plant (Nestlé Internal),FV-GR-200,DC-KHI,Shekhupura → Karachi DC,3.83,0.92,4.0,24.1,84.6,52,1,7,DERIVED from SYNTHETIC replenishment history
+PLT-SHP,Shekhupura Plant (Nestlé Internal),FV-GR-200,DC-LHR,Shekhupura → Lahore DC,1.4,0.5,1.5,35.3,100.0,52,0,4,DERIVED from SYNTHETIC replenishment history
+PLT-SHP,Shekhupura Plant (Nestlé Internal),FV-GR-200,DC-ISB,Shekhupura → Islamabad DC,2.53,0.54,2.5,21.4,49.1,53,0,4,DERIVED from SYNTHETIC replenishment history
+PLT-SHP,Shekhupura Plant (Nestlé Internal),FV-GR-200,DC-FSD,Shekhupura → Faisalabad DC,1.62,0.49,1.5,30.4,100.0,52,0,5,DERIVED from SYNTHETIC replenishment history
+PLT-SHP,Shekhupura Plant (Nestlé Internal),FV-GR-200,DC-MUL,Shekhupura → Multan DC,2.62,0.6,2.5,22.7,35.8,53,0,7,DERIVED from SYNTHETIC replenishment history
+PLT-SHP,Shekhupura Plant (Nestlé Internal),FV-GR-200,DC-PES,Shekhupura → Peshawar DC,4.02,0.93,4.0,23.1,78.3,46,1,4,DERIVED from SYNTHETIC replenishment history
+PLT-SHP,Shekhupura Plant (Nestlé Internal),FV-GR-200,DC-HYD,Shekhupura → Hyderabad DC,2.98,0.64,3.0,21.4,81.4,43,1,2,DERIVED from SYNTHETIC replenishment history
+PLT-SHP,Shekhupura Plant (Nestlé Internal),FV-GR-200,DC-QTA,Shekhupura → Quetta DC,4.92,1.26,5.0,25.6,61.5,26,0,3,DERIVED from SYNTHETIC replenishment history

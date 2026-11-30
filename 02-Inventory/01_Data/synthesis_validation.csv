@@ -1,0 +1,13 @@
+check,status,detail
+"V1 — demand_daily rows ≥ 25,000",PASS,"26,304 rows ✓"
+V2 — No negative closing stock,PASS,All closing_stock_cartons ≥ 0 ✓
+V3 — Stock flow identity: closing = opening + receipts + returns − issues + adj,PASS,"Identity holds for all 26,304 rows ✓"
+V4 — fulfilled_demand ≤ gross_demand,PASS,No over-fulfillment ✓
+V5 — lost_sales = gross_demand − fulfilled_demand,PASS,Identity holds ✓
+V6 — Fill rate FV-MG-200 in 90–99 %,WARN,99.0 % — outside 90–99 % range
+V6 — Fill rate FV-AP-200 in 90–99 %,PASS,98.9 % ✓
+V6 — Fill rate FV-GR-200 in 90–99 %,WARN,99.6 % — outside 90–99 % range
+V7 — Date range 2024-01-01 → 2026-12-31,PASS,2024-01-01 to 2026-12-31 ✓
+V8 — All 24 SKU-location pairs present,PASS,24 pairs ✓
+V9 — No duplicate date-SKU-location rows,PASS,No duplicates ✓
+"V10 — Replenishment orders in range 400–1,500",PASS,1241 orders ✓
