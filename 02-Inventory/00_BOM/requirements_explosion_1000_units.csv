@@ -1,0 +1,12 @@
+component_id,component_name,component_type,component_uom,ordering_uom,net_requirement,gross_requirement,net_in_ordering_uom,gross_in_ordering_uom,ordering_qty_practical,unit_cost_PKR,direct_material_cost_PKR,criticality,sourcing_type
+RM-001,Treated Water,Direct Material – Liquid,ml,L,153800.0,158556.701031,153.8,158.556701,158.5567,2.5,396.39,LOW,Utility/Internal
+RM-002,Granulated Sugar,Direct Material – Solid,g,kg,21000.0,21649.484536,21.0,21.649485,21.6495,125.0,2706.19,MEDIUM,Local Purchase
+RM-003,Mango Pulp / Concentrate,Direct Material – Pulp,g,kg,24000.0,24742.268041,24.0,24.742268,24.7423,480.0,11876.29,HIGH,Local / Import
+RM-004,Citric Acid (Anhydrous),Direct Material – Chemical,g,kg,380.0,391.752577,0.38,0.391753,0.3918,360.0,141.03,HIGH,Import
+RM-005,Ascorbic Acid (Vitamin C),Direct Material – Chemical,g,kg,38.0,39.175258,0.038,0.039175,0.0392,1100.0,43.09,HIGH,Import
+RM-006,Permitted Mango Flavour,Direct Material – Flavour,g,kg,80.0,82.474227,0.08,0.082474,0.0825,1800.0,148.45,HIGH,Import (sole-source)
+RM-007,Beta-Carotene Colour,Direct Material – Colour,g,kg,4.8,4.948454,0.0048,0.004948,0.0049,4500.0,22.27,MEDIUM,Import
+PK-001,Tetra Pak 200 ml Sleeve,Primary Packaging,unit,unit,1000.0,1005.025126,1000.0,1005.025126,1006.0,10.0,10050.25,CRITICAL,Single-source (Tetra Pak Pakistan)
+PK-002,Polypropylene Straw (110 mm),Primary Packaging,unit,unit,1000.0,1000.0,1000.0,1000.0,1000.0,0.8,800.0,LOW,Local Purchase
+PK-003,Shipper Carton (27-pack),Secondary Packaging,unit,unit,37.037,37.037,37.037,37.037,38.0,160.0,5925.92,LOW,Local Purchase
+PK-004,PE Shrink Film,Secondary Packaging,kg,kg,2.0,2.0,2.0,2.0,2.0,400.0,800.0,LOW,Local Purchase

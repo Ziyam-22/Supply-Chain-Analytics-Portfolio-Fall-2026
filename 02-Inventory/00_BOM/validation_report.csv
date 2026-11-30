@@ -1,0 +1,11 @@
+check,status,detail
+V1 — FK: bom_lines.component_id → material_master,PASS,All component IDs found in material_master ✓
+V2 — No zero or negative quantities,PASS,All quantity_per_parent > 0 ✓
+V3 — No circular BOM (parent ≠ component),PASS,No circular links detected ✓
+"V4 — Yield pct in range (0, 100]",PASS,All scrap_yield_percent values valid ✓
+V5 — gross_usage >= quantity_per_parent,PASS,Gross ≥ Net for all BOM lines ✓
+V6 — Cost per carton in PKR 25–45 (actual: PKR 32.91),PASS,PKR 32.91 per carton — within expected range ✓
+V7 — Ingredient % sum ≈ 100 % (actual: 99.6514 %),PASS,Sum = 99.6514 % — acceptable ✓
+V8 — FK: bom_lines.bom_id → bom_header.bom_id,PASS,bom_id reference valid ✓
+V9 — FK: routing.equipment_id → equipment_master,PASS,All equipment IDs valid ✓
+V10 — Supplier covers all sourced components,PASS,All sourced components mapped to a supplier ✓
