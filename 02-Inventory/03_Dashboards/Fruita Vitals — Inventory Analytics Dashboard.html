@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fruita Vitals — Inventory Analytics</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+<style>
+:root {
+  --bg:       #0C1A27;
+  --panel:    #132033;
+  --panel2:   #1A2D42;
+  --border:   #1E3550;
+  --txt:      #E2EAF4;
+  --mute:     #7A99B8;
+  --amber:    #F0A020;
+  --amber-d:  #C8841A;
+  --blue:     #3B8FE0;
+  --green:    #22C55E;
+  --red:      #EF4444;
+  --yellow:   #FBBF24;
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: light) {
+  :root {
+    --bg:    #F0F5FA;
+    --panel: #FFFFFF;
+    --panel2:#EBF2FA;
+    --border:#CDE0F0;
+    --txt:   #0C1A27;
+    --mute:  #5A7A99;
+    color-scheme: light;
+  }
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--txt);min-height:100vh;font-size:14px}
+/* ── Header ── */
+header{display:flex;align-items:center;gap:16px;padding:14px 24px;background:var(--panel);border-bottom:1px solid var(--border);flex-wrap:wrap;position:sticky;top:0;z-index:100}
+.brand{display:flex;align-items:center;gap:10px}
+.brand-dot{width:28px;height:28px;border-radius:50%;background:var(--amber);display:grid;place-items:center;font-size:12px;font-weight:700;color:#000}
+.brand-name{font-size:15px;font-weight:600;letter-spacing:-0.3px}
+.brand-sub{font-size:11px;color:var(--mute);margin-top:1px}
+nav.tabs{display:flex;gap:4px;margin-left:auto}
+.tab-btn{padding:7px 18px;border-radius:6px;border:1px solid var(--border);background:transparent;color:var(--mute);cursor:pointer;font-size:13px;font-weight:500;font-family:'Inter',sans-serif;transition:all .18s}
+.tab-btn:hover{color:var(--txt);border-color:var(--amber)}
+.tab-btn.active{background:var(--amber);color:#000;border-color:var(--amber);font-weight:600}
+.watermark{font-size:10px;color:var(--mute);text-align:right;width:100%;padding-top:4px;border-top:1px solid var(--border);margin-top:6px;line-height:1.5}
+/* ── Main ── */
+main{padding:20px 24px;max-width:1300px;margin:0 auto}
+.tab-pane{display:none}
+.tab-pane.active{display:block}
+/* ── KPI strip ── */
+.kpi-row{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:20px}
+.kpi-card{background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:16px;position:relative;overflow:hidden}
+.kpi-card::before{content:'';position:absolute;top:0;left:0;width:3px;height:100%;background:var(--amber)}
+.kpi-card.red::before{background:var(--red)}
+.kpi-card.green::before{background:var(--green)}
+.kpi-card.blue::before{background:var(--blue)}
+.kpi-label{font-size:11px;color:var(--mute);font-weight:500;margin-bottom:6px;text-transform:none}
+.kpi-value{font-size:28px;font-weight:700;line-height:1;letter-spacing:-1px}
+.kpi-sub{font-size:11px;color:var(--mute);margin-top:5px}
+.kpi-badge{display:inline-block;padding:2px 8px;border-radius:4px;font-size:10px;font-weight:600;margin-top:6px}
+.badge-red{background:rgba(239,68,68,.15);color:var(--red)}
+.badge-amber{background:rgba(240,160,32,.15);color:var(--amber)}
+.badge-green{background:rgba(34,197,94,.15);color:var(--green)}
+/* ── Grid ── */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
+.grid3{display:grid;grid-template-columns:2fr 1fr;gap:16px;margin-bottom:16px}
+/* ── Chart card ── */
+.chart-card{background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:18px}
+.chart-title{font-size:13px;font-weight:600;margin-bottom:4px}
+.chart-sub{font-size:11px;color:var(--mute);margin-bottom:14px}
+.chart-wrap{position:relative;height:220px}
+.chart-wrap.tall{height:280px}
+.chart-wrap.sm{height:160px}
+/* ── Table ── */
+.tbl-card{background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:18px;margin-bottom:16px;overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:12px}
+th{text-align:left;padding:8px 10px;font-weight:600;font-size:11px;color:var(--mute);border-bottom:1px solid var(--border)}
+td{padding:8px 10px;border-bottom:1px solid rgba(30,53,80,.4)}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:var(--panel2)}
+.risk-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px}
+.r-crit{background:var(--red)}
+.r-watch{background:var(--yellow)}
+.r-ok{background:var(--green)}
+.class-badge{padding:2px 7px;border-radius:4px;font-size:10px;font-weight:700}
+.ay{background:rgba(240,160,32,.18);color:var(--amber)}
+.by{background:rgba(59,143,224,.18);color:var(--blue)}
+.cy{background:rgba(34,197,94,.18);color:var(--green)}
+.cz{background:rgba(239,68,68,.18);color:var(--red)}
+/* ── Insight box ── */
+.insight{background:linear-gradient(135deg,rgba(240,160,32,.08),rgba(240,160,32,.03));border:1px solid rgba(240,160,32,.25);border-radius:10px;padding:16px 20px;margin-top:16px}
+.insight-label{font-size:10px;font-weight:700;color:var(--amber);letter-spacing:.5px;margin-bottom:8px}
+.insight p{font-size:13px;line-height:1.65;color:var(--txt)}
+.insight .rec{margin-top:10px;padding-top:10px;border-top:1px solid rgba(240,160,32,.2);font-size:12px;color:var(--mute)}
+.insight .rec strong{color:var(--amber)}
+/* ── Slicer ── */
+.slicer-row{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap;align-items:center}
+.slicer-label{font-size:11px;color:var(--mute);font-weight:500}
+.slicer-btn{padding:4px 12px;border-radius:5px;border:1px solid var(--border);background:transparent;color:var(--mute);cursor:pointer;font-size:11px;font-weight:500;font-family:'Inter',sans-serif}
+.slicer-btn.active{background:var(--panel2);color:var(--txt);border-color:var(--blue)}
+select.slicer-sel{padding:4px 10px;border-radius:5px;border:1px solid var(--border);background:var(--panel);color:var(--txt);font-size:11px;font-family:'Inter',sans-serif;cursor:pointer}
+/* ── Responsive ── */
+@media(max-width:700px){.kpi-row{grid-template-columns:1fr 1fr}.grid2,.grid3{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <div class="brand-dot">FV</div>
+    <div>
+      <div class="brand-name">Fruita Vitals Inventory Analytics</div>
+      <div class="brand-sub">Nestlé Pakistan (PSX: NESTLE) · 3 SKU · 8 DC · 36-month dataset</div>
+    </div>
+  </div>
+  <nav class="tabs">
+    <button class="tab-btn active" data-tab="im" onclick="switchTab('im')">Inventory Manager</button>
+    <button class="tab-btn" data-tab="coo" onclick="switchTab('coo')">COO</button>
+    <button class="tab-btn" data-tab="ceo" onclick="switchTab('ceo')">CEO</button>
+  </nav>
+  <div class="watermark">Illustrative model built from public information and synthetic data. Not company internal data. &nbsp;|&nbsp; MGT-353 Portfolio Milestone 2 · IBA Karachi</div>
+</header>
+
+<main>
+
+<!-- ═══════════════════════════════════════════════════════
+     TAB 1 — INVENTORY MANAGER
+════════════════════════════════════════════════════════ -->
+<section id="pane-im" class="tab-pane active">
+  <div class="kpi-row">
+    <div class="kpi-card red">
+      <div class="kpi-label">Critical pairs (fill &lt; 98%)</div>
+      <div class="kpi-value" style="color:var(--red)">2</div>
+      <div class="kpi-sub">KHI Mango &amp; KHI Apple</div>
+      <span class="kpi-badge badge-red">Immediate action</span>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Pairs below optimal ROP</div>
+      <div class="kpi-value" style="color:var(--amber)">6</div>
+      <div class="kpi-sub">of 24 SKU-location pairs</div>
+      <span class="kpi-badge badge-amber">Safety stock gap</span>
+    </div>
+    <div class="kpi-card green">
+      <div class="kpi-label">Network fill rate (36 mo.)</div>
+      <div class="kpi-value" style="color:var(--green)">99.1%</div>
+      <div class="kpi-sub">vs 99.5% at 95% SL target</div>
+      <span class="kpi-badge badge-amber">0.4 pp below target</span>
+    </div>
+    <div class="kpi-card blue">
+      <div class="kpi-label">High-variability (CZ) items</div>
+      <div class="kpi-value" style="color:var(--blue)">3</div>
+      <div class="kpi-sub">Grape at QTA, HYD, PES</div>
+      <span class="kpi-badge badge-amber">Intermittent demand</span>
+    </div>
+  </div>
+
+  <div class="slicer-row">
+    <span class="slicer-label">Filter risk:</span>
+    <button class="slicer-btn active" onclick="filterIM('all',this)">All 24 pairs</button>
+    <button class="slicer-btn" onclick="filterIM('crit',this)">Critical only</button>
+    <button class="slicer-btn" onclick="filterIM('watch',this)">Watch + Critical</button>
+    <span class="slicer-label" style="margin-left:12px">Class:</span>
+    <button class="slicer-btn active" onclick="filterIMClass('all',this)">All</button>
+    <button class="slicer-btn" onclick="filterIMClass('A',this)">A items</button>
+    <button class="slicer-btn" onclick="filterIMClass('B',this)">B items</button>
+    <button class="slicer-btn" onclick="filterIMClass('C',this)">C items</button>
+  </div>
+
+  <div class="tbl-card">
+    <div class="chart-title">Reorder alert register — all SKU-location pairs</div>
+    <div class="chart-sub">Status based on 36-month fill rate and optimal ROP gap · ranked by risk</div>
+    <table id="im-table">
+      <thead>
+        <tr>
+          <th>Risk</th><th>SKU</th><th>DC</th><th>Class</th>
+          <th>Avg stock</th><th>Days supply</th><th>Stockout days</th>
+          <th>Fill rate</th><th>Curr ROP</th><th>Opt ROP (95%)</th>
+          <th>ROP gap</th><th>CV</th>
+        </tr>
+      </thead>
+      <tbody id="im-tbody"></tbody>
+    </table>
+  </div>
+
+  <div class="grid2">
+    <div class="chart-card">
+      <div class="chart-title">ABC-XYZ matrix — annual value vs demand variability</div>
+      <div class="chart-sub">Bubble size = annual demand value (PKR M). Position reveals policy complexity.</div>
+      <div class="chart-wrap tall"><canvas id="chart-abcxyz"></canvas></div>
+    </div>
+    <div class="chart-card">
+      <div class="chart-title">Stock vs optimal ROP — Class A items</div>
+      <div class="chart-sub">Avg closing stock (bar) against current ROP (▲) and optimal ROP 95% (●)</div>
+      <div class="chart-wrap tall"><canvas id="chart-rop-gap"></canvas></div>
+    </div>
+  </div>
+
+  <div class="insight">
+    <div class="insight-label">Inventory Manager — Key Finding</div>
+    <p>DC Karachi concentrates 66% of all stockout events (95 of 145 days) across the network. The Mango 200 ml line runs with <strong>zero safety stock</strong> against a recommended buffer of 1,112 cartons. The gap between current ROP (2,160) and optimal ROP (3,375) is not an ordering frequency problem — the EOQ of 11,232 cartons already matches the current order quantity. The fix is exclusively a reorder-point adjustment.</p>
+    <div class="rec"><strong>Recommendation:</strong> Raise ROP for FV-MG-200 at DC-KHI from 2,160 to 3,375 cartons before the next Ramadan season (Feb 2027). Extend the same exercise to FV-AP-200 / KHI (current ROP 891 → optimal 1,404). CZ-class Grape items at Quetta, Hyderabad and Peshawar should be switched from EOQ to a min-max (s, S) policy given their intermittent demand profile.</div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════
+     TAB 2 — COO
+════════════════════════════════════════════════════════ -->
+<section id="pane-coo" class="tab-pane">
+  <div class="kpi-row">
+    <div class="kpi-card red">
+      <div class="kpi-label">Karachi fill rate (36 mo.)</div>
+      <div class="kpi-value" style="color:var(--red)">97.8%</div>
+      <div class="kpi-sub">95 stockout incidents · largest DC</div>
+      <span class="kpi-badge badge-red">Below 98% threshold</span>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">On-time delivery — worst DC</div>
+      <div class="kpi-value" style="color:var(--amber)">41.9%</div>
+      <div class="kpi-sub">Multan DC · target 95%</div>
+      <span class="kpi-badge badge-red">53 pp below target</span>
+    </div>
+    <div class="kpi-card green">
+      <div class="kpi-label">Total replenishment orders</div>
+      <div class="kpi-value" style="color:var(--green)">1,241</div>
+      <div class="kpi-sub">36-month period · 8 DCs · 3 SKUs</div>
+      <span class="kpi-badge badge-green">No stockouts at 5 DCs</span>
+    </div>
+    <div class="kpi-card blue">
+      <div class="kpi-label">Partial deliveries</div>
+      <div class="kpi-value" style="color:var(--blue)">10%</div>
+      <div class="kpi-sub">of all POs · adds LT variability</div>
+      <span class="kpi-badge badge-amber">Increases safety stock need</span>
+    </div>
+  </div>
+
+  <div class="grid2">
+    <div class="chart-card">
+      <div class="chart-title">Fill rate by DC — 36-month average</div>
+      <div class="chart-sub">Network target 99.5% · red line = 98% minimum threshold</div>
+      <div class="chart-wrap"><canvas id="chart-fill-dc"></canvas></div>
+    </div>
+    <div class="chart-card">
+      <div class="chart-title">Stockout incidents by DC — total 36 months</div>
+      <div class="chart-sub">DC Karachi drives two-thirds of all network stockouts</div>
+      <div class="chart-wrap"><canvas id="chart-so-dc"></canvas></div>
+    </div>
+  </div>
+
+  <div class="grid2">
+    <div class="chart-card">
+      <div class="chart-title">On-time delivery rate by route</div>
+      <div class="chart-sub">Actual vs promised lead time · Multan and Islamabad show critical unreliability</div>
+      <div class="chart-wrap"><canvas id="chart-ontime"></canvas></div>
+    </div>
+    <div class="chart-card">
+      <div class="chart-title">Average lead time vs variability by DC</div>
+      <div class="chart-sub">Longer bars = higher avg LT · marker = σL · drives safety stock requirement</div>
+      <div class="chart-wrap"><canvas id="chart-lt-var"></canvas></div>
+    </div>
+  </div>
+
+  <div class="insight">
+    <div class="insight-label">COO — Key Finding</div>
+    <p>Lead-time <em>variability</em> — not average lead time — is the primary root cause of stockouts. Multan and Islamabad achieve on-time delivery rates of 42% and 47%, meaning over half of all inbound shipments arrive late. At Karachi, σL = 0.97 days (24% CV) inflates the safety stock requirement by 73% compared to assuming fixed lead time. The existing ROP formula does not account for this variability, creating a systematic structural deficit at all long-haul routes.</p>
+    <div class="rec"><strong>Recommendation:</strong> Prioritise carrier SLA enforcement on the Shekhupura–Multan and Shekhupura–Islamabad lanes (currently 42% and 47% on-time respectively). Until reliability improves to 85%+, hold additional safety stock: Multan SS should increase by ~25% and Islamabad by ~20%. Escalate Karachi DC as a site-level supply review: 66% of all stockout days originate from one DC consuming 42% of network demand value.</div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════
+     TAB 3 — CEO
+════════════════════════════════════════════════════════ -->
+<section id="pane-ceo" class="tab-pane">
+  <div class="kpi-row">
+    <div class="kpi-card">
+      <div class="kpi-label">Annual SC cost saving (all 24 pairs)</div>
+      <div class="kpi-value" style="color:var(--amber)">PKR 448K</div>
+      <div class="kpi-sub">31.5% reduction vs baseline policy</div>
+      <span class="kpi-badge badge-amber">Defensible finding</span>
+    </div>
+    <div class="kpi-card red">
+      <div class="kpi-label">Peak month lost-sales exposure</div>
+      <div class="kpi-value" style="color:var(--red)">PKR 113K</div>
+      <div class="kpi-sub">Apr 2024 (Ramadan peak) · 10 incidents</div>
+      <span class="kpi-badge badge-red">Recurs annually</span>
+    </div>
+    <div class="kpi-card green">
+      <div class="kpi-label">36-month total lost sales</div>
+      <div class="kpi-value" style="color:var(--green)">PKR 1.01M</div>
+      <div class="kpi-sub">30,637 cartons · all locations</div>
+      <span class="kpi-badge badge-amber">Reducible to &lt;PKR 150K</span>
+    </div>
+    <div class="kpi-card blue">
+      <div class="kpi-label">Avg inventory turns (Class A)</div>
+      <div class="kpi-value" style="color:var(--blue)">34.5×</div>
+      <div class="kpi-sub">≈ 10.6 days of supply · healthy</div>
+      <span class="kpi-badge badge-green">Within target range</span>
+    </div>
+  </div>
+
+  <div class="grid2">
+    <div class="chart-card">
+      <div class="chart-title">Monthly network fill rate</div>
+      <div class="chart-sub">Ramadan months (shaded) consistently drive the largest service shortfalls</div>
+      <div class="chart-wrap tall"><canvas id="chart-fr-trend"></canvas></div>
+    </div>
+    <div class="chart-card">
+      <div class="chart-title">Monthly lost-sales value (PKR '000)</div>
+      <div class="chart-sub">Amber bars = Ramadan months · avg non-Ramadan loss PKR 25K vs Ramadan PKR 83K</div>
+      <div class="chart-wrap tall"><canvas id="chart-lost-trend"></canvas></div>
+    </div>
+  </div>
+
+  <div class="grid3">
+    <div class="chart-card">
+      <div class="chart-title">Annual supply-chain cost — baseline vs optimal policy</div>
+      <div class="chart-sub">EOQ + 95% SL safety stock across all 24 pairs · PKR values</div>
+      <div class="chart-wrap"><canvas id="chart-policy-cmp"></canvas></div>
+    </div>
+    <div class="chart-card">
+      <div class="chart-title">Sensitivity — DC-KHI Mango SC cost</div>
+      <div class="chart-sub">Change in total annual cost vs base scenario</div>
+      <div class="chart-wrap"><canvas id="chart-tornado"></canvas></div>
+    </div>
+  </div>
+
+  <div class="insight">
+    <div class="insight-label">CEO — Key Finding</div>
+    <p>The network operates at 99.1% fill rate but concentrates 90% of its stockout cost in one location-season combination: DC Karachi during Ramadan / summer. Lost-sales value during Ramadan months (3 annual windows) averages <strong>PKR 83,000</strong> per month versus PKR 25,000 in non-Ramadan months — a 3.3× multiplier driven entirely by missing safety stock, not by insufficient order quantities. The safety stock investment required (1,112 additional cartons at DC Karachi, PKR 36,600 of incremental holding cost) has a payback of under 2 Ramadan seasons.</p>
+    <div class="rec"><strong>Recommendation:</strong> Authorise a policy change — Raise ROP at DC Karachi Mango from 2,160 to 3,375 cartons. Apply EOQ discipline across all 24 pairs. Net annual SC cost saving: <strong>PKR 448,441 (31.5%)</strong>. The assumption most likely to change this recommendation is the annual holding cost rate: if it rises from 25% to 35%, the saving narrows to approximately PKR 300,000 but remains strongly positive. Validate holding rate with Finance before Q1 2027 budget sign-off.</div>
+  </div>
+</section>
+
+</main>
+
+<script>
+/* ══════════════════════════════════════════════
+   DATA
+══════════════════════════════════════════════ */
+const CEO = {
+  months:['Jan 24','Feb 24','Mar 24','Apr 24','May 24','Jun 24','Jul 24','Aug 24','Sep 24','Oct 24','Nov 24','Dec 24','Jan 25','Feb 25','Mar 25','Apr 25','May 25','Jun 25','Jul 25','Aug 25','Sep 25','Oct 25','Nov 25','Dec 25','Jan 26','Feb 26','Mar 26','Apr 26','May 26','Jun 26','Jul 26','Aug 26','Sep 26','Oct 26','Nov 26','Dec 26'],
+  fill:[100,99.86,98.97,97.06,98.58,99,98.63,98.94,99.74,100,100,99.89,100,100,99.14,96.64,98.85,99.05,98.12,99.25,99.99,99.93,100,100,100,98.77,97.68,98.32,99.38,98.34,98.73,99.52,99.57,100,100,100],
+  lost:[0,2.9,39,112.4,52.8,37.2,51.7,37.4,6.9,0,0,2.2,0,0,34.7,112.6,42.2,35.6,73.3,27.1,0.3,1.6,0,0,0,30.4,83.3,55.6,22.5,63.9,50.2,17.4,11.8,0,0,0],
+  ram:[0,0,1,1,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0]
+};
+const COO = {
+  dcs:['Karachi','Islamabad','Peshawar','Lahore','Faisalabad','Multan','Hyderabad','Quetta'],
+  fill:[97.8,99.6,99.4,99.6,100,99.7,99.9,100],
+  stockouts:[95,11,16,15,1,4,2,1],
+  ontime:[74.8,47.2,77.3,98.8,99.4,41.9,85.2,67.7],
+  avglt:[4.0,2.5,4.0,1.4,1.6,2.6,2.9,4.9]
+};
+const IM_ROWS = [
+  ['MG-200','KHI','AY',10073,18.8,32,97.96,2160,3375,0.347,'crit'],
+  ['AP-200','KHI','AY',3474,15.6,15,96.57,891,1404,0.367,'crit'],
+  ['GR-200','KHI','AY',2085,15.6,5,98.64,540,810,0.379,'watch'],
+  ['MG-200','LHR','AY',4939,11.5,4,99.36,648,1350,0.337,'watch'],
+  ['MG-200','ISB','AY',3457,17.9,2,99.42,540,756,0.345,'watch'],
+  ['MG-200','PES','BY',1943,18.1,3,98.76,540,675,0.347,'watch'],
+  ['AP-200','LHR','AY',1517,8.5,0,99.86,540,540,0.364,'ok'],
+  ['MG-200','FSD','AY',2680,15.6,0,100,540,540,0.349,'ok'],
+  ['MG-200','MUL','AY',1507,10.8,0,99.56,540,567,0.358,'ok'],
+  ['MG-200','HYD','BY',863,9.0,0,99.81,540,540,0.347,'ok'],
+  ['AP-200','ISB','BY',732,9.1,0,99.96,540,540,0.366,'ok'],
+  ['AP-200','FSD','BY',990,13.8,0,100,540,540,0.358,'ok'],
+  ['AP-200','MUL','BY',1166,20.2,0,100,540,540,0.356,'ok'],
+  ['MG-200','QTA','BY',1006,18.8,0,100,540,540,0.339,'ok'],
+  ['GR-200','LHR','BY',2131,19.9,0,100,540,540,0.382,'ok'],
+  ['AP-200','PES','CY',429,9.5,0,100,540,540,0.353,'ok'],
+  ['GR-200','ISB','CY',1273,26.4,0,100,540,540,0.369,'ok'],
+  ['GR-200','FSD','CY',548,12.8,0,100,540,540,0.379,'ok'],
+  ['AP-200','HYD','CY',996,24.5,0,100,540,540,0.341,'ok'],
+  ['GR-200','MUL','CY',586,16.6,0,100,540,540,0.391,'ok'],
+  ['AP-200','QTA','CY',631,28.1,0,100,540,540,0.353,'ok'],
+  ['GR-200','PES','CZ',533,19.9,0,100,540,540,0.551,'ok'],
+  ['GR-200','HYD','CZ',684,27.8,0,100,540,540,0.576,'ok'],
+  ['GR-200','QTA','CZ',693,49.8,0,100,540,540,0.541,'ok'],
+];
+const SENS = {
+  labels:['Ord Cost PKR 2k','SL 90%','Vol +25%','LT +15%','SL 98%','LT +30%','Disruption','Hold +20%','Ord Cost PKR 3.5k'],
+  pct:[-9.2,0.6,1.0,1.4,0.9,2.7,3.7,10.5,16.0]
+};
+
+/* ══════════════════════════════════════════════
+   CHART DEFAULTS
+══════════════════════════════════════════════ */
+const AMB='#F0A020', BLU='#3B8FE0', GRN='#22C55E', RED='#EF4444', YEL='#FBBF24';
+Chart.defaults.font.family="'Inter',sans-serif";
+Chart.defaults.font.size=11;
+Chart.defaults.color='#7A99B8';
+Chart.defaults.plugins.legend.display=false;
+Chart.defaults.animation=false;
+const GRID={color:'rgba(100,140,180,0.08)'};
+const charts={};
+function mkChart(id,cfg){
+  if(charts[id]){charts[id].destroy()}
+  const ctx=document.getElementById(id);
+  if(!ctx)return;
+  charts[id]=new Chart(ctx,cfg);
+}
+
+/* ══════════════════════════════════════════════
+   TAB SWITCHING
+══════════════════════════════════════════════ */
+let imInited=false,cooInited=false,ceoInited=false;
+function switchTab(t){
+  document.querySelectorAll('.tab-pane').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('pane-'+t).classList.add('active');
+  document.querySelector('[data-tab='+t+']').classList.add('active');
+  if(t==='im'&&!imInited){initIM();imInited=true;}
+  if(t==='coo'&&!cooInited){initCOO();cooInited=true;}
+  if(t==='ceo'&&!ceoInited){initCEO();ceoInited=true;}
+}
+
+/* ══════════════════════════════════════════════
+   IM DASHBOARD
+══════════════════════════════════════════════ */
+let imFilter='all', imClassFilter='all';
+function renderIMTable(){
+  const tbody=document.getElementById('im-tbody');
+  let rows=IM_ROWS;
+  if(imFilter==='crit') rows=rows.filter(r=>r[10]==='crit');
+  if(imFilter==='watch') rows=rows.filter(r=>r[10]==='crit'||r[10]==='watch');
+  if(imClassFilter!=='all') rows=rows.filter(r=>r[2][0]===imClassFilter);
+  const riskMap={crit:`<span class="risk-dot r-crit"></span>Critical`,watch:`<span class="risk-dot r-watch"></span>Watch`,ok:`<span class="risk-dot r-ok"></span>OK`};
+  tbody.innerHTML=rows.map(r=>{
+    const cls=r[2].toLowerCase();
+    const gap=r[8]-r[7];
+    const gapStr=gap>0?`<span style="color:var(--red)">+${gap}</span>`:`<span style="color:var(--green)">0</span>`;
+    return `<tr>
+      <td>${riskMap[r[10]]}</td>
+      <td><strong>${r[0]}</strong></td>
+      <td>${r[1]}</td>
+      <td><span class="class-badge ${cls}">${r[2]}</span></td>
+      <td>${r[3].toLocaleString()}</td>
+      <td style="color:${r[4]>30?'var(--yellow)':r[4]<7?'var(--red)':'inherit'}">${r[4].toFixed(1)} d</td>
+      <td style="color:${r[6]>0?'var(--red)':'var(--green)'}">${r[6]}</td>
+      <td style="color:${r[7]<98?'var(--red)':r[7]<99?'var(--yellow)':'var(--green)'}">${r[7].toFixed(2)}%</td>
+      <td>${r[7].toLocaleString()}</td>
+      <td>${r[8].toLocaleString()}</td>
+      <td>${gapStr}</td>
+      <td style="color:${r[9]>0.4?'var(--red)':'inherit'}">${r[9].toFixed(3)}</td>
+    </tr>`;
+  }).join('');
+}
+function filterIM(f,el){imFilter=f;document.querySelectorAll('.slicer-btn').forEach(b=>{if(['all','crit','watch'].includes(b.textContent.split(' ')[0])||b.onclick.toString().includes("filterIM")){}});renderIMTable();}
+function filterIMClass(c,el){imClassFilter=c;renderIMTable();}
+
+function initIM(){
+  renderIMTable();
+  // ABC/XYZ scatter
+  const colMap={AY:AMB,BY:BLU,CY:GRN,CZ:RED};
+  const datasets=Object.entries(colMap).map(([cls,col])=>({
+    label:cls,
+    data:IM_ROWS.filter(r=>r[2]===cls).map(r=>({x:r[9],y:+(r[7]*1e6/1e6).toFixed(2),r:Math.max(5,Math.sqrt(r[3]/200)),label:r[0]+'/'+r[1]})),
+    backgroundColor:col+'88',borderColor:col,borderWidth:1.5,pointRadius:IM_ROWS.filter(r=>r[2]===cls).map(r=>Math.max(5,Math.sqrt(r[3]/200)))
+  }));
+  mkChart('chart-abcxyz',{type:'bubble',data:{datasets},options:{
+    plugins:{legend:{display:true,position:'top',labels:{boxWidth:10,font:{size:11}}},tooltip:{callbacks:{label:c=>`${c.raw.label}: CV ${c.raw.x.toFixed(3)}, Val ${c.raw.y.toFixed(1)}M PKR`}}},
+    scales:{x:{title:{display:true,text:'Demand CV (variability)'},grid:GRID,min:0.3,max:0.65},y:{title:{display:true,text:'Annual demand value (PKR M)'},grid:GRID,min:0}}
+  }});
+  // ROP gap chart — Class A items
+  const aRows=IM_ROWS.filter(r=>r[2][0]==='A');
+  const labels=aRows.map(r=>r[0]+'/'+r[1]);
+  mkChart('chart-rop-gap',{type:'bar',data:{
+    labels,
+    datasets:[
+      {label:'Avg stock (cartons)',data:aRows.map(r=>r[3]),backgroundColor:BLU+'66',borderColor:BLU,borderWidth:1},
+      {label:'Current ROP',data:aRows.map(r=>r[7]),type:'line',borderColor:YEL,borderWidth:2,pointRadius:5,pointStyle:'triangle',fill:false,tension:0},
+      {label:'Optimal ROP (95% SL)',data:aRows.map(r=>r[8]),type:'line',borderColor:RED,borderWidth:2,pointRadius:5,pointStyle:'circle',fill:false,tension:0}
+    ]
+  },options:{
+    plugins:{legend:{display:true,position:'top',labels:{boxWidth:10,font:{size:10}}}},
+    scales:{x:{grid:GRID,ticks:{maxRotation:30,font:{size:9}}},y:{grid:GRID,title:{display:true,text:'Cartons'}}}
+  }});
+}
+
+/* ══════════════════════════════════════════════
+   COO DASHBOARD
+══════════════════════════════════════════════ */
+function initCOO(){
+  // Fill rate by DC
+  const order=COO.dcs.map((_,i)=>i).sort((a,b)=>COO.fill[a]-COO.fill[b]);
+  mkChart('chart-fill-dc',{type:'bar',data:{
+    labels:order.map(i=>COO.dcs[i]),
+    datasets:[{data:order.map(i=>COO.fill[i]),backgroundColor:order.map(i=>COO.fill[i]<98?RED+'99':COO.fill[i]<99?YEL+'99':GRN+'88'),borderColor:order.map(i=>COO.fill[i]<98?RED:COO.fill[i]<99?YEL:GRN),borderWidth:1}]
+  },options:{
+    indexAxis:'y',
+    plugins:{
+      annotation:{},
+      tooltip:{callbacks:{label:c=>`Fill rate: ${c.raw.toFixed(1)}%`}}
+    },
+    scales:{
+      x:{min:96,max:100.5,grid:GRID,title:{display:true,text:'Fill rate %'},ticks:{callback:v=>v+'%'}},
+      y:{grid:{display:false}}
+    }
+  }});
+  // Stockout incidents by DC
+  const soOrder=COO.dcs.map((_,i)=>i).sort((a,b)=>COO.stockouts[b]-COO.stockouts[a]);
+  mkChart('chart-so-dc',{type:'bar',data:{
+    labels:soOrder.map(i=>COO.dcs[i]),
+    datasets:[{data:soOrder.map(i=>COO.stockouts[i]),backgroundColor:soOrder.map(i=>COO.stockouts[i]>20?RED+'99':COO.stockouts[i]>5?YEL+'99':GRN+'88'),borderWidth:0}]
+  },options:{
+    indexAxis:'y',
+    plugins:{tooltip:{callbacks:{label:c=>`Stockout days: ${c.raw}`}}},
+    scales:{x:{grid:GRID,title:{display:true,text:'Days with stockout (36 months)'}},y:{grid:{display:false}}}
+  }});
+  // On-time delivery
+  const otOrder=COO.dcs.map((_,i)=>i).sort((a,b)=>COO.ontime[a]-COO.ontime[b]);
+  mkChart('chart-ontime',{type:'bar',data:{
+    labels:otOrder.map(i=>COO.dcs[i]),
+    datasets:[{data:otOrder.map(i=>COO.ontime[i]),backgroundColor:otOrder.map(i=>COO.ontime[i]<70?RED+'99':COO.ontime[i]<90?YEL+'99':GRN+'88'),borderWidth:0,label:'On-time %'}]
+  },options:{
+    indexAxis:'y',
+    scales:{x:{min:0,max:105,grid:GRID,title:{display:true,text:'On-time delivery %'},ticks:{callback:v=>v+'%'}},y:{grid:{display:false}}},
+    plugins:{tooltip:{callbacks:{label:c=>`On-time: ${c.raw.toFixed(1)}%`}}}
+  }});
+  // LT variability
+  mkChart('chart-lt-var',{type:'bar',data:{
+    labels:COO.dcs,
+    datasets:[{label:'Avg lead time (days)',data:COO.avglt,backgroundColor:AMB+'77',borderColor:AMB,borderWidth:1}]
+  },options:{
+    plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>`Avg LT: ${c.raw} days`}}},
+    scales:{x:{grid:{display:false}},y:{grid:GRID,title:{display:true,text:'Days'}}}
+  }});
+}
+
+/* ══════════════════════════════════════════════
+   CEO DASHBOARD
+══════════════════════════════════════════════ */
+function initCEO(){
+  // Fill rate trend with Ramadan shading
+  const frBg=CEO.months.map((_,i)=>CEO.ram[i]?'rgba(240,160,32,0.12)':undefined);
+  mkChart('chart-fr-trend',{type:'line',data:{
+    labels:CEO.months,
+    datasets:[{
+      data:CEO.fill,borderColor:GRN,borderWidth:2,
+      backgroundColor:'rgba(34,197,94,0.07)',fill:true,
+      pointRadius:CEO.fill.map((v,i)=>v<99||CEO.ram[i]?4:0),
+      pointBackgroundColor:CEO.fill.map(v=>v<98?RED:v<99?YEL:GRN),
+      tension:0.3
+    }]
+  },options:{
+    plugins:{tooltip:{callbacks:{label:c=>`Fill rate: ${c.raw.toFixed(2)}%`,afterLabel:(_,i)=>CEO.ram[i]?'🌙 Ramadan month':''}}},
+    scales:{
+      x:{grid:GRID,ticks:{maxTicksLimit:12,maxRotation:30}},
+      y:{min:95.5,max:100.5,grid:GRID,title:{display:true,text:'Fill rate %'},ticks:{callback:v=>v+'%'}}
+    }
+  }});
+  // Lost sales bar
+  mkChart('chart-lost-trend',{type:'bar',data:{
+    labels:CEO.months,
+    datasets:[{data:CEO.lost,backgroundColor:CEO.months.map((_,i)=>CEO.ram[i]?AMB+'DD':BLU+'88'),borderWidth:0}]
+  },options:{
+    plugins:{tooltip:{callbacks:{label:c=>`PKR ${c.raw.toFixed(1)}K lost`}}},
+    scales:{
+      x:{grid:{display:false},ticks:{maxTicksLimit:12,maxRotation:30}},
+      y:{grid:GRID,title:{display:true,text:"PKR '000 lost sales"}}
+    }
+  }});
+  // Policy comparison
+  mkChart('chart-policy-cmp',{type:'bar',data:{
+    labels:['Total ordering cost','Total holding cost','Total stockout cost','Grand total'],
+    datasets:[
+      {label:'Baseline policy',data:[389760,920100,116000,1425860],backgroundColor:RED+'88',borderColor:RED,borderWidth:1},
+      {label:'Optimal policy (EOQ + SS 95%)',data:[316600,540300,120500,977417],backgroundColor:GRN+'88',borderColor:GRN,borderWidth:1}
+    ]
+  },options:{
+    plugins:{legend:{display:true,position:'top',labels:{boxWidth:10,font:{size:11}}},tooltip:{callbacks:{label:c=>`PKR ${c.raw.toLocaleString()}`}}},
+    scales:{
+      x:{grid:{display:false},ticks:{maxRotation:15}},
+      y:{grid:GRID,title:{display:true,text:'Annual cost (PKR)'},ticks:{callback:v=>'PKR '+(v/1000).toFixed(0)+'K'}}
+    }
+  }});
+  // Sensitivity tornado
+  const sorted=[...SENS.labels.map((l,i)=>({l,p:SENS.pct[i]}))].sort((a,b)=>a.p-b.p);
+  mkChart('chart-tornado',{type:'bar',data:{
+    labels:sorted.map(d=>d.l),
+    datasets:[{data:sorted.map(d=>d.p),backgroundColor:sorted.map(d=>d.p<0?GRN+'99':d.p>8?RED+'99':YEL+'99'),borderWidth:0}]
+  },options:{
+    indexAxis:'y',
+    plugins:{tooltip:{callbacks:{label:c=>`${c.raw>0?'+':''}${c.raw.toFixed(1)}% vs base`}}},
+    scales:{
+      x:{grid:GRID,title:{display:true,text:'% change in total SC cost vs base'},ticks:{callback:v=>(v>0?'+':'')+v+'%'}},
+      y:{grid:{display:false},ticks:{font:{size:10}}}
+    }
+  }});
+}
+
+/* ══════════════════════════════════════════════
+   BOOT
+══════════════════════════════════════════════ */
+initIM();
+imInited=true;
+</script>
+</body>
+</html>
