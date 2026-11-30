@@ -1,0 +1,6 @@
+#,assumption,condition_to_fail,evidence_from_data,actual_status,recommended_fix
+1,Demand ~ Normal distribution,CV > 0.40  OR  zero-demand days > 5%,"Grape@DC-QTA: CV=0.54, 11.2% zero days; KS p=0.0000; D-P p=0.7758",FAILS ✗,Use Croston method; negative-binomial model; min-max policy instead of EOQ
+2,Infinite shelf life (no perishability),EOQ > avg_daily_demand × shelf_life_days,0 pairs where EOQ exceeds shelf-life constrained OQ,HOLDS ✓,Cap max order qty = ⌊shelf_life × avg_daily_demand⌋; increase order frequency
+3,Demand and lead time independent,Pearson |r| > 0.15 and p < 0.05 for demand_index vs actual_LT,3 of 24 pairs show significant correlation,INVESTIGATE,Add Ramadan lead-time buffer in ROP; use conditional distributions
+4,Stationary demand (constant mean),Monthly seasonal swing > 20% of annual average,Monthly factors range 0.75–1.45: peak/trough ratio = 1.93; Ramadan adds +40%,FAILS ✗ — strong seasonality,Use rolling 90-day window for d̄ and σd; recalculate ROP quarterly or before Ramadan
+5,Instantaneous replenishment (no partial deliveries),Partial delivery rate > 5%,11.4% orders partially fulfilled,FAILS ✗,Include partial delivery probability in ROP; hold buffer stock at minimum

@@ -1,0 +1,15 @@
+metric,formula_description,python_result,excel_cell_formula
+Avg daily demand d̄,"mean(gross_demand_cartons) | SKU=FV-MG-200, loc=DC-KHI",567.4498,"=AVERAGEIFS(demand_daily[gross_demand_cartons], demand_daily[sku_id],""FV-MG-200"", demand_daily[location_id],""DC-KHI"")"
+Std daily demand σd,"STDEV(sample, ddof=1)",196.7360,"=STDEV(IF((demand_daily[sku_id]=""FV-MG-200"")*(demand_daily[location_id]=""DC-KHI""),demand_daily[gross_demand_cartons])) Ctrl+Shift+Enter"
+Avg actual lead time L̄,mean(actual_lead_time_days) for DC-KHI orders,3.9630,"=AVERAGEIFS(rep_orders[actual_lt_days], rep_orders[sku_id],""FV-MG-200"", rep_orders[location_id],""DC-KHI"")"
+Std actual LT σL,STDEV(actual_lead_time_days),0.9706,"=STDEV(IF((rep_orders[sku_id]=""FV-MG-200"")*(rep_orders[location_id]=""DC-KHI""),rep_orders[actual_lt_days]))"
+Demand during lead time d̄×L̄,avg_daily_demand × avg_lt_days,2248.7826,=567.4498*3.9630
+σ_DLT (variable formula),√(L̄×σd²+d̄²×σL²),675.8029,=SQRT(3.9630*196.7360^2+567.4498^2*0.9706^2)
+Safety stock (95% SL),Z₉₅ × σ_DLT = 1.645 × σ_DLT,1111.70,=1.645*675.8029
+ROP optimal (95%),d̄×L̄ + SS₉₅,3360.48,=567.4498*3.9630+1111.70
+ROP lot-adjusted,"MAX(540, CEILING(ROP, 27))",3375,"=MAX(540,CEILING(3360.48,27))"
+Holding cost H,unit_cost × annual_holding_rate = 32.91×0.25,8.2275,=32.91*0.25
+Annual demand D,avg_daily_demand × 365 (calendar days),207119.18,=567.4498*365
+EOQ (raw),√(2×D×S/H),11219.18,=SQRT(2*207119.18*2500/8.2275)
+EOQ (lot-adjusted),"MAX(MOQ=540, CEILING(EOQ_raw, lot=27))",11232,"=MAX(540,CEILING(11219.18,27))"
+Inventory turns,Annual COGS / Avg inventory value,37.24,=annual_demand*unit_cost / (avg_closing_stock*unit_cost)

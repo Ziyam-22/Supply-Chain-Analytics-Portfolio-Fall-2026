@@ -1,0 +1,11 @@
+scenario_label,parameter_varied,value_applied,avg_daily_demand,std_daily_demand,avg_lt_days,std_lt_days,sigma_DLT,safety_stock,ROP_cartons,EOQ_cartons,annual_ord_cost,annual_hld_cost,annual_so_cost,total_SC_cost_PKR,pct_change_vs_base,reverses_recommendation
+BASE,All at base values,Base,567.4,196.7,3.96,0.97,675.8,1111.7,3360.5,11232,46100,55352,2082,103535,0.0,NO — policy robust
+SL90%,Service Level,90% (Z=1.282),567.4,196.7,3.96,0.97,675.8,866.4,3115.2,11232,46100,53334,4715,104149,0.6,NO — policy robust
+SL98%,Service Level,98% (Z=2.054),567.4,196.7,3.96,0.97,675.8,1388.1,3636.9,11232,46100,57626,732,104458,0.9,NO — policy robust
+LT+15%,Avg Lead Time,+15%,567.4,196.7,4.56,1.12,760.0,1250.1,3836.2,11232,46100,56491,2341,104933,1.4,NO — policy robust
+LT+30%,Avg Lead Time,+30%,567.4,196.7,5.15,1.26,843.8,1388.1,4311.5,11232,46100,57626,2600,106326,2.7,NO — policy robust
+Vol+25%,Demand σd,+25%,567.4,245.9,3.96,0.97,736.9,1212.2,3460.9,11232,46100,56179,2270,104549,1.0,NO — policy robust
+Hold+20%,Holding rate,+20% (0.30),567.4,196.7,3.96,0.97,675.8,1111.7,3360.5,10260,50468,61624,2279,114371,10.5,PARTIAL — increase safety stock
+OrdCost2k,Ordering cost,"PKR 2,000",567.4,196.7,3.96,0.97,675.8,1111.7,3360.5,10044,41242,50465,2328,94036,-9.2,NO — policy robust
+OrdCost3.5k,Ordering cost,"PKR 3,500",567.4,196.7,3.96,0.97,675.8,1111.7,3360.5,13284,54571,63794,1761,120125,16.0,PARTIAL — increase safety stock
+DisruptScen,LT+30% + Vol+25% (disruption),"LT+30%, σd+25%",567.4,245.9,5.15,1.26,907.8,1493.4,4416.8,11232,46100,58493,2797,107390,3.7,NO — policy robust
