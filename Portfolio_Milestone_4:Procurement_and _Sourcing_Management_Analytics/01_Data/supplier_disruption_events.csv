@@ -1,0 +1,6 @@
+event_id,supplier_scope,start_date,end_date,added_delay_days,description,provenance_tag
+EVT-01,SUP-003,2024-06-10,2024-07-15,10,Flood-related pulp supply interruption (synthetic scenario),SYNTHETIC scenario event (not a real incident)
+EVT-02,SUP-005,2025-07-01,2025-08-31,14,Flavour house production line outage (synthetic scenario),SYNTHETIC scenario event (not a real incident)
+EVT-03,IMPORT,2025-03-01,2025-04-20,8,Karachi port congestion / customs delays (synthetic scenario),SYNTHETIC scenario event (not a real incident)
+EVT-04,SUP-001,2026-02-01,2026-02-28,6,Sleeve reel supply disruption (synthetic scenario),SYNTHETIC scenario event (not a real incident)
+EVT-05,SUP-002,2026-08-01,2026-09-15,7,Sugar mill crushing delay (synthetic scenario),SYNTHETIC scenario event (not a real incident)
