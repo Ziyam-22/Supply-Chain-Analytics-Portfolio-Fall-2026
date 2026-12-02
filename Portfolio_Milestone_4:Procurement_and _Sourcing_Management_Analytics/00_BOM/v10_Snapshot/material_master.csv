@@ -1,0 +1,26 @@
+material_id,material_name,material_type,uom,storage_condition,shelf_life_days,min_stock_days,halal_cert,food_grade,hazardous,provenance_tag
+RM-001,Treated Water,Direct Material,L,Ambient,,1.0,,Yes,No,ASSUMED
+RM-002,Granulated Sugar,Direct Material,kg,Ambient/Dry,730.0,14.0,Yes(A),Yes,No,REAL (on label)
+RM-002A,Liquid Glucose Syrup,Alternate,kg,Ambient,365.0,7.0,Yes(A),Yes,No,ASSUMED
+RM-003,Mango Pulp/Concentrate,Direct Material,kg,2–6 °C,365.0,30.0,Yes(A),Yes,No,REAL (12 % on label); cost ASSUMED
+RM-003A,Fresh Mango Paste,Alternate-Seasonal,kg,2–6 °C,7.0,2.0,Yes,Yes,No,ASSUMED
+RM-004,Citric Acid (Anhydrous),Direct Material,kg,Ambient/Dry,1095.0,60.0,Yes,Yes,No,ASSUMED
+RM-005,Ascorbic Acid (Vit C),Direct Material,kg,Cool/Dry<25°C,730.0,60.0,Yes,Yes,No,ASSUMED
+RM-005A,Sodium Ascorbate,Alternate,kg,Cool/Dry,730.0,30.0,Yes,Yes,No,ASSUMED
+RM-006,Permitted Mango Flavour,Direct Material,kg,2–8 °C,365.0,45.0,ASSUMED,Yes,No,ASSUMED
+RM-007,Beta-Carotene Colour,Direct Material,kg,2–8 °C,365.0,45.0,ASSUMED,Yes,No,ASSUMED
+RM-007A,Mixed Carotenoids,Alternate,kg,2–8 °C,365.0,30.0,ASSUMED,Yes,No,ASSUMED
+PK-001,Tetra Pak 200 ml Sleeve,Primary Pkg,unit,Ambient/Dry,365.0,21.0,,Yes(food contact),No,ASSUMED qty; Tetra Pak Pakistan REAL
+PK-002,Polypropylene Straw,Primary Pkg,unit,Ambient,730.0,14.0,,Yes(food contact),No,ASSUMED
+PK-003,Shipper Carton 27-pk,Secondary Pkg,unit,Ambient/Dry,730.0,7.0,,No,No,ASSUMED
+PK-004,PE Shrink Film,Secondary Pkg,kg,Ambient,730.0,7.0,,No,No,ASSUMED
+IC-001,Hydrogen Peroxide 35%,Indirect Consumable,L,2–8°C (HDPE),180.0,30.0,,Process only,Yes,ASSUMED
+IC-002,CIP Caustic NaOH 2 %,Indirect Consumable,L,Ambient,365.0,14.0,,No,Yes,ASSUMED
+IC-003,Food-grade Lubricant H1,MRO Consumable,L,Ambient,730.0,30.0,,Yes(H1),No,ASSUMED
+UT-001,Raw Water (Bore/Muni),Utility Input,L,Ambient,,,,Pre-treatment,No,ASSUMED
+MRO-001,Tetra Pak Sealing Jaw Set,MRO Spare,set,Ambient/Dry,,,,No,No,ASSUMED
+MRO-002,Jaw Induction Wire,MRO Spare,unit,Ambient,,,,No,No,ASSUMED
+MRO-003,Plate HEX Gasket Set,MRO Spare,set,Ambient,,,,No,No,ASSUMED
+MRO-004,Homogeniser Seals,MRO Spare,set,Ambient,,,,No,No,ASSUMED
+MRO-005,RO Membrane 8-inch,MRO Spare,unit,Ambient/Dry,,,,No,No,ASSUMED
+MRO-006,Agitator Shaft Seal,MRO Spare,unit,Ambient,,,,No,No,ASSUMED

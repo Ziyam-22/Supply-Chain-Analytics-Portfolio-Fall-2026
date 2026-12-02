@@ -1,0 +1,9 @@
+supplier_id,supplier_name,category,material_ids,country_of_origin,lead_time_days,payment_terms_days,qualification_status,sole_source_flag,currency,provenance_tag
+SUP-001,Tetra Pak Pakistan Ltd,Primary Packaging,"PK-001, IC-001",Pakistan (local plant),14,30,Approved,True,PKR,REAL entity; costs ASSUMED
+SUP-002,Local Sugar Mill (TBD — Sindh/Punjab),Raw Material – Sugar,RM-002,Pakistan,7,15,Approved(A),False,PKR,ASSUMED — multiple mills available
+SUP-003,Mango Pulp Processor (TBD — Sindh),Raw Material – Pulp,"RM-003, RM-003A",Pakistan / India,21,30,Approved(A),False,PKR/USD,ASSUMED — seasonal availability
+SUP-004,Chemical Importer (TBD — Karachi),Food Chemicals,"RM-004, RM-005, RM-005A",China via Karachi,45,45,Approved(A),False,USD,ASSUMED — imported via agent
+SUP-005,Flavour House (TBD — Europe/Singapore),Flavours & Colours,"RM-006, RM-007, RM-007A",Europe / SG,30,60,Approved(A),True,USD/EUR,ASSUMED — formula sole-source risk
+SUP-006,Local Straw Mfr (TBD — Lahore),Primary Packaging,PK-002,Pakistan,14,15,Approved(A),False,PKR,ASSUMED — multiple local options
+SUP-007,Local Carton Supplier (TBD),Secondary Packaging,PK-003,Pakistan,7,15,Approved(A),False,PKR,ASSUMED
+SUP-008,PE Film Supplier (TBD — Lahore/Karachi),Secondary Packaging,PK-004,Pakistan,7,15,Approved(A),False,PKR,ASSUMED

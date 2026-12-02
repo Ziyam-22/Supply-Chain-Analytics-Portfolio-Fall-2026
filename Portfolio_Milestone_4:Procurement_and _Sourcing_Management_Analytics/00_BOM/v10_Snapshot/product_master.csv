@@ -1,0 +1,2 @@
+sku_id,sku_name,product_family,sector,plant,uom_finished,net_volume_ml,packs_per_shipper,shippers_per_pallet,bom_id,bom_version,effective_from,provenance,notes
+FV-MG-200,Fruita Vitals Mango 200 ml,Fruita Vitals,FMCG Beverages,Shekhupura,carton,200,27,60,BOM-001,1.0,2024-01-01,ILLUSTRATIVE — not company data,Teaching model | Nestlé Pakistan (PSX: NESTLE)
