@@ -1,6 +1,0 @@
-change_id,from_version,to_version,table,change,reason
-CHG-001,1.0,1.1,bom_lines / product_master,parent_output_uom 'carton' -> 'pack' (one 200 ml Tetra Pak); quantities unchanged,M3 uses pack->shipper(27)->pallet(60); avoids ambiguity
-CHG-002,1.0,1.1,equipment_material_links,"New table linking machines to MRO, indirect consumables and services",Brief requires machine/MRO purchasing from the same BOM; v1.0 lacked links
-CHG-003,1.0,1.1,material_master,"Extended with 5 extra indirect items, 34 extra MRO spares, 8 services, 5 logistics consumables; purchasing attributes added","Needed for source-to-pay and the 25,000-line scope"
-CHG-004,1.0,1.1,supplier_category_map,"Replaced placeholders 'TBD' by fictional suppliers (SUP-001 keeps real name); 30 suppliers, material-supplier shares",Realistic competition and dual sourcing
-CHG-005,1.0,1.1,bom_lines,"Quantities, yields and costs NOT changed",Keeps M2 inventory results comparable (PKR 32.91 per pack)
