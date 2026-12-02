@@ -1,0 +1,78 @@
+material_id,material_name,material_type,uom,storage_condition,shelf_life_days,min_stock_days,halal_cert,food_grade,hazardous,in_bom_v11,provenance_tag,ordering_uom,base_price_PKR,price_ccy,moq,criticality,import_flag,lead_time_days,purchasable
+RM-001,Treated Water,Direct Material,L,Ambient,,1.0,,Yes,No,1,ASSUMED,L,2.5,PKR,1000,LOW,0,1,0
+RM-002,Granulated Sugar,Direct Material,kg,Ambient/Dry,730.0,14.0,Yes(A),Yes,No,1,REAL (on label),kg,125.0,PKR,10000,MEDIUM,0,7,1
+RM-002A,Liquid Glucose Syrup,Alternate,kg,Ambient,365.0,7.0,Yes(A),Yes,No,0,ASSUMED,kg,150.0,PKR,1000,LOW,0,10,1
+RM-003,Mango Pulp/Concentrate,Direct Material,kg,2–6 °C,365.0,30.0,Yes(A),Yes,No,1,REAL (12 % on label); cost ASSUMED,kg,480.0,PKR,1000,HIGH,1,21,1
+RM-003A,Fresh Mango Paste,Alternate-Seasonal,kg,2–6 °C,7.0,2.0,Yes,Yes,No,0,ASSUMED,kg,395.0,PKR,1000,MEDIUM,0,7,1
+RM-004,Citric Acid (Anhydrous),Direct Material,kg,Ambient/Dry,1095.0,60.0,Yes,Yes,No,1,ASSUMED,kg,360.0,PKR,500,HIGH,1,45,1
+RM-005,Ascorbic Acid (Vit C),Direct Material,kg,Cool/Dry<25°C,730.0,60.0,Yes,Yes,No,1,ASSUMED,kg,1100.0,PKR,50,HIGH,1,45,1
+RM-005A,Sodium Ascorbate,Alternate,kg,Cool/Dry,730.0,30.0,Yes,Yes,No,0,ASSUMED,kg,1250.0,PKR,50,MEDIUM,1,45,1
+RM-006,Permitted Mango Flavour,Direct Material,kg,2–8 °C,365.0,45.0,ASSUMED,Yes,No,1,ASSUMED,kg,1800.0,PKR,10,HIGH,1,30,1
+RM-007,Beta-Carotene Colour,Direct Material,kg,2–8 °C,365.0,45.0,ASSUMED,Yes,No,1,ASSUMED,kg,4500.0,PKR,5,MEDIUM,1,30,1
+RM-007A,Mixed Carotenoids,Alternate,kg,2–8 °C,365.0,30.0,ASSUMED,Yes,No,0,ASSUMED,kg,4300.0,PKR,5,LOW,1,30,1
+PK-001,Tetra Pak 200 ml Sleeve,Primary Pkg,unit,Ambient/Dry,365.0,21.0,,Yes(food contact),No,1,ASSUMED qty; Tetra Pak Pakistan REAL,unit,10.0,PKR,10000,CRITICAL,0,14,1
+PK-002,Polypropylene Straw,Primary Pkg,unit,Ambient,730.0,14.0,,Yes(food contact),No,1,ASSUMED,unit,0.8,PKR,100000,LOW,0,14,1
+PK-003,Shipper Carton 27-pk,Secondary Pkg,unit,Ambient/Dry,730.0,7.0,,No,No,1,ASSUMED,unit,160.0,PKR,500,LOW,0,7,1
+PK-004,PE Shrink Film,Secondary Pkg,kg,Ambient,730.0,7.0,,No,No,1,ASSUMED,kg,400.0,PKR,100,LOW,0,7,1
+UT-001,Raw Water (Bore/Muni),Utility Input,L,Ambient,,,,Pre-treatment,No,0,ASSUMED,L,0.5,PKR,1,LOW,0,1,0
+IC-001,Hydrogen Peroxide 35% (package sterilant),Indirect Consumable,L,Ambient,365.0,30.0,n/a,Yes,Yes,0,ASSUMED,L,91.0,PKR,1,HIGH,0,10,1
+IC-002,Caustic Soda 50% (CIP),Indirect Consumable,L,Ambient,365.0,30.0,n/a,Yes,Yes,0,ASSUMED,L,33.25,PKR,1,MEDIUM,0,10,1
+IC-003,Food-grade Lubricant H1,MRO Consumable,L,Ambient,365.0,30.0,n/a,Yes,No,0,ASSUMED,L,665.0,PKR,1,LOW,0,10,1
+IC-004,Nitric Acid 60% (CIP acid),Indirect Consumable,L,Ambient,365.0,30.0,n/a,Yes,Yes,0,ASSUMED,L,56.0,PKR,1,MEDIUM,0,10,1
+IC-005,Peracetic Sanitiser,Indirect Consumable,L,Ambient,365.0,30.0,n/a,Yes,Yes,0,ASSUMED,L,147.0,PKR,1,MEDIUM,0,10,1
+IC-006,Lab Reagent & Media Kit,Indirect Consumable,set,Ambient,365.0,30.0,n/a,n/a,No,0,ASSUMED,set,13300.0,PKR,1,MEDIUM,0,10,1
+IC-007,PPE & Hygiene Kit,Indirect Consumable,set,Ambient,365.0,30.0,n/a,n/a,No,0,ASSUMED,set,3325.0,PKR,1,LOW,0,10,1
+IC-008,Inkjet Ink & Make-up Fluid,Indirect Consumable,L,Ambient,365.0,30.0,n/a,n/a,No,0,ASSUMED,L,5075.0,PKR,1,MEDIUM,1,40,1
+MRO-001,Tetra Pak Sealing Jaw Set,MRO Spare,unit,Ambient,,0.0,n/a,n/a,No,0,ASSUMED,unit,81000.0,PKR,1,CRITICAL,1,45,1
+MRO-002,Jaw Induction Wire,MRO Spare,unit,Ambient,,0.0,n/a,n/a,No,0,ASSUMED,unit,2520.0,PKR,1,CRITICAL,1,45,1
+MRO-003,Plate HEX Gasket Set,MRO Spare,unit,Ambient,,0.0,n/a,n/a,No,0,ASSUMED,unit,37800.0,PKR,1,HIGH,1,45,1
+MRO-004,Homogeniser Seals Set,MRO Spare,unit,Ambient,,0.0,n/a,n/a,No,0,ASSUMED,unit,17100.0,PKR,1,HIGH,1,45,1
+MRO-005,RO Membrane 8-inch,MRO Spare,unit,Ambient,,0.0,n/a,n/a,No,0,ASSUMED,unit,29700.0,PKR,1,HIGH,1,45,1
+MRO-006,Agitator Shaft Seal,MRO Spare,unit,Ambient,,0.0,n/a,n/a,No,0,ASSUMED,unit,8640.0,PKR,1,MEDIUM,1,45,1
+MRO-007,Strip Applicator Knife,MRO Spare,unit,Ambient,,0.0,n/a,n/a,No,0,ASSUMED,unit,6840.0,PKR,1,HIGH,1,45,1
+MRO-008,Pneumatic Cylinder (filler),MRO Spare,unit,Ambient,,0.0,n/a,n/a,No,0,ASSUMED,unit,7560.0,PKR,1,MEDIUM,0,10,1
+MRO-009,Servo Drive Belt (filler),MRO Spare,unit,Ambient,,0.0,n/a,n/a,No,0,ASSUMED,unit,9900.0,PKR,1,HIGH,1,45,1
+MRO-010,UV Lamp (water treatment),MRO Spare,unit,Ambient,,0.0,n/a,n/a,No,0,ASSUMED,unit,11700.0,PKR,1,MEDIUM,0,10,1
+MRO-011,Multimedia Filter Media,MRO Spare,kg,Ambient,,0.0,n/a,n/a,No,0,ASSUMED,kg,324.0,PKR,1,LOW,0,10,1
+MRO-012,Tank Gasket Set (blending),MRO Spare,unit,Ambient,,0.0,n/a,n/a,No,0,ASSUMED,unit,2160.0,PKR,1,MEDIUM,0,10,1
+MRO-013,Level Sensor,MRO Spare,unit,Ambient,,0.0,n/a,n/a,No,0,ASSUMED,unit,6300.0,PKR,1,MEDIUM,0,10,1
+MRO-014,Steam Trap,MRO Spare,unit,Ambient,,0.0,n/a,n/a,No,0,ASSUMED,unit,3240.0,PKR,1,MEDIUM,0,10,1
+MRO-015,PT100 Temperature Probe,MRO Spare,unit,Ambient,,0.0,n/a,n/a,No,0,ASSUMED,unit,3960.0,PKR,1,HIGH,0,10,1
+MRO-016,Homogeniser Valve Set,MRO Spare,unit,Ambient,,0.0,n/a,n/a,No,0,ASSUMED,unit,28800.0,PKR,1,HIGH,1,45,1
+MRO-017,Homogeniser Piston,MRO Spare,unit,Ambient,,0.0,n/a,n/a,No,0,ASSUMED,unit,23400.0,PKR,1,HIGH,1,45,1
+MRO-018,Sterile Air Filter,MRO Spare,unit,Ambient,,0.0,n/a,n/a,No,0,ASSUMED,unit,5040.0,PKR,1,HIGH,0,10,1
+MRO-019,Aseptic Valve Diaphragm,MRO Spare,unit,Ambient,,0.0,n/a,n/a,No,0,ASSUMED,unit,2700.0,PKR,1,HIGH,0,10,1
+MRO-020,Straw Gripper Set,MRO Spare,unit,Ambient,,0.0,n/a,n/a,No,0,ASSUMED,unit,1620.0,PKR,1,MEDIUM,0,10,1
+MRO-021,Straw Cutting Blade,MRO Spare,unit,Ambient,,0.0,n/a,n/a,No,0,ASSUMED,unit,1080.0,PKR,1,MEDIUM,0,10,1
+MRO-022,Hot-melt Adhesive,MRO Spare,kg,Ambient,,0.0,n/a,n/a,No,0,ASSUMED,kg,198.0,PKR,1,LOW,0,10,1
+MRO-023,Inkjet Print Head,MRO Spare,unit,Ambient,,0.0,n/a,n/a,No,0,ASSUMED,unit,21600.0,PKR,1,HIGH,1,45,1
+MRO-024,Inkjet Filter Kit,MRO Spare,unit,Ambient,,0.0,n/a,n/a,No,0,ASSUMED,unit,1440.0,PKR,1,LOW,0,10,1
+MRO-025,Vision Camera Light Unit,MRO Spare,unit,Ambient,,0.0,n/a,n/a,No,0,ASSUMED,unit,8100.0,PKR,1,MEDIUM,1,45,1
+MRO-026,Vision Lens,MRO Spare,unit,Ambient,,0.0,n/a,n/a,No,0,ASSUMED,unit,10800.0,PKR,1,MEDIUM,1,45,1
+MRO-027,Shrink Tunnel Heating Element,MRO Spare,unit,Ambient,,0.0,n/a,n/a,No,0,ASSUMED,unit,5040.0,PKR,1,MEDIUM,0,10,1
+MRO-028,Shrink Tunnel Belt,MRO Spare,unit,Ambient,,0.0,n/a,n/a,No,0,ASSUMED,unit,6300.0,PKR,1,MEDIUM,0,10,1
+MRO-029,Glue Unit Nozzle,MRO Spare,unit,Ambient,,0.0,n/a,n/a,No,0,ASSUMED,unit,1260.0,PKR,1,LOW,0,10,1
+MRO-030,Palletiser Gripper Pad,MRO Spare,unit,Ambient,,0.0,n/a,n/a,No,0,ASSUMED,unit,3960.0,PKR,1,MEDIUM,0,10,1
+MRO-031,Palletiser Drive Chain,MRO Spare,unit,Ambient,,0.0,n/a,n/a,No,0,ASSUMED,unit,5400.0,PKR,1,MEDIUM,0,10,1
+MRO-032,Proximity Sensor,MRO Spare,unit,Ambient,,0.0,n/a,n/a,No,0,ASSUMED,unit,900.0,PKR,1,LOW,0,10,1
+MRO-033,CIP Pump Seal,MRO Spare,unit,Ambient,,0.0,n/a,n/a,No,0,ASSUMED,unit,4500.0,PKR,1,HIGH,0,10,1
+MRO-034,Conductivity Sensor (CIP),MRO Spare,unit,Ambient,,0.0,n/a,n/a,No,0,ASSUMED,unit,7200.0,PKR,1,HIGH,1,45,1
+MRO-035,Valve Actuator (CIP),MRO Spare,unit,Ambient,,0.0,n/a,n/a,No,0,ASSUMED,unit,13500.0,PKR,1,HIGH,1,45,1
+MRO-036,HPLC Column,MRO Spare,unit,Ambient,,0.0,n/a,n/a,No,0,ASSUMED,unit,32400.0,PKR,1,MEDIUM,1,45,1
+MRO-037,pH Electrode,MRO Spare,unit,Ambient,,0.0,n/a,n/a,No,0,ASSUMED,unit,4500.0,PKR,1,LOW,0,10,1
+MRO-038,Load Cell (weigh system),MRO Spare,unit,Ambient,,0.0,n/a,n/a,No,0,ASSUMED,unit,9900.0,PKR,1,MEDIUM,0,10,1
+MRO-039,Bearing & Fastener Assortment,MRO Spare,unit,Ambient,,0.0,n/a,n/a,No,0,ASSUMED,unit,810.0,PKR,1,LOW,0,10,1
+MRO-040,Hose & Clamp Assortment,MRO Spare,unit,Ambient,,0.0,n/a,n/a,No,0,ASSUMED,unit,630.0,PKR,1,LOW,0,10,1
+SV-001,OEM Preventive Maintenance Visit (filler),Outsourced Service,visit,n/a,,0.0,n/a,n/a,No,0,ASSUMED,visit,162500.0,PKR,1,CRITICAL,0,7,1
+SV-002,Calibration & Metrology Service,Outsourced Service,job,n/a,,0.0,n/a,n/a,No,0,ASSUMED,job,21250.0,PKR,1,MEDIUM,0,7,1
+SV-003,External Lab Testing (micro / heavy metals),Outsourced Service,sample set,n/a,,0.0,n/a,n/a,No,0,ASSUMED,sample set,4500.0,PKR,1,MEDIUM,0,7,1
+SV-004,Customs Clearing & Freight Forwarding,Outsourced Service,shipment,n/a,,0.0,n/a,n/a,No,0,ASSUMED,shipment,13750.0,PKR,1,HIGH,0,7,1
+SV-005,Inbound Local Trucking,Outsourced Service,trip,n/a,,0.0,n/a,n/a,No,0,ASSUMED,trip,9500.0,PKR,1,MEDIUM,0,7,1
+SV-006,Equipment Overhaul / Job-work,Outsourced Service,job,n/a,,0.0,n/a,n/a,No,0,ASSUMED,job,80000.0,PKR,1,HIGH,0,7,1
+SV-007,Pest Control & Hygiene Audit,Outsourced Service,month,n/a,,0.0,n/a,n/a,No,0,ASSUMED,month,30000.0,PKR,1,LOW,0,7,1
+SV-008,Halal / Food-safety Certification Audit,Outsourced Service,audit,n/a,,0.0,n/a,n/a,No,0,ASSUMED,audit,60000.0,PKR,1,MEDIUM,0,7,1
+LG-001,Pallet (reusable plastic/wooden),Logistics Consumable,unit,Ambient,730.0,14.0,n/a,n/a,No,0,ASSUMED,unit,1350.0,PKR,1,LOW,0,7,1
+LG-002,Stretch Film,Logistics Consumable,kg,Ambient,730.0,14.0,n/a,n/a,No,0,ASSUMED,kg,520.0,PKR,1,LOW,0,7,1
+LG-003,PET Strapping,Logistics Consumable,kg,Ambient,730.0,14.0,n/a,n/a,No,0,ASSUMED,kg,480.0,PKR,1,LOW,0,7,1
+LG-004,Pallet Labels (roll),Logistics Consumable,roll,Ambient,730.0,14.0,n/a,n/a,No,0,ASSUMED,roll,1900.0,PKR,1,LOW,0,7,1
+LG-005,Corner Boards,Logistics Consumable,unit,Ambient,730.0,14.0,n/a,n/a,No,0,ASSUMED,unit,85.0,PKR,1,LOW,0,7,1

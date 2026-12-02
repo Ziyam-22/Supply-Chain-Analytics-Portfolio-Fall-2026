@@ -1,0 +1,15 @@
+eq_id,equipment_name,eq_type,plant,capacity_per_hr,uom_capacity,vendor_assumed,model_assumed,criticality,maintenance_cycle_days,notes
+EQ-010,RM QC Laboratory,Quality,Shekhupura,,N/A,In-house / Mettler-Toledo,HPLC + titration + micro,HIGH,90,Physical/chemical/microbiological testing; CoA verification
+EQ-020,Water Treatment Plant (RO+UV),Utility,Shekhupura,5000.0,L/hr,Veolia / Local,Multi-stage RO,HIGH,30,RO + softening + UV; RO membrane replaced annually
+EQ-030,Ingredient Weigh System,Preparation,Shekhupura,,kg/batch,Mettler-Toledo / Local,Platform scales,MEDIUM,180,Calibrated; linked to recipe management system
+EQ-040,Blending / Mixing Tank (SS),Processing,Shekhupura,10000.0,L/batch,Local SS fabrication,"10,000 L jacketed tank",HIGH,90,CIP-able; agitator; sanitary fittings; temp-controlled jacket
+EQ-050,UHT Pasteuriser,Processing,Shekhupura,10000.0,L/hr,APV / GEA,Plate HEX UHT,CRITICAL,60,UHT 135–140 °C; 4 s hold; mandatory CIP after each run
+EQ-060,Homogeniser (2-stage high pressure),Processing,Shekhupura,10000.0,L/hr,GEA Niro Soavi,Panda 2K or similar,HIGH,60,Reduces pulp particle size; improves texture and stability
+EQ-070,Aseptic Surge Tank,Processing,Shekhupura,5000.0,L,Alfa Laval / Local,"Aseptic 5,000 L tank",HIGH,90,N₂ positive pressure; prevents post-process contamination
+EQ-080,Tetra Pak Filling Machine (TBA),Filling,Shekhupura,10000.0,packs/hr,Tetra Pak International,TBA/19 — 200 ml format,CRITICAL,30,Single-source machine; H₂O₂ sterilisation; jaw replacement quarterly
+EQ-090,Straw Applicator,Filling,Shekhupura,10000.0,units/hr,Tetra Pak / Local,Integrated TBA straw unit,MEDIUM,90,Hot-melt adhesive; in-line with TBA machine
+EQ-100,Inkjet Coder,Marking,Shekhupura,12000.0,units/hr,Domino / Videojet,CIJ coder,MEDIUM,90,"MFD, BBD, batch no., plant code; ink cartridge replaced monthly"
+EQ-110,Vision Inspection System,Quality,Shekhupura,10000.0,units/hr,Cognex / Keyence,Camera + reject conveyor,HIGH,90,"Seal, fill level, code legibility; rejects to segregated bin"
+EQ-120,Case Erector + Shrink Wrapper,Packaging,Shekhupura,400.0,shippers/hr,Smipack / Local,Semi-auto packaging line,MEDIUM,90,27-pack case; PE shrink film; heat tunnel
+EQ-130,Palletiser,Packaging,Shekhupura,60.0,pallets/hr,FANUC / Local,Robotic / layer palletiser,LOW,180,60 shippers per pallet; stretch-wrapped
+EQ-140,CIP System,Utility,Shekhupura,,N/A,Alfa Laval / Local,Multi-circuit CIP,HIGH,60,NaOH + HNO₃ + PAA circuits; mandatory after each production run

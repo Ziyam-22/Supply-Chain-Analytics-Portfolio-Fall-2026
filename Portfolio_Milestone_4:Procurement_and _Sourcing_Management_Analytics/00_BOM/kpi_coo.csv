@@ -1,0 +1,11 @@
+link_id,eq_id,material_id,material_name,link_type,qty_per_service,uom,services_per_year,annual_qty,unit_cost_PKR,annual_cost_PKR,notes
+LNK-001,EQ-080,IC-001,H₂O₂ 35% Sleeve Sterilant,Daily Consumable,50,L,300,15000,180,2700000,TBA machine: sleeve sterilisation; not in finished product
+LNK-002,EQ-080,IC-003,Food-grade Lubricant H1,MRO,2,L,52,104,2500,260000,"Bearings, conveyors, TBA mechanical parts; H1-rated"
+LNK-003,EQ-080,MRO-001,Tetra Pak Sealing Jaw Set,Spare Part,1,set,4,4,85000,340000,Proprietary Tetra Pak spare; long lead from Sweden (ASSUMED)
+LNK-004,EQ-080,MRO-002,Jaw Induction Wire,Spare Part,2,unit,12,24,12000,288000,Monthly replacement; Tetra Pak proprietary part
+LNK-005,EQ-050,IC-002,CIP NaOH Solution 2 %,Daily Consumable,100,L,600,60000,15,900000,Twice-daily CIP of pasteuriser; alternates with HNO₃ acid rinse
+LNK-006,EQ-050,MRO-003,Plate HEX Gasket Set,Spare Part,1,set,2,2,45000,90000,EPDM food-grade gaskets; replaced semi-annually
+LNK-007,EQ-060,MRO-004,High-pressure Homogeniser Seals,Spare Part,1,set,4,4,28000,112000,Stainless piston seals; wear item at high operating pressure
+LNK-008,EQ-020,MRO-005,RO Membrane 8-inch,Spare Part,5,unit,1,5,35000,175000,Annual replacement; imported (Filmtec or equivalent)
+LNK-009,EQ-040,MRO-006,Agitator Shaft Mechanical Seal,Spare Part,1,unit,2,2,18000,36000,Sanitary double mechanical seal; food-grade
+LNK-010,EQ-140,IC-002,CIP NaOH — Full Line,Daily Consumable,200,L,300,60000,15,900000,"CIP of full line: tanks, pipes, surge tank, homogeniser"
