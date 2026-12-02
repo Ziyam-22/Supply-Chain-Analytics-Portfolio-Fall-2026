@@ -1,0 +1,29 @@
+parameter,value
+margin_per_pack,22.09
+op_days,330
+cv_daily,0.35
+hold_rate,0.25
+order_cost,2500.0
+z_policy,"{'CRITICAL': 3.09, 'HIGH': 2.576, 'MEDIUM': 1.96, 'LOW': 1.645}"
+ncr_admin_cost,25000.0
+rej_unrecovered,0.1
+rej_expedite,0.08
+dual_share,0.2
+dual_premium,0.05
+dual_qual_cost,1500000.0
+ramp_days,21
+ramp_alt_share,0.5
+sigmaL_cut,0.2
+compliance_gain,0.6
+invoice_recovery,0.7
+hedge_ratio,0.5
+hedge_cost,0.012
+local_shift,0.25
+local_premium,0.03
+quality_cut,0.35
+quality_prog_cost,6000000.0
+extra_cover_days,10
+price_lock_share,0.6
+price_lock_fraction_of_year,0.5
+price_lock_premium,0.01
+outages,"{'SUP-005': (0.08, 45), 'SUP-001': (0.04, 21), 'SUP-003': (0.1, 30), 'SUP-002': (0.06, 14)}"

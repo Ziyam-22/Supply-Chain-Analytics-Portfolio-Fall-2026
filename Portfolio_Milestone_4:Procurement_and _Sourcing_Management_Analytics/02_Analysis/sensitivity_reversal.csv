@@ -1,0 +1,11 @@
+assumption,parameter,low_value,base_value,high_value,benefit_at_low_PKR_M,benefit_at_base_PKR_M,benefit_at_high_PKR_M,swing_PKR_M,break_even_value,reverses_recommendation
+Lost contribution per pack (PKR),margin_per_pack,5.0,22.09,44.0,4.89,15.92,30.07,25.18,,no
+Quality programme cost (PKR/yr),quality_prog_cost,0.0,6000000.0,24000000.0,21.92,15.92,-2.08,24.0,21920174.4061,YES within tested range
+Outage duration (x of base 14-45 days),outage_days_scale,0.25,1.0,3.0,11.03,15.92,29.81,18.78,,no
+Outage probability (x of base 4-10%/yr),outage_scale,0.0,1.0,3.0,11.03,15.92,25.71,14.68,,no
+Maverick spend captured by compliance (share of premium),compliance_gain,0.0,0.6,1.0,8.13,15.92,21.11,12.98,,no
+Safety-stock top-up days (critical sole-source),extra_cover_days,0.0,10.0,40.0,17.2,15.92,5.05,12.16,,no
+Quality defect reduction achieved,quality_cut,0.0,0.35,0.7,9.93,15.92,21.91,11.98,,no
+Second-source price premium (%),dual_premium,0.0,0.05,0.3,16.45,15.92,13.25,3.2,,no
+Invoice-leakage recovery rate,invoice_recovery,0.0,0.7,1.0,14.75,15.92,16.42,1.67,,no
+Holding cost rate,hold_rate,0.1,0.25,0.5,14.91,15.92,15.36,1.01,,no

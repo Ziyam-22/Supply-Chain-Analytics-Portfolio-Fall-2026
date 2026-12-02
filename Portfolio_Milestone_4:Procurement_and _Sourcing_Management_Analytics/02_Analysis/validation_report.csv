@@ -1,0 +1,48 @@
+check,status,detail
+V01 primary keys unique and non-null (27 tables),PASS,failures: []
+"V02 PO-line count is exactly 25,000",PASS,25000
+V03 foreign keys valid (31 relationships),PASS,failures: []
+V04 every PO line has exactly one PR line; PR lines without PO are only REJECTED/CANCELLED,PASS,
+V05 PR created<=approved<=PO issue; PO created<=approved<=issue,PASS,"0,0,0"
+V06 promised date after PO issue,PASS,
+V07 PO issue date within 2024-01-01..2026-11-30,PASS,
+V08 RFQ issue<=deadline<=award<=PO issue,PASS,6799 spot RFQs
+V09 ship date >= PO issue date; arrival >= ship date,PASS,
+V10 GRN date >= ASN arrival date,PASS,
+V11 inspection date >= GRN date,PASS,
+V12 NCR dates ordered (raised<=informed<=ack/response<=resolution),PASS,1321 NCRs
+V13 invoice date >= GRN date,PASS,
+V14 payment date after invoice date; payments not after as-of,PASS,
+V15 credit/debit note date >= invoice date and <= as-of,PASS,
+V16 GRN: received = accepted + rejected + pending,PASS,
+V17 cumulative received <= ordered (0.5% tolerance),PASS,max ratio 1.0000
+V18 cumulative shipped <= ordered,PASS,
+V19 billed qty <= received qty per GRN line (non-duplicate invoices),PASS,
+V20 no negative quantities / prices / amounts,PASS,
+V21 PO line net value = qty x price x (1 - discount),PASS,recomputed
+V22 PO price in PKR = price in currency x FX,PASS,
+V23 invoice header total = sum of invoice lines,PASS,
+V24 invoice line net = gross - discount + tax,PASS,
+V25 payment header cash = sum of allocations,PASS,
+V26 no overpayment: paid <= invoice total net of credits (+PKR 1),PASS,max excess 0.00
+V27 duplicate invoices are never paid,PASS,52 blocked duplicates
+"V28 fact committed value = sum of PO lines (net x (1+tax)), excl. cancelled",PASS,"6,487,572,031"
+V29 fact invoiced = sum of non-duplicate invoice lines,PASS,"6,356,398,780"
+V30 fact paid = sum of payment allocations on non-duplicate invoices,PASS,"6,132,647,847"
+V31 fact has one row per PO line,PASS,
+V32 naive join of PO lines to GRN would multiply rows (documented risk); fact does not,PASS,naive join rows 26366
+V33 purchased qty reconciles to BOM-driven consumption (+-6% per material; cancellations/substitution/MOQ),PASS,"worst deviation 4.716%; ratios {'PK-001': 1.011, 'PK-002': 1.019, 'PK-003': 1.001, 'PK-004': 0.991, 'RM-002': 0.985, 'RM-003': 0.953, 'RM-004': 1.01, 'RM-005': 0.996, 'RM-006': 1.01, 'RM-007': 0.975}"
+V34 consumption table packs equal M3 fulfilled demand x 27 per month,PASS,
+V35 BOM version 1.1 on all BOM-linked PR/PO lines,PASS,
+V36 PO line UOM = material ordering UOM,PASS,
+V37 unit price within 0.5x-2.5x of standard price,PASS,"min 0.83, max 1.36"
+"V38 deliberate open cases preserved (open PO lines, open NCRs, overdue invoices, open exceptions)",PASS,"open lines 304, open NCR 13, overdue lines 2918"
+V39 closed lines all have receipts,PASS,
+V40 closed NCRs have resolution dates; open NCRs lack them,PASS,
+V41 at least 130 distinct fields across the schema,PASS,484 columns across 27 tables; 305 distinct names
+V42 provenance tag present on every transactional table,PASS,missing: []
+V43 FX path within assumed band (270-300),PASS,276.4-282.1
+V44 maverick (off-contract) spend share in assumed 6-10% band,PASS,8.0%
+V45 BOM materials + packaging = 85-95% of committed spend; non-BOM scope 5-15%,PASS,90.1%
+V47 every fact row has a category_group (no unmapped material types),PASS,0 unmapped
+V46 supplier OTIF in plausible 70-90% band,PASS,OTIF 77.2%; on-time 79.7%; in-full 96.9%
