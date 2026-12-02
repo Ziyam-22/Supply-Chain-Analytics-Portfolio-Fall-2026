@@ -1,0 +1,7 @@
+scenario_id,scenario_name,parameter,scope,multiplier_or_value,description,provenance_tag
+S0,Base,-,-,1.0,Baseline parameters,ASSUMED scenario design (brief Section 4)
+S1,Fuel +15%,fuel_index,all months,1.15,diesel price index x1.15; freight multiplier via pass-through 0.73,ASSUMED scenario design (brief Section 4)
+S2,Demand +20%,demand,all zones,1.2,unconstrained zone demand x1.20 (peak-month capacity binds),ASSUMED scenario design (brief Section 4)
+S3,Plant outage,P01 capacity,Sheikhupura Jun-Jul 2026,0.0,"P01 offline 1 Jun-31 Jul 2026 (61 days, peak season), no pre-build inventory; P02 backup available",ASSUMED scenario design (brief Section 4)
+S4,One DC unavailable,DC availability,DC-KHI,0.0,Karachi DC closed (largest DC); flows must be re-routed,ASSUMED scenario design (brief Section 4)
+S5,Volume freight discount,freight rate,lanes >= threshold,0.95,"5% discount on lanes above 20,000 shippers/month commitment",ASSUMED scenario design (brief Section 4)

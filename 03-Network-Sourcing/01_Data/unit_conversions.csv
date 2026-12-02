@@ -1,0 +1,7 @@
+from_uom,to_uom,factor,source
+pack,shipper,0.037037037037037035,M2 BOM v1.0 CONFIRMED
+shipper,pack,27.0,M2 BOM v1.0 CONFIRMED
+pallet,shipper,60.0,M2 product_master.csv
+shipper,tonne,0.005986,ASSUMED 218 g/pack + 0.1 kg tray
+shipper,kg,5.986,ASSUMED
+pallet,tonne,0.35916,DERIVED

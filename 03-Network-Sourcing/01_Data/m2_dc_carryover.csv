@@ -1,0 +1,9 @@
+m2_dc,m2_share_of_mango_demand,m2_avg_daily_packs,m2_cv_demand,m2_avg_lt_days,m2_std_lt_days,m2_promised_lt_days,m2_on_time_pct,m2_current_rop_packs,provenance_tag
+DC-FSD,0.099,179.26,0.3487,1.574,0.602,2.0,98.15,540,DERIVED from Milestone 2 outputs (FV-MG-200)
+DC-HYD,0.056,101.32,0.3467,2.944,0.656,3.0,85.19,540,DERIVED from Milestone 2 outputs (FV-MG-200)
+DC-ISB,0.1114,201.77,0.345,2.407,0.567,2.0,55.56,540,DERIVED from Milestone 2 outputs (FV-MG-200)
+DC-KHI,0.3134,567.45,0.3467,3.963,0.971,4.0,68.52,2160,DERIVED from Milestone 2 outputs (FV-MG-200)
+DC-LHR,0.2447,443.09,0.3371,1.509,0.8,2.0,98.11,648,DERIVED from Milestone 2 outputs (FV-MG-200)
+DC-MUL,0.0814,147.34,0.3579,2.5,0.541,2.0,48.15,540,DERIVED from Milestone 2 outputs (FV-MG-200)
+DC-PES,0.0628,113.67,0.3471,4.037,0.91,4.0,72.22,540,DERIVED from Milestone 2 outputs (FV-MG-200)
+DC-QTA,0.0312,56.54,0.3391,4.636,1.338,5.0,78.18,540,DERIVED from Milestone 2 outputs (FV-MG-200)

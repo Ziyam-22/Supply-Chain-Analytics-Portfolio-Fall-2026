@@ -1,0 +1,27 @@
+node_id,node_name,node_type,status,province,lat,lon,coordinate_basis,throughput_capacity_shippers_per_month,storage_capacity_shippers,speculative_flag,evidence_ref,provenance_tag
+P01,Sheikhupura Factory (Fruita Vitals plant),PLANT,EXISTING,Punjab,31.7131,73.9783,city/plant location (approximate),244400.0,,0,E1;E2,REAL
+P02,Kabirwala Factory (backup - speculative),PLANT,BACKUP_SPECULATIVE,Punjab,30.4076,71.8686,city/plant location (approximate),97800.0,,1,E1,ASSUMED
+DC-KHI,Karachi DC,DC,EXISTING,Sindh,24.8607,67.0011,city centre (approximate),90000.0,40500.0,1,E5,ASSUMED (DC existence not public; city/sales office real)
+DC-HYD,Hyderabad DC,DC,EXISTING,Sindh,25.396,68.3578,city centre (approximate),15700.0,7080.0,1,E5,ASSUMED (DC existence not public; city/sales office real)
+DC-QTA,Quetta DC,DC,EXISTING,Balochistan,30.1798,66.975,city centre (approximate),8900.0,4020.0,1,E5,ASSUMED (DC existence not public; city/sales office real)
+DC-LHR,Lahore DC,DC,EXISTING,Punjab,31.5204,74.3587,city centre (approximate),73000.0,32880.0,1,E7,ASSUMED (DC existence not public; city/sales office real)
+DC-FSD,Faisalabad DC,DC,EXISTING,Punjab,31.4504,73.135,city centre (approximate),27500.0,12420.0,1,E5;E7,ASSUMED (DC existence not public; city/sales office real)
+DC-MUL,Multan DC,DC,EXISTING,Punjab,30.1575,71.5249,city centre (approximate),22900.0,10320.0,1,E5,ASSUMED (DC existence not public; city/sales office real)
+DC-ISB,Islamabad DC,DC,EXISTING,ICT,33.6844,73.0479,city centre (approximate),32300.0,14580.0,1,E5,ASSUMED (DC existence not public; city/sales office real)
+DC-PES,Peshawar DC,DC,EXISTING,KP,34.0151,71.5249,city centre (approximate),17200.0,7740.0,1,E5,ASSUMED (DC existence not public; city/sales office real)
+DC-GRW,Gujranwala DC (candidate),DC,CANDIDATE,Punjab,32.1877,74.1945,city centre (approximate),25000.0,11280.0,1,E5 (sales office only),ASSUMED (DC existence not public; city/sales office real)
+DC-SKR,Sukkur DC (candidate),DC,CANDIDATE,Sindh,27.7052,68.8574,city centre (approximate),25000.0,11280.0,1,none,ASSUMED (DC existence not public; city/sales office real)
+DC-BWP,Bahawalpur DC (candidate),DC,CANDIDATE,Punjab,29.3956,71.6836,city centre (approximate),25000.0,11280.0,1,none,ASSUMED (DC existence not public; city/sales office real)
+DC-SGD,Sargodha DC (candidate),DC,CANDIDATE,Punjab,32.0836,72.6711,city centre (approximate),25000.0,11280.0,1,none,ASSUMED (DC existence not public; city/sales office real)
+Z01,Karachi,ZONE,DEMAND,Sindh,24.9,67.08,zone centroid (approximate),,,0,,ASSUMED zone definition
+Z02,Hyderabad & lower Sindh,ZONE,DEMAND,Sindh,25.39,68.37,zone centroid (approximate),,,0,,ASSUMED zone definition
+Z03,Sukkur-Larkana (upper Sindh),ZONE,DEMAND,Sindh,27.65,68.55,zone centroid (approximate),,,0,,ASSUMED zone definition
+Z04,Quetta & Balochistan,ZONE,DEMAND,Balochistan,30.18,67.0,zone centroid (approximate),,,0,,ASSUMED zone definition
+Z05,Multan,ZONE,DEMAND,Punjab,30.2,71.45,zone centroid (approximate),,,0,,ASSUMED zone definition
+Z06,Bahawalpur-Rahim Yar Khan,ZONE,DEMAND,Punjab,28.95,71.0,zone centroid (approximate),,,0,,ASSUMED zone definition
+Z07,Faisalabad,ZONE,DEMAND,Punjab,31.42,73.08,zone centroid (approximate),,,0,,ASSUMED zone definition
+Z08,Lahore,ZONE,DEMAND,Punjab,31.55,74.34,zone centroid (approximate),,,0,,ASSUMED zone definition
+Z09,Gujranwala-Sialkot,ZONE,DEMAND,Punjab,32.3,74.3,zone centroid (approximate),,,0,,ASSUMED zone definition
+Z10,Rawalpindi-Islamabad,ZONE,DEMAND,ICT/Punjab,33.65,73.05,zone centroid (approximate),,,0,,ASSUMED zone definition
+Z11,Peshawar-Mardan,ZONE,DEMAND,KP,34.05,71.7,zone centroid (approximate),,,0,,ASSUMED zone definition
+Z12,Hazara-AJK,ZONE,DEMAND,KP/AJK,34.2,73.2,zone centroid (approximate),,,0,,ASSUMED zone definition

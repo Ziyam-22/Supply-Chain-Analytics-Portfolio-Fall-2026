@@ -1,0 +1,11 @@
+parameter,value,source
+partial_delivery_rate,0.1134,M2 replenishment_orders (FV-MG-200)
+disruption_rate,0.0046,M2 replenishment_orders (FV-MG-200)
+unit_cost_PKR_per_pack,32.91,M2 BOM v1.0 direct material cost roll-up
+annual_holding_rate,0.25,M2 ASSUMED
+ordering_cost_PKR,2500.0,M2 ASSUMED
+service_level,0.95,M2 default
+z_value,1.645,M2 default
+packs_per_shipper,27.0,M2 BOM v1.0 (CONFIRMED)
+shippers_per_pallet,60.0,M2 product_master.csv
+moq_packs,540.0,M2 ASSUMED (20 shippers)

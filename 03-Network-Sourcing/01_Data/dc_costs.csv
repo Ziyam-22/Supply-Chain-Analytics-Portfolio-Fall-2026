@@ -1,0 +1,13 @@
+dc_id,status,fixed_monthly_cost_PKR,rent_PKR_per_sqft_month,storage_area_sqft,handling_cost_PKR_per_shipper,throughput_capacity_shippers_per_month,storage_capacity_shippers,opening_decision_baseline,holding_cost_PKR_per_shipper_month,setup_capex_PKR,capex_life_years,exit_cost_PKR,evidence_ref,provenance_tag
+DC-KHI,EXISTING,1174000,60,13500,20,90000,40500,1,18.512,0,5,2349000,E5,"DERIVED: rent REAL-anchored (E7), area/overhead/capacity ASSUMED"
+DC-HYD,EXISTING,130000,38,2360,17,15700,7080,1,18.512,0,5,260000,E5,"DERIVED: rent REAL-anchored (E7), area/overhead/capacity ASSUMED"
+DC-QTA,EXISTING,62000,32,1340,19,8900,4020,1,18.512,0,5,124000,E5,"DERIVED: rent REAL-anchored (E7), area/overhead/capacity ASSUMED"
+DC-LHR,EXISTING,1112000,70,10960,20,73000,32880,1,18.512,0,5,2225000,E7,"DERIVED: rent REAL-anchored (E7), area/overhead/capacity ASSUMED"
+DC-FSD,EXISTING,210000,35,4140,16,27500,12420,1,18.512,0,5,420000,E5;E7,"DERIVED: rent REAL-anchored (E7), area/overhead/capacity ASSUMED"
+DC-MUL,EXISTING,200000,40,3440,16,22900,10320,1,18.512,0,5,399000,E5,"DERIVED: rent REAL-anchored (E7), area/overhead/capacity ASSUMED"
+DC-ISB,EXISTING,493000,70,4860,19,32300,14580,1,18.512,0,5,987000,E5,"DERIVED: rent REAL-anchored (E7), area/overhead/capacity ASSUMED"
+DC-PES,EXISTING,168000,45,2580,17,17200,7740,1,18.512,0,5,337000,E5,"DERIVED: rent REAL-anchored (E7), area/overhead/capacity ASSUMED"
+DC-GRW,CANDIDATE,218000,40,3760,16,25000,11280,0,18.512,12000000,5,436000,E5 (sales office only),"DERIVED: rent REAL-anchored (E7), area/overhead/capacity ASSUMED"
+DC-SKR,CANDIDATE,164000,30,3760,15,25000,11280,0,18.512,12000000,5,327000,none,"DERIVED: rent REAL-anchored (E7), area/overhead/capacity ASSUMED"
+DC-BWP,CANDIDATE,153000,28,3760,15,25000,11280,0,18.512,12000000,5,305000,none,"DERIVED: rent REAL-anchored (E7), area/overhead/capacity ASSUMED"
+DC-SGD,CANDIDATE,164000,30,3760,15,25000,11280,0,18.512,12000000,5,327000,none,"DERIVED: rent REAL-anchored (E7), area/overhead/capacity ASSUMED"

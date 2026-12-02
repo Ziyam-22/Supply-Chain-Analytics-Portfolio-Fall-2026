@@ -1,0 +1,73 @@
+plant_id,month,production_capacity_shippers,dispatch_capacity_shippers,variable_cost_PKR_per_shipper,min_commitment_shippers,provenance_tag
+P01,2024-01,244400,232180,1050.57,93800,capacity ASSUMED from REAL E2 plant speed; cost = M2 BOM + ASSUMED conversion
+P02,2024-01,97800,92910,1134.62,0,ASSUMED (speculative backup plant)
+P01,2024-02,244400,232180,1050.57,93800,capacity ASSUMED from REAL E2 plant speed; cost = M2 BOM + ASSUMED conversion
+P02,2024-02,97800,92910,1134.62,0,ASSUMED (speculative backup plant)
+P01,2024-03,244400,232180,1050.57,93800,capacity ASSUMED from REAL E2 plant speed; cost = M2 BOM + ASSUMED conversion
+P02,2024-03,97800,92910,1134.62,0,ASSUMED (speculative backup plant)
+P01,2024-04,244400,232180,1050.57,93800,capacity ASSUMED from REAL E2 plant speed; cost = M2 BOM + ASSUMED conversion
+P02,2024-04,97800,92910,1134.62,0,ASSUMED (speculative backup plant)
+P01,2024-05,244400,232180,1050.57,93800,capacity ASSUMED from REAL E2 plant speed; cost = M2 BOM + ASSUMED conversion
+P02,2024-05,97800,92910,1134.62,0,ASSUMED (speculative backup plant)
+P01,2024-06,244400,232180,1050.57,93800,capacity ASSUMED from REAL E2 plant speed; cost = M2 BOM + ASSUMED conversion
+P02,2024-06,97800,92910,1134.62,0,ASSUMED (speculative backup plant)
+P01,2024-07,244400,232180,1050.57,93800,capacity ASSUMED from REAL E2 plant speed; cost = M2 BOM + ASSUMED conversion
+P02,2024-07,97800,92910,1134.62,0,ASSUMED (speculative backup plant)
+P01,2024-08,244400,232180,1050.57,93800,capacity ASSUMED from REAL E2 plant speed; cost = M2 BOM + ASSUMED conversion
+P02,2024-08,97800,92910,1134.62,0,ASSUMED (speculative backup plant)
+P01,2024-09,244400,232180,1050.57,93800,capacity ASSUMED from REAL E2 plant speed; cost = M2 BOM + ASSUMED conversion
+P02,2024-09,97800,92910,1134.62,0,ASSUMED (speculative backup plant)
+P01,2024-10,244400,232180,1050.57,93800,capacity ASSUMED from REAL E2 plant speed; cost = M2 BOM + ASSUMED conversion
+P02,2024-10,97800,92910,1134.62,0,ASSUMED (speculative backup plant)
+P01,2024-11,244400,232180,1050.57,93800,capacity ASSUMED from REAL E2 plant speed; cost = M2 BOM + ASSUMED conversion
+P02,2024-11,97800,92910,1134.62,0,ASSUMED (speculative backup plant)
+P01,2024-12,244400,232180,1050.57,93800,capacity ASSUMED from REAL E2 plant speed; cost = M2 BOM + ASSUMED conversion
+P02,2024-12,97800,92910,1134.62,0,ASSUMED (speculative backup plant)
+P01,2025-01,244400,232180,1050.57,93800,capacity ASSUMED from REAL E2 plant speed; cost = M2 BOM + ASSUMED conversion
+P02,2025-01,97800,92910,1134.62,0,ASSUMED (speculative backup plant)
+P01,2025-02,244400,232180,1050.57,93800,capacity ASSUMED from REAL E2 plant speed; cost = M2 BOM + ASSUMED conversion
+P02,2025-02,97800,92910,1134.62,0,ASSUMED (speculative backup plant)
+P01,2025-03,244400,232180,1050.57,93800,capacity ASSUMED from REAL E2 plant speed; cost = M2 BOM + ASSUMED conversion
+P02,2025-03,97800,92910,1134.62,0,ASSUMED (speculative backup plant)
+P01,2025-04,244400,232180,1050.57,93800,capacity ASSUMED from REAL E2 plant speed; cost = M2 BOM + ASSUMED conversion
+P02,2025-04,97800,92910,1134.62,0,ASSUMED (speculative backup plant)
+P01,2025-05,244400,232180,1050.57,93800,capacity ASSUMED from REAL E2 plant speed; cost = M2 BOM + ASSUMED conversion
+P02,2025-05,97800,92910,1134.62,0,ASSUMED (speculative backup plant)
+P01,2025-06,244400,232180,1050.57,93800,capacity ASSUMED from REAL E2 plant speed; cost = M2 BOM + ASSUMED conversion
+P02,2025-06,97800,92910,1134.62,0,ASSUMED (speculative backup plant)
+P01,2025-07,244400,232180,1050.57,93800,capacity ASSUMED from REAL E2 plant speed; cost = M2 BOM + ASSUMED conversion
+P02,2025-07,97800,92910,1134.62,0,ASSUMED (speculative backup plant)
+P01,2025-08,244400,232180,1050.57,93800,capacity ASSUMED from REAL E2 plant speed; cost = M2 BOM + ASSUMED conversion
+P02,2025-08,97800,92910,1134.62,0,ASSUMED (speculative backup plant)
+P01,2025-09,244400,232180,1050.57,93800,capacity ASSUMED from REAL E2 plant speed; cost = M2 BOM + ASSUMED conversion
+P02,2025-09,97800,92910,1134.62,0,ASSUMED (speculative backup plant)
+P01,2025-10,244400,232180,1050.57,93800,capacity ASSUMED from REAL E2 plant speed; cost = M2 BOM + ASSUMED conversion
+P02,2025-10,97800,92910,1134.62,0,ASSUMED (speculative backup plant)
+P01,2025-11,244400,232180,1050.57,93800,capacity ASSUMED from REAL E2 plant speed; cost = M2 BOM + ASSUMED conversion
+P02,2025-11,97800,92910,1134.62,0,ASSUMED (speculative backup plant)
+P01,2025-12,244400,232180,1050.57,93800,capacity ASSUMED from REAL E2 plant speed; cost = M2 BOM + ASSUMED conversion
+P02,2025-12,97800,92910,1134.62,0,ASSUMED (speculative backup plant)
+P01,2026-01,244400,232180,1050.57,93800,capacity ASSUMED from REAL E2 plant speed; cost = M2 BOM + ASSUMED conversion
+P02,2026-01,97800,92910,1134.62,0,ASSUMED (speculative backup plant)
+P01,2026-02,244400,232180,1050.57,93800,capacity ASSUMED from REAL E2 plant speed; cost = M2 BOM + ASSUMED conversion
+P02,2026-02,97800,92910,1134.62,0,ASSUMED (speculative backup plant)
+P01,2026-03,244400,232180,1050.57,93800,capacity ASSUMED from REAL E2 plant speed; cost = M2 BOM + ASSUMED conversion
+P02,2026-03,97800,92910,1134.62,0,ASSUMED (speculative backup plant)
+P01,2026-04,244400,232180,1050.57,93800,capacity ASSUMED from REAL E2 plant speed; cost = M2 BOM + ASSUMED conversion
+P02,2026-04,97800,92910,1134.62,0,ASSUMED (speculative backup plant)
+P01,2026-05,244400,232180,1050.57,93800,capacity ASSUMED from REAL E2 plant speed; cost = M2 BOM + ASSUMED conversion
+P02,2026-05,97800,92910,1134.62,0,ASSUMED (speculative backup plant)
+P01,2026-06,244400,232180,1050.57,93800,capacity ASSUMED from REAL E2 plant speed; cost = M2 BOM + ASSUMED conversion
+P02,2026-06,97800,92910,1134.62,0,ASSUMED (speculative backup plant)
+P01,2026-07,244400,232180,1050.57,93800,capacity ASSUMED from REAL E2 plant speed; cost = M2 BOM + ASSUMED conversion
+P02,2026-07,97800,92910,1134.62,0,ASSUMED (speculative backup plant)
+P01,2026-08,244400,232180,1050.57,93800,capacity ASSUMED from REAL E2 plant speed; cost = M2 BOM + ASSUMED conversion
+P02,2026-08,97800,92910,1134.62,0,ASSUMED (speculative backup plant)
+P01,2026-09,244400,232180,1050.57,93800,capacity ASSUMED from REAL E2 plant speed; cost = M2 BOM + ASSUMED conversion
+P02,2026-09,97800,92910,1134.62,0,ASSUMED (speculative backup plant)
+P01,2026-10,244400,232180,1050.57,93800,capacity ASSUMED from REAL E2 plant speed; cost = M2 BOM + ASSUMED conversion
+P02,2026-10,97800,92910,1134.62,0,ASSUMED (speculative backup plant)
+P01,2026-11,244400,232180,1050.57,93800,capacity ASSUMED from REAL E2 plant speed; cost = M2 BOM + ASSUMED conversion
+P02,2026-11,97800,92910,1134.62,0,ASSUMED (speculative backup plant)
+P01,2026-12,244400,232180,1050.57,93800,capacity ASSUMED from REAL E2 plant speed; cost = M2 BOM + ASSUMED conversion
+P02,2026-12,97800,92910,1134.62,0,ASSUMED (speculative backup plant)
