@@ -1,0 +1,205 @@
+table,column,unit_or_type,description
+constraints,constraint_id,key,Constraint ID
+constraints,constraint_type,enum,SERVICE_TIME / PLANT_CAPACITY / CONTRACT_MIN / DC_CAPACITY / DC_STORAGE / FLEET_CAPACITY / SOURCING_*
+constraints,scope,text,Node or lane the constraint applies to
+constraints,value,number,Right-hand side
+constraints,unit,text,Unit of value
+constraints,sense,text,"<=, >= or ="
+constraints,note,text,Description
+constraints,provenance_tag,text,REAL / DERIVED / ASSUMED / SYNTHETIC tag with method
+dc_costs,dc_id,key,FK to nodes.node_id (DC)
+dc_costs,status,enum,EXISTING / CANDIDATE / BACKUP_SPECULATIVE / DEMAND
+dc_costs,fixed_monthly_cost_PKR,PKR/month,Rent x area x 1.45 overhead
+dc_costs,rent_PKR_per_sqft_month,PKR/sq ft,Anchored on E7
+dc_costs,storage_area_sqft,sq ft,Pallet positions x 20
+dc_costs,handling_cost_PKR_per_shipper,PKR/shipper,Handling
+dc_costs,throughput_capacity_shippers_per_month,shippers/month,"Existing: 1.30 x peak baseline issues; candidates: 25,000"
+dc_costs,storage_capacity_shippers,shippers,45% of monthly throughput
+dc_costs,opening_decision_baseline,0/1,1 = open in as-is network
+dc_costs,holding_cost_PKR_per_shipper_month,PKR/shipper-month,25% x PKR 32.91 x 27 / 12
+dc_costs,setup_capex_PKR,PKR,One-off cost to open a candidate
+dc_costs,capex_life_years,years,Amortisation period
+dc_costs,exit_cost_PKR,PKR,One-off cost to close an existing DC (2 months fixed cost)
+dc_costs,evidence_ref,text,Evidence IDs in 00_Evidence/evidence_pack.csv
+dc_costs,provenance_tag,text,REAL / DERIVED / ASSUMED / SYNTHETIC tag with method
+dc_inventory_monthly,dc_id,key,FK to nodes.node_id (DC)
+dc_inventory_monthly,month,YYYY-MM,Calendar month
+dc_inventory_monthly,opening_stock_shippers,shippers,Opening stock
+dc_inventory_monthly,receipts_shippers,shippers,"Tier-1 received quantity, booked in dispatch month"
+dc_inventory_monthly,issues_shippers,shippers,Tier-2 shipped quantity
+dc_inventory_monthly,closing_stock_shippers,shippers,Opening + receipts - issues
+dc_inventory_monthly,avg_stock_shippers,shippers,(Opening + closing)/2
+dc_inventory_monthly,holding_cost_PKR,PKR,avg stock x holding / 12
+dc_inventory_monthly,handling_cost_PKR,PKR,issues x handling cost
+dc_inventory_monthly,is_projected,0/1,1 = Dec 2026 (not yet actual)
+dc_inventory_monthly,provenance_tag,text,REAL / DERIVED / ASSUMED / SYNTHETIC tag with method
+demand_monthly,month,YYYY-MM,Calendar month
+demand_monthly,year,year,Calendar year
+demand_monthly,month_num,1-12,Calendar month number
+demand_monthly,product_id,key,"FV-MG-200 (Fruita Vitals Mango 200 ml, BOM v1.0)"
+demand_monthly,zone_id,key,FK to nodes.node_id (demand zone)
+demand_monthly,unconstrained_demand_shippers,shippers,True demand; annual sum reconciles to the derived volume anchor
+demand_monthly,fulfilled_demand_shippers,shippers,Demand actually served (= sum of DC->zone shipments dispatched that month)
+demand_monthly,lost_sales_shippers,shippers,Unconstrained - fulfilled
+demand_monthly,unconstrained_demand_packs,packs,Shippers x 27
+demand_monthly,seasonal_index,ratio,Monthly index; mean = 1.0 per zone-year
+demand_monthly,ramadan_days,days,Ramadan days falling in the month
+demand_monthly,is_ramadan_month,0/1,Any Ramadan day in month
+demand_monthly,is_eid_fitr_month,0/1,Month containing Eid-ul-Fitr
+demand_monthly,is_mango_season,0/1,May-Aug
+demand_monthly,is_fuel_shock_month,0/1,April 2026 diesel/freight shock (E6)
+demand_monthly,is_projected,0/1,1 = Dec 2026 (not yet actual)
+demand_monthly,provenance_tag,text,REAL / DERIVED / ASSUMED / SYNTHETIC tag with method
+fact_lane_month,lane_id,key,FK to lanes_and_distances.lane_id
+fact_lane_month,origin_id,key,FK to nodes.node_id
+fact_lane_month,dest_id,key,FK to nodes.node_id
+fact_lane_month,tier,enum,PLANT_DC (replenishment) or DC_ZONE (delivery to demand zone)
+fact_lane_month,month,YYYY-MM,Calendar month
+fact_lane_month,shipments,count,Trucks dispatched in month
+fact_lane_month,delivered_shipments,count,Of which DELIVERED
+fact_lane_month,shippers_shipped,shippers,Sum shipped
+fact_lane_month,shippers_received,shippers,Sum received (delivered only)
+fact_lane_month,tonnes,tonnes,Sum weight
+fact_lane_month,tonne_km,t-km,Sum weight x km
+fact_lane_month,freight_PKR,PKR,Sum freight
+fact_lane_month,on_time_shipments,count,Delivered on time
+fact_lane_month,otif_shipments,count,Delivered on time and in full
+fact_lane_month,damage_shippers,shippers,Sum damaged
+fact_lane_month,provenance_tag,text,REAL / DERIVED / ASSUMED / SYNTHETIC tag with method
+freight_rates,rate_id,key,lane + truck type
+freight_rates,lane_id,key,FK to lanes_and_distances.lane_id
+freight_rates,truck_type,enum,S / M / L / XL
+freight_rates,currency,text,PKR
+freight_rates,pkr_per_shipper_fixed,PKR/shipper,Fixed per-unit charge (0 in baseline)
+freight_rates,pkr_per_shipper_km,PKR/shipper-km,Variable rate at fuel index 1.0
+freight_rates,pkr_per_tonne_km,PKR/t-km,Same rate expressed per tonne-km
+freight_rates,fuel_index_base,ratio,1.0 = diesel Rs335.86/L
+freight_rates,fuel_pass_through,ratio,Share of diesel change passed to freight (0.73)
+freight_rates,truck_capacity_pallets,pallets,Cube-limited truck capacity
+freight_rates,truck_capacity_shippers,shippers,Pallets x 60
+freight_rates,truck_capacity_tonnes,tonnes,Shippers x 0.005986
+freight_rates,min_charge_PKR,PKR,Minimum charge per trip
+freight_rates,volume_discount_pct,fraction,0 in baseline; 5% used in scenario S5
+freight_rates,discount_threshold_shippers_per_month,shippers,Lane volume above which discount applies
+freight_rates,provenance_tag,text,REAL / DERIVED / ASSUMED / SYNTHETIC tag with method
+fuel_index_monthly,month,YYYY-MM,Calendar month
+fuel_index_monthly,diesel_PKR_per_litre,PKR/L,Monthly average diesel price
+fuel_index_monthly,fuel_index,ratio,Diesel / 335.86
+fuel_index_monthly,freight_multiplier,ratio,1 + 0.73 x (fuel_index - 1)
+fuel_index_monthly,provenance_tag,text,REAL / DERIVED / ASSUMED / SYNTHETIC tag with method
+inventory_params,dc_id,key,FK to nodes.node_id (DC)
+inventory_params,product_id,key,"FV-MG-200 (Fruita Vitals Mango 200 ml, BOM v1.0)"
+inventory_params,catchment_zones,text,Zones whose demand this DC serves for parameter purposes
+inventory_params,catchment_basis,text,Rule used for catchment
+inventory_params,annual_demand_shippers_2026,shippers,Catchment demand 2026
+inventory_params,avg_daily_demand_shippers,shippers/day,Annual / 365
+inventory_params,cv_demand,ratio,M2 CV carried forward
+inventory_params,std_daily_demand_shippers,shippers/day,CV x mean
+inventory_params,avg_lead_time_days,days,From P01 lane
+inventory_params,std_lead_time_days,days,From P01 lane
+inventory_params,service_level,fraction,0.95 (M2)
+inventory_params,z_value,z,1.645 (M2)
+inventory_params,sigma_DLT_shippers,shippers,sqrt(L x sd_d^2 + d^2 x sd_L^2)
+inventory_params,safety_stock_shippers,shippers,z x sigma_DLT
+inventory_params,demand_during_LT_shippers,shippers,d x L
+inventory_params,reorder_point_shippers,shippers,d x L + SS
+inventory_params,eoq_shippers,shippers,"sqrt(2DS/H), S = PKR 2,500, H = 25% x PKR 888.57/shipper"
+inventory_params,order_qty_shippers,shippers,"EOQ rounded up to 60-shipper pallets, floor 9 pallets"
+inventory_params,order_cost_PKR,PKR,M2 value
+inventory_params,annual_holding_rate,fraction,M2 value 0.25
+inventory_params,holding_cost_PKR_per_shipper_year,PKR/shipper-yr,0.25 x 32.91 x 27
+inventory_params,m2_avg_lead_time_days,days,M2 reference (existing DCs)
+inventory_params,m2_cv_demand,ratio,M2 reference
+inventory_params,m2_current_rop_packs,packs,M2 baseline ROP at M2 scale (for reference only)
+inventory_params,m2_link,text,What was carried from M2
+inventory_params,provenance_tag,text,REAL / DERIVED / ASSUMED / SYNTHETIC tag with method
+lanes_and_distances,lane_id,key,FK to lanes_and_distances.lane_id
+lanes_and_distances,origin_id,key,FK to nodes.node_id
+lanes_and_distances,dest_id,key,FK to nodes.node_id
+lanes_and_distances,tier,enum,PLANT_DC (replenishment) or DC_ZONE (delivery to demand zone)
+lanes_and_distances,mode,enum,ROAD (rail not evidenced; excluded)
+lanes_and_distances,straight_km,km,Haversine distance
+lanes_and_distances,road_km,km,Straight km x circuity (min 20 km)
+lanes_and_distances,circuity_factor,ratio,1.30 ASSUMED
+lanes_and_distances,transit_days,days,ceil(road_km / 350)
+lanes_and_distances,lt_mean_days,days,Mean lead time (M2-derived for P01->existing DCs)
+lanes_and_distances,lt_sd_days,days,Lead-time standard deviation
+lanes_and_distances,promised_lt_days,days,Promised lead time
+lanes_and_distances,feasible_lane,0/1,1 = service window and sourcing rules satisfied
+lanes_and_distances,service_restriction,text,Reason a lane is infeasible
+lanes_and_distances,baseline_lane_flag,0/1,1 = lane used by the as-is dispatch rule
+lanes_and_distances,provenance_tag,text,REAL / DERIVED / ASSUMED / SYNTHETIC tag with method
+m2_dc_carryover,m2_dc,key,M2 DC id
+m2_dc_carryover,m2_share_of_mango_demand,fraction,M2 share of FV-MG-200 demand
+m2_dc_carryover,m2_avg_daily_packs,packs/day,M2 mean daily demand
+m2_dc_carryover,m2_cv_demand,ratio,M2 CV
+m2_dc_carryover,m2_avg_lt_days,days,M2 mean lead time
+m2_dc_carryover,m2_std_lt_days,days,M2 lead-time sd
+m2_dc_carryover,m2_promised_lt_days,days,M2 promised LT
+m2_dc_carryover,m2_on_time_pct,%,M2 on-time %
+m2_dc_carryover,m2_current_rop_packs,packs,M2 current ROP
+m2_dc_carryover,provenance_tag,text,REAL / DERIVED / ASSUMED / SYNTHETIC tag with method
+m2_global,parameter,text,Parameter
+m2_global,value,number,Value
+m2_global,source,text,Source
+m2_season_pattern,month,YYYY-MM,Calendar month
+m2_season_pattern,m2_base_seasonal_factor,ratio,M2 non-Ramadan median seasonal factor
+m2_season_pattern,provenance_tag,text,REAL / DERIVED / ASSUMED / SYNTHETIC tag with method
+nodes,node_id,key,"Plant P01-P02, DC-xxx, or zone Z01-Z12"
+nodes,node_name,text,Name
+nodes,node_type,enum,PLANT / DC / ZONE
+nodes,status,enum,EXISTING / CANDIDATE / BACKUP_SPECULATIVE / DEMAND
+nodes,province,text,Province
+nodes,lat,deg,Latitude (approximate city/plant location)
+nodes,lon,deg,Longitude
+nodes,coordinate_basis,text,How the coordinate was chosen
+nodes,throughput_capacity_shippers_per_month,shippers/month,Plant production or DC handling capacity
+nodes,storage_capacity_shippers,shippers,DC storage capacity
+nodes,speculative_flag,0/1,1 = location or role is speculative / not public
+nodes,evidence_ref,text,Evidence IDs in 00_Evidence/evidence_pack.csv
+nodes,provenance_tag,text,REAL / DERIVED / ASSUMED / SYNTHETIC tag with method
+scenarios,scenario_id,key,S0-S5
+scenarios,scenario_name,text,Name
+scenarios,parameter,text,Parameter changed
+scenarios,scope,text,Where it applies
+scenarios,multiplier_or_value,number,Multiplier or value applied
+scenarios,description,text,Definition
+scenarios,provenance_tag,text,REAL / DERIVED / ASSUMED / SYNTHETIC tag with method
+shipments,shipment_id,key,One truck movement
+shipments,order_id,key,ORD (DC->zone) or PO (plant->DC); one order can have 1-4 trucks - do NOT sum order-level fields
+shipments,tier,enum,PLANT_DC (replenishment) or DC_ZONE (delivery to demand zone)
+shipments,lane_id,key,FK to lanes_and_distances.lane_id
+shipments,origin_id,key,FK to nodes.node_id
+shipments,dest_id,key,FK to nodes.node_id
+shipments,truck_type,enum,S/M/L/XL
+shipments,rate_id,key,FK to freight_rates
+shipments,dispatch_date,date,Dispatch
+shipments,promised_date,date,Dispatch + promised lead time
+shipments,delivered_date,date,Null while IN_TRANSIT / PLANNED (open cases by design)
+shipments,delivery_status,enum,DELIVERED / IN_TRANSIT (after 30 Nov 2026) / PLANNED (dispatch from 1 Dec 2026)
+shipments,quantity_shipped_shippers,shippers,Loaded quantity (the additive quantity measure)
+shipments,quantity_received_shippers,shippers,Shipped - damage - short-shipped
+shipments,pallets,pallets,ceil(shippers/60)
+shipments,weight_tonnes,tonnes,Shippers x 0.005986
+shipments,distance_km,km,Lane road km
+shipments,freight_PKR,PKR,"max(min charge, rate x km x shippers x fuel multiplier)"
+shipments,fuel_index,ratio,Fuel index of dispatch month
+shipments,damage_shippers,shippers,Damaged on arrival
+shipments,short_shipped_shippers,shippers,Partial delivery shortfall (plant->DC)
+shipments,disruption_flag,0/1,Disruption event (+2-4 days)
+shipments,delay_days,days,Actual - promised lead time
+shipments,provenance_tag,text,REAL / DERIVED / ASSUMED / SYNTHETIC tag with method
+shipments,on_time_flag,0/1,Delivered <= promised date
+shipments,in_full_flag,0/1,No damage and no shortage
+shipments,otif_flag,0/1,on_time x in_full
+supply,plant_id,key,FK to nodes.node_id (plant)
+supply,month,YYYY-MM,Calendar month
+supply,production_capacity_shippers,shippers/month,Mango allocation of plant capacity
+supply,dispatch_capacity_shippers,shippers/month,95% of production capacity (dock limit)
+supply,variable_cost_PKR_per_shipper,PKR/shipper,(BOM direct material + conversion) x 27; backup plant +8%
+supply,min_commitment_shippers,shippers/month,Minimum dispatch commitment
+supply,provenance_tag,text,REAL / DERIVED / ASSUMED / SYNTHETIC tag with method
+unit_conversions,from_uom,text,Source unit
+unit_conversions,to_uom,text,Target unit
+unit_conversions,factor,number,Multiply from-quantity by factor
+unit_conversions,source,text,Provenance
