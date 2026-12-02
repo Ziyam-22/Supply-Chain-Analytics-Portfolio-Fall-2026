@@ -1,0 +1,571 @@
+table,field,unit_or_type,description,provenance_default
+bid_evaluations,evaluation_id,key,Evaluation key,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+bid_evaluations,rfq_id,key,FK to rfq_events.rfq_id (null when no RFQ),SYNTHETIC (calibrated); REAL anchors only where E-items say so
+bid_evaluations,supplier_id,key,FK to supplier_master.supplier_id,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+bid_evaluations,technical_score,0-100,Technical score,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+bid_evaluations,commercial_score,0-100,Commercial score,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+bid_evaluations,weight_technical,fraction,Technical weight,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+bid_evaluations,weight_commercial,fraction,Commercial weight,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+bid_evaluations,total_score,0-100,Weighted score,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+bid_evaluations,rank,int,Rank (1 = best),SYNTHETIC (calibrated); REAL anchors only where E-items say so
+bid_evaluations,evaluator_role,text,Evaluator role,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+bid_evaluations,evaluation_date,date,Evaluation date (YYYY-MM-DD),SYNTHETIC (calibrated); REAL anchors only where E-items say so
+bid_evaluations,provenance_tag,text,REAL / DERIVED / ASSUMED / SYNTHETIC tag with method,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+company_sites_departments,site_dept_id,key,Row key: site x department,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+company_sites_departments,site_id,key,FK to company_sites_departments.site_id,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+company_sites_departments,site_name,text,Site name,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+company_sites_departments,site_type,enum,PLANT / WAREHOUSE / HQ,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+company_sites_departments,location,text,City,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+company_sites_departments,department_id,key,Department code,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+company_sites_departments,department_name,text,Department name,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+company_sites_departments,cost_center,text,Cost centre code,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+company_sites_departments,is_producing_site,0/1,1 = produces FV-MG-200,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+company_sites_departments,provenance_tag,text,REAL / DERIVED / ASSUMED / SYNTHETIC tag with method,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+contracts_price_agreements,contract_id,key,FK to contracts_price_agreements.contract_id (null = off contract),SYNTHETIC (calibrated); REAL anchors only where E-items say so
+contracts_price_agreements,supplier_id,key,FK to supplier_master.supplier_id,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+contracts_price_agreements,material_id,key,FK to materials_machines.material_id,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+contracts_price_agreements,valid_from,date,Start,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+contracts_price_agreements,valid_to,date,End,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+contracts_price_agreements,currency,ISO,PKR or USD,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+contracts_price_agreements,price_basis,enum,FIXED_FOR_YEAR or INDEXED_SEASONAL,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+contracts_price_agreements,agreed_unit_price_ccy,ccy/uom,Contract price,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+contracts_price_agreements,ordering_uom,text,Unit in which the item is bought,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+contracts_price_agreements,annual_commitment_qty,ordering uom,Annual volume commitment,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+contracts_price_agreements,min_order_qty,ordering uom,MOQ,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+contracts_price_agreements,volume_rebate_threshold_qty,ordering uom,Volume above which rebate applies,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+contracts_price_agreements,volume_rebate_pct,%,Rebate %,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+contracts_price_agreements,payment_terms_days,days,Payment terms,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+contracts_price_agreements,quoted_lead_time_days,days,Lead time quoted by supplier,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+contracts_price_agreements,incoterm,text,Delivery terms,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+contracts_price_agreements,sourcing_strategy,enum,SOLE / DUAL / MULTI,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+contracts_price_agreements,supplier_share_pct,%,Share of volume awarded,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+contracts_price_agreements,status,enum,Document / case status,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+contracts_price_agreements,planned_calloff_lines,count,Planned call-off lines,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+contracts_price_agreements,provenance_tag,text,REAL / DERIVED / ASSUMED / SYNTHETIC tag with method,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+contracts_price_agreements,tender_rfq_id,key,RFQ that created the contract,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+credit_debit_notes,note_id,key,Note key,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+credit_debit_notes,note_type,enum,CREDIT / DEBIT,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+credit_debit_notes,supplier_id,key,FK to supplier_master.supplier_id,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+credit_debit_notes,invoice_id,key,FK to invoice_headers.invoice_id,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+credit_debit_notes,invoice_line_id,key,FK to invoice_lines.invoice_line_id,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+credit_debit_notes,exception_id,key,FK to three_way_match_exceptions.exception_id,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+credit_debit_notes,po_line_id,key,FK to po_lines.po_line_id,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+credit_debit_notes,note_date,date,Note date (YYYY-MM-DD),SYNTHETIC (calibrated); REAL anchors only where E-items say so
+credit_debit_notes,reason_code,enum,PRICE_CORRECTION / DISCOUNT_RECOVERY / QUALITY / SHORT_SHIP,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+credit_debit_notes,amount_ex_tax_PKR,PKR,Amount ex tax,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+credit_debit_notes,tax_PKR,PKR,Tax,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+credit_debit_notes,total_PKR,PKR,Total,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+credit_debit_notes,status,enum,Document / case status,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+credit_debit_notes,applied_to_payment_flag,0/1,Applied against a payment,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+credit_debit_notes,provenance_tag,text,REAL / DERIVED / ASSUMED / SYNTHETIC tag with method,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+equipment_material_links,link_id,key,Link key,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+equipment_material_links,eq_id,key,Equipment id,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+equipment_material_links,material_id,key,FK to materials_machines.material_id,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+equipment_material_links,link_type,enum,SPARE / CONSUMABLE / SERVICE,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+equipment_material_links,usage_basis,text,How the item is used,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+equipment_material_links,critical_spare_flag,0/1,Critical spare,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+equipment_material_links,provenance_tag,text,REAL / DERIVED / ASSUMED / SYNTHETIC tag with method,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+fx_price_index_monthly,month,YYYY-MM,Calendar month,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+fx_price_index_monthly,month_index,int,0 = Jan 2024,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+fx_price_index_monthly,usd_pkr,PKR per USD,"FX path (Nov-2025 and Nov-2026 REAL anchors, rest ASSUMED)",SYNTHETIC (calibrated); REAL anchors only where E-items say so
+fx_price_index_monthly,local_price_index,index,Local price index (Jan 2024 = 1),SYNTHETIC (calibrated); REAL anchors only where E-items say so
+fx_price_index_monthly,usd_price_index,index,USD price index,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+fx_price_index_monthly,provenance_tag,text,REAL / DERIVED / ASSUMED / SYNTHETIC tag with method,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+grn_headers,grn_id,key,FK to grn_headers.grn_id,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+grn_headers,supplier_id,key,FK to supplier_master.supplier_id,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+grn_headers,site_id,key,FK to company_sites_departments.site_id,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+grn_headers,grn_date,date,Grn date (YYYY-MM-DD),SYNTHETIC (calibrated); REAL anchors only where E-items say so
+grn_headers,grn_type,enum,PO_RECEIPT / RETURN,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+grn_headers,received_by,key,Receiving user,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+grn_headers,delivery_note_no,text,Delivery note,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+grn_headers,storage_location,text,Storage location,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+grn_headers,posting_status,enum,POSTED / PENDING,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+grn_headers,provenance_tag,text,REAL / DERIVED / ASSUMED / SYNTHETIC tag with method,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+grn_lines,grn_line_id,key,GRN line key,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+grn_lines,grn_id,key,FK to grn_headers.grn_id,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+grn_lines,po_line_id,key,FK to po_lines.po_line_id,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+grn_lines,asn_id,key,FK to shipments_asn.asn_id,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+grn_lines,material_id,key,FK to materials_machines.material_id,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+grn_lines,received_qty,ordering uom,Quantity received,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+grn_lines,accepted_qty,ordering uom,Quantity accepted after inspection,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+grn_lines,rejected_qty,ordering uom,Quantity rejected,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+grn_lines,pending_inspection_qty,ordering uom,Quantity received but not yet inspected,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+grn_lines,uom,text,Unit of measure of the quantity on this row,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+grn_lines,lot_batch_no,text,Lot / batch,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+grn_lines,expiry_date,date,Expiry date (YYYY-MM-DD),SYNTHETIC (calibrated); REAL anchors only where E-items say so
+grn_lines,inspection_id,key,FK to quality_inspections.inspection_id,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+grn_lines,ncr_id,key,FK to ncr_cases.ncr_id,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+grn_lines,grn_date,date,Receipt date,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+grn_lines,days_vs_promised,days,Receipt date minus promised date,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+grn_lines,unit_price_at_po_ccy,ccy/uom,PO price at receipt,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+grn_lines,customs_duty_est_PKR,PKR,Estimated customs duty,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+grn_lines,provenance_tag,text,REAL / DERIVED / ASSUMED / SYNTHETIC tag with method,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+invoice_headers,invoice_id,key,FK to invoice_headers.invoice_id,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+invoice_headers,supplier_invoice_no,text,Supplier's invoice number,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+invoice_headers,supplier_id,key,FK to supplier_master.supplier_id,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+invoice_headers,site_id,key,FK to company_sites_departments.site_id,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+invoice_headers,invoice_date,date,Invoice date (YYYY-MM-DD),SYNTHETIC (calibrated); REAL anchors only where E-items say so
+invoice_headers,received_date,date,Date received by AP,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+invoice_headers,currency,ISO,PKR or USD,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+invoice_headers,fx_rate_at_invoice,PKR per ccy,FX at invoice,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+invoice_headers,payment_terms_days,days,Payment terms,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+invoice_headers,due_date,date,Due date (YYYY-MM-DD),SYNTHETIC (calibrated); REAL anchors only where E-items say so
+invoice_headers,invoice_type,enum,STANDARD / PROFORMA,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+invoice_headers,status,enum,Document / case status,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+invoice_headers,duplicate_flag,0/1,Duplicate invoice (error case),SYNTHETIC (calibrated); REAL anchors only where E-items say so
+invoice_headers,total_gross_PKR,PKR,Gross,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+invoice_headers,total_discount_PKR,PKR,Discount,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+invoice_headers,total_tax_PKR,PKR,Tax,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+invoice_headers,total_invoice_PKR,PKR,Invoice total,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+invoice_headers,provenance_tag,text,REAL / DERIVED / ASSUMED / SYNTHETIC tag with method,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+invoice_headers,net_due_PKR,PKR,Due after credit notes,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+invoice_headers,paid_PKR,PKR,Paid to date,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+invoice_lines,invoice_line_id,key,FK to invoice_lines.invoice_line_id,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+invoice_lines,invoice_id,key,FK to invoice_headers.invoice_id,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+invoice_lines,grn_line_id,key,FK to grn_lines.grn_line_id,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+invoice_lines,po_line_id,key,FK to po_lines.po_line_id,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+invoice_lines,material_id,key,FK to materials_machines.material_id,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+invoice_lines,billed_qty,ordering uom,Quantity billed,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+invoice_lines,uom,text,Unit of measure of the quantity on this row,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+invoice_lines,unit_price_ccy,ccy/uom,Unit price in document currency,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+invoice_lines,po_unit_price_ccy,ccy/uom,Unit price on the PO (for match),SYNTHETIC (calibrated); REAL anchors only where E-items say so
+invoice_lines,fx_rate,PKR per ccy,FX applied on the row,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+invoice_lines,gross_amount_PKR,PKR,Gross,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+invoice_lines,agreed_discount_pct,%,Contract discount due,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+invoice_lines,realised_discount_pct,%,Discount actually taken,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+invoice_lines,discount_amount_PKR,PKR,Discount amount,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+invoice_lines,tax_rate,fraction,Sales tax rate on the line,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+invoice_lines,tax_amount_PKR,PKR,Tax,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+invoice_lines,net_amount_PKR,PKR,Line net,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+invoice_lines,expected_qty_at_match,ordering uom,Quantity expected at three-way match,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+invoice_lines,duplicate_flag,0/1,Duplicate line,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+invoice_lines,provenance_tag,text,REAL / DERIVED / ASSUMED / SYNTHETIC tag with method,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+material_consumption_monthly,month,YYYY-MM,Calendar month,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+material_consumption_monthly,material_id,key,FK to materials_machines.material_id,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+material_consumption_monthly,bom_version,text,BOM version used (1.1),SYNTHETIC (calibrated); REAL anchors only where E-items say so
+material_consumption_monthly,finished_packs_produced,packs,From M3 demand x 27,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+material_consumption_monthly,net_requirement_ordering_uom,ordering uom,Net requirement,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+material_consumption_monthly,gross_requirement_ordering_uom,ordering uom,Gross requirement incl. scrap,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+material_consumption_monthly,ordering_uom,text,Unit in which the item is bought,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+material_consumption_monthly,standard_value_PKR,PKR,Gross requirement x standard price,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+material_consumption_monthly,is_projected,0/1,1 = not yet actual,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+material_consumption_monthly,provenance_tag,text,REAL / DERIVED / ASSUMED / SYNTHETIC tag with method,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+materials_machines,material_id,key,FK to materials_machines.material_id,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+materials_machines,material_name,text,Material name,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+materials_machines,material_type,enum,Direct Material / Packaging / MRO / Indirect Consumable / Service / Logistics,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+materials_machines,uom,text,Unit of measure of the quantity on this row,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+materials_machines,storage_condition,text,Storage condition,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+materials_machines,shelf_life_days,days,Shelf life,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+materials_machines,min_stock_days,days,Minimum stock days,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+materials_machines,halal_cert,0/1,Halal certified,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+materials_machines,food_grade,0/1,Food-grade,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+materials_machines,hazardous,0/1,Hazardous material,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+materials_machines,in_bom_v11,0/1,In BOM v1.1,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+materials_machines,provenance_tag,text,REAL / DERIVED / ASSUMED / SYNTHETIC tag with method,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+materials_machines,ordering_uom,text,Unit in which the item is bought,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+materials_machines,base_price_PKR,PKR/ordering uom,Base price (calibrated),SYNTHETIC (calibrated); REAL anchors only where E-items say so
+materials_machines,price_ccy,ISO,Price currency,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+materials_machines,moq,ordering uom,Minimum order quantity,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+materials_machines,criticality,enum,CRITICAL / HIGH / MEDIUM / LOW,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+materials_machines,import_flag,0/1,Imported item,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+materials_machines,lead_time_days,days,Planning lead time,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+materials_machines,purchasable,0/1,Can be bought on a PO,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+materials_machines,record_type,enum,MATERIAL or EQUIPMENT row,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+materials_machines,standard_price_2026_PKR,PKR,2026 standard price,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+materials_machines,equipment_id,key,Equipment id (equipment rows),SYNTHETIC (calibrated); REAL anchors only where E-items say so
+materials_machines,equipment_name,text,Equipment name,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+materials_machines,eq_type,text,Equipment type,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+materials_machines,plant,text,Plant,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+materials_machines,capacity_per_hr,number,Capacity per hour,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+materials_machines,uom_capacity,text,Capacity unit,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+materials_machines,vendor_assumed,text,Vendor (assumed),SYNTHETIC (calibrated); REAL anchors only where E-items say so
+materials_machines,model_assumed,text,Model (assumed),SYNTHETIC (calibrated); REAL anchors only where E-items say so
+materials_machines,maintenance_cycle_days,days,Maintenance cycle,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+materials_machines,notes,text,Notes,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+ncr_cases,ncr_id,key,FK to ncr_cases.ncr_id,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+ncr_cases,inspection_id,key,FK to quality_inspections.inspection_id,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+ncr_cases,po_line_id,key,FK to po_lines.po_line_id,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+ncr_cases,supplier_id,key,FK to supplier_master.supplier_id,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+ncr_cases,material_id,key,FK to materials_machines.material_id,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+ncr_cases,raised_date,date,Raised date (YYYY-MM-DD),SYNTHETIC (calibrated); REAL anchors only where E-items say so
+ncr_cases,defect_category,text,Defect category,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+ncr_cases,defect_narrative,text,Defect description,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+ncr_cases,severity,enum,MINOR / MAJOR / CRITICAL,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+ncr_cases,rejected_qty,ordering uom,Quantity rejected,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+ncr_cases,supplier_informed_date,date,Supplier informed,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+ncr_cases,supplier_ack_date,date,Supplier acknowledged,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+ncr_cases,supplier_response_date,date,Supplier response,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+ncr_cases,supplier_response_narrative,text,Supplier response,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+ncr_cases,corrective_action,text,Corrective action,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+ncr_cases,resolution_date,date,Resolved,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+ncr_cases,resolution_type,enum,CREDIT / REPLACE / USE_AS_IS / RETURN,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+ncr_cases,status,enum,Document / case status,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+ncr_cases,days_to_respond,days,Informed to response,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+ncr_cases,days_to_resolve,days,Raised to resolution,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+ncr_cases,provenance_tag,text,REAL / DERIVED / ASSUMED / SYNTHETIC tag with method,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+p2p_po_line_fact,po_line_id,key,FK to po_lines.po_line_id,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+p2p_po_line_fact,po_id,key,FK to po_headers.po_id,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+p2p_po_line_fact,line_no,int,Line number within the document,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+p2p_po_line_fact,pr_line_id,key,FK to pr_lines.pr_line_id,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+p2p_po_line_fact,material_id,key,FK to materials_machines.material_id,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+p2p_po_line_fact,bom_version,text,BOM version used (1.1),SYNTHETIC (calibrated); REAL anchors only where E-items say so
+p2p_po_line_fact,contract_id,key,FK to contracts_price_agreements.contract_id (null = off contract),SYNTHETIC (calibrated); REAL anchors only where E-items say so
+p2p_po_line_fact,rfq_id,key,FK to rfq_events.rfq_id (null when no RFQ),SYNTHETIC (calibrated); REAL anchors only where E-items say so
+p2p_po_line_fact,sourcing_method,enum,CONTRACT_CALLOFF / RFQ_COMPETITIVE / DIRECT_PO / EMERGENCY_SPOT,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+p2p_po_line_fact,ordered_qty,ordering uom,Quantity ordered,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+p2p_po_line_fact,uom,text,Unit of measure of the quantity on this row,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+p2p_po_line_fact,unit_price_ccy,ccy/uom,Unit price in document currency,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+p2p_po_line_fact,currency,ISO,PKR or USD,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+p2p_po_line_fact,fx_rate_at_po,PKR per ccy,FX at PO issue (1 for PKR),SYNTHETIC (calibrated); REAL anchors only where E-items say so
+p2p_po_line_fact,unit_price_PKR,PKR/uom,Unit price converted at PO FX,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+p2p_po_line_fact,standard_price_PKR,PKR/uom,Standard price at the PO date from the price index (benchmark for PPV),SYNTHETIC (calibrated); REAL anchors only where E-items say so
+p2p_po_line_fact,agreed_volume_discount_pct,%,Contract rebate % agreed for volume,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+p2p_po_line_fact,tax_rate,fraction,Sales tax rate on the line,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+p2p_po_line_fact,line_net_value_PKR,PKR,Line net value in PKR,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+p2p_po_line_fact,required_by_date,date,Required by date (YYYY-MM-DD),SYNTHETIC (calibrated); REAL anchors only where E-items say so
+p2p_po_line_fact,promised_date,date,Promised date (YYYY-MM-DD),SYNTHETIC (calibrated); REAL anchors only where E-items say so
+p2p_po_line_fact,quoted_lead_time_days,days,Lead time quoted by supplier,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+p2p_po_line_fact,off_contract_flag,0/1,1 = bought without a valid contract (maverick),SYNTHETIC (calibrated); REAL anchors only where E-items say so
+p2p_po_line_fact,criticality,enum,CRITICAL / HIGH / MEDIUM / LOW,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+p2p_po_line_fact,ship_to_site,key,Receiving site,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+p2p_po_line_fact,line_status,enum,OPEN / CLOSED / CANCELLED / PARTIAL,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+p2p_po_line_fact,cancel_date,date,Cancellation date,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+p2p_po_line_fact,provenance_tag,text,REAL / DERIVED / ASSUMED / SYNTHETIC tag with method,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+p2p_po_line_fact,n_grn,count,Number of goods receipts on the PO line,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+p2p_po_line_fact,first_grn_date,date,First receipt,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+p2p_po_line_fact,last_grn_date,date,Last receipt,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+p2p_po_line_fact,received_qty,ordering uom,Quantity received,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+p2p_po_line_fact,accepted_qty,ordering uom,Quantity accepted after inspection,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+p2p_po_line_fact,rejected_qty,ordering uom,Quantity rejected,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+p2p_po_line_fact,pending_inspection_qty,ordering uom,Quantity received but not yet inspected,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+p2p_po_line_fact,n_ncr,count,Number of NCR cases on the PO line,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+p2p_po_line_fact,ncr_open,count,Open NCR cases on the PO line,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+p2p_po_line_fact,ncr_days_to_resolve,days,Days from NCR raised to resolution,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+p2p_po_line_fact,n_invoice_lines,count,Number of invoice lines on the PO line,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+p2p_po_line_fact,billed_qty,ordering uom,Quantity billed,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+p2p_po_line_fact,invoiced_gross_PKR,PKR,Invoiced gross before discount and tax,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+p2p_po_line_fact,invoiced_discount_PKR,PKR,Discount on invoices,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+p2p_po_line_fact,invoiced_tax_PKR,PKR,Tax on invoices,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+p2p_po_line_fact,invoiced_total_PKR,PKR,Invoiced total incl. tax,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+p2p_po_line_fact,first_invoice_date,date,First invoice,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+p2p_po_line_fact,last_due_date,date,Latest due date,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+p2p_po_line_fact,credit_notes_net_PKR,PKR,Credit notes less debit notes (positive = supplier owes us),SYNTHETIC (calibrated); REAL anchors only where E-items say so
+p2p_po_line_fact,paid_alloc_PKR,PKR,Payment allocated to this PO line's invoices,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+p2p_po_line_fact,n_match_exceptions,count,Three-way-match exceptions on the PO line,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+p2p_po_line_fact,exception_value_PKR,PKR,Absolute variance value of match exceptions,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+p2p_po_line_fact,supplier_id,key,FK to supplier_master.supplier_id,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+p2p_po_line_fact,site_id,key,FK to company_sites_departments.site_id,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+p2p_po_line_fact,pr_created_date,date,PR created,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+p2p_po_line_fact,pr_approved_date,date,PR approved,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+p2p_po_line_fact,po_issue_date,date,PO issued,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+p2p_po_line_fact,po_approved_date,date,PO approved,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+p2p_po_line_fact,supplier_local_import,enum,LOCAL / IMPORT,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+p2p_po_line_fact,material_type,enum,Direct Material / Packaging / MRO / Indirect Consumable / Service / Logistics,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+p2p_po_line_fact,category_group,enum,Direct materials / Packaging / Indirect consumables / MRO / Services / Logistics groups,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+p2p_po_line_fact,ordered_value_net_PKR,PKR,Ordered value excluding tax,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+p2p_po_line_fact,committed_PKR,PKR,Ordered value including tax (commitment),SYNTHETIC (calibrated); REAL anchors only where E-items say so
+p2p_po_line_fact,standard_value_PKR,PKR,Ordered qty x standard price,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+p2p_po_line_fact,ppv_PKR,PKR,Purchase price variance = (PO unit price - standard price) x ordered qty; negative = favourable,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+p2p_po_line_fact,negotiated_saving_PKR,PKR,Contract price vs initial bid saving on the line,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+p2p_po_line_fact,maverick_premium_PKR,PKR,Premium paid above contract price on off-contract lines,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+p2p_po_line_fact,on_time_flag,0/1,Last receipt on or before promised date (null if no receipt),SYNTHETIC (calibrated); REAL anchors only where E-items say so
+p2p_po_line_fact,delivery_delay_days,days,First receipt date minus promised date,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+p2p_po_line_fact,in_full_flag,0/1,Total received qty >= 98% of ordered qty (null if no receipt),SYNTHETIC (calibrated); REAL anchors only where E-items say so
+p2p_po_line_fact,otif_flag,0/1,on_time AND in_full,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+p2p_po_line_fact,quality_accept_pct,%,Accepted qty / received qty,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+p2p_po_line_fact,open_order_qty,ordering uom,Ordered minus received,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+p2p_po_line_fact,pr_to_po_cycle_days,days,PR approved to PO issue,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+p2p_po_line_fact,po_created_date,date,PO created,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+p2p_po_line_fact,po_approval_days,days,PO created to approved,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+p2p_po_line_fact,leakage_missed_discount_PKR,PKR,Agreed rebate not taken on invoice,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+p2p_po_line_fact,invoice_price_variance_PKR,PKR,Invoice price above PO price x qty (over-billing),SYNTHETIC (calibrated); REAL anchors only where E-items say so
+p2p_po_line_fact,net_invoiced_after_credits_PKR,PKR,Invoiced total less net credit notes,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+p2p_po_line_fact,outstanding_PKR,PKR,Invoiced after credits less paid,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+p2p_po_line_fact,is_open_case,0/1,1 = PO line still open (not fully received/invoiced/paid),SYNTHETIC (calibrated); REAL anchors only where E-items say so
+p2p_po_line_fact,grain,text,Statement of the table grain,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+payment_allocations,allocation_id,key,Allocation key,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+payment_allocations,payment_id,key,FK to payment_headers.payment_id,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+payment_allocations,invoice_id,key,FK to invoice_headers.invoice_id,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+payment_allocations,allocation_date,date,Allocation date (YYYY-MM-DD),SYNTHETIC (calibrated); REAL anchors only where E-items say so
+payment_allocations,allocated_amount_PKR_at_invoice_fx,PKR,Invoice amount settled at invoice FX,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+payment_allocations,invoice_fx,PKR per ccy,Invoice FX,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+payment_allocations,payment_fx,PKR per ccy,Payment FX,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+payment_allocations,cash_PKR,PKR,Cash actually paid,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+payment_allocations,fx_variance_PKR,PKR,Cash minus invoice-FX amount,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+payment_allocations,days_vs_due,days,Payment date minus due date,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+payment_allocations,allocation_type,enum,FULL / PARTIAL,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+payment_allocations,provenance_tag,text,REAL / DERIVED / ASSUMED / SYNTHETIC tag with method,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+payment_headers,payment_id,key,FK to payment_headers.payment_id,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+payment_headers,supplier_id,key,FK to supplier_master.supplier_id,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+payment_headers,payment_date,date,Payment date (YYYY-MM-DD),SYNTHETIC (calibrated); REAL anchors only where E-items say so
+payment_headers,payment_method,enum,BANK_TRANSFER / LC / CHEQUE,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+payment_headers,currency,ISO,PKR or USD,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+payment_headers,fx_rate_at_payment,PKR per ccy,FX at payment,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+payment_headers,bank_reference,text,Bank reference,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+payment_headers,payment_run_id,key,Payment run,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+payment_headers,status,enum,Document / case status,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+payment_headers,total_cash_PKR,PKR,Cash paid,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+payment_headers,provenance_tag,text,REAL / DERIVED / ASSUMED / SYNTHETIC tag with method,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+po_approval_history,po_approval_id,key,Approval key,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+po_approval_history,po_id,key,FK to po_headers.po_id,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+po_approval_history,approval_level,int,Approval step number,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+po_approval_history,approver_role,enum,"Role of the approver (e.g. Dept Head, Procurement Manager, Finance Controller, COO)",SYNTHETIC (calibrated); REAL anchors only where E-items say so
+po_approval_history,approver_id,key,Synthetic user id of the approver,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+po_approval_history,submitted_date,date,Submitted date (YYYY-MM-DD),SYNTHETIC (calibrated); REAL anchors only where E-items say so
+po_approval_history,decision_date,date,Decision date (YYYY-MM-DD),SYNTHETIC (calibrated); REAL anchors only where E-items say so
+po_approval_history,decision,enum,APPROVED / REJECTED,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+po_approval_history,hours_to_decide,hours,Hours to decision,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+po_approval_history,delegated_flag,0/1,Approved by delegate,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+po_approval_history,provenance_tag,text,REAL / DERIVED / ASSUMED / SYNTHETIC tag with method,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+po_headers,po_id,key,FK to po_headers.po_id,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+po_headers,supplier_id,key,FK to supplier_master.supplier_id,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+po_headers,site_id,key,FK to company_sites_departments.site_id,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+po_headers,buyer_id,key,Synthetic user id of the buyer,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+po_headers,po_created_date,date,PO created,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+po_headers,po_approved_date,date,Po approved date (YYYY-MM-DD),SYNTHETIC (calibrated); REAL anchors only where E-items say so
+po_headers,po_issue_date,date,Po issue date (YYYY-MM-DD),SYNTHETIC (calibrated); REAL anchors only where E-items say so
+po_headers,currency,ISO,PKR or USD,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+po_headers,fx_rate_at_po,PKR per ccy,FX at PO issue (1 for PKR),SYNTHETIC (calibrated); REAL anchors only where E-items say so
+po_headers,payment_terms_days,days,Payment terms,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+po_headers,incoterm,text,Delivery terms,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+po_headers,po_type,enum,STANDARD / CALLOFF / EMERGENCY,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+po_headers,approval_levels_required,int,Levels needed by value,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+po_headers,total_net_value_PKR,PKR,PO net value,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+po_headers,status,enum,Document / case status,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+po_headers,supplier_acknowledged_date,date,Supplier acknowledgement,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+po_headers,provenance_tag,text,REAL / DERIVED / ASSUMED / SYNTHETIC tag with method,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+po_lines,po_line_id,key,FK to po_lines.po_line_id,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+po_lines,po_id,key,FK to po_headers.po_id,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+po_lines,line_no,int,Line number within the document,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+po_lines,pr_line_id,key,FK to pr_lines.pr_line_id,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+po_lines,material_id,key,FK to materials_machines.material_id,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+po_lines,bom_version,text,BOM version used (1.1),SYNTHETIC (calibrated); REAL anchors only where E-items say so
+po_lines,contract_id,key,FK to contracts_price_agreements.contract_id (null = off contract),SYNTHETIC (calibrated); REAL anchors only where E-items say so
+po_lines,rfq_id,key,FK to rfq_events.rfq_id (null when no RFQ),SYNTHETIC (calibrated); REAL anchors only where E-items say so
+po_lines,sourcing_method,enum,CONTRACT_CALLOFF / RFQ_COMPETITIVE / DIRECT_PO / EMERGENCY_SPOT,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+po_lines,ordered_qty,ordering uom,Quantity ordered,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+po_lines,uom,text,Unit of measure of the quantity on this row,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+po_lines,unit_price_ccy,ccy/uom,Unit price in document currency,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+po_lines,currency,ISO,PKR or USD,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+po_lines,fx_rate_at_po,PKR per ccy,FX at PO issue (1 for PKR),SYNTHETIC (calibrated); REAL anchors only where E-items say so
+po_lines,unit_price_PKR,PKR/uom,Unit price converted at PO FX,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+po_lines,standard_price_PKR,PKR/uom,Standard price at the PO date from the price index (benchmark for PPV),SYNTHETIC (calibrated); REAL anchors only where E-items say so
+po_lines,agreed_volume_discount_pct,%,Contract rebate % agreed for volume,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+po_lines,tax_rate,fraction,Sales tax rate on the line,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+po_lines,line_net_value_PKR,PKR,Net line value,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+po_lines,required_by_date,date,Need date,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+po_lines,promised_date,date,Supplier promised date,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+po_lines,quoted_lead_time_days,days,Lead time quoted by supplier,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+po_lines,off_contract_flag,0/1,1 = bought without a valid contract (maverick),SYNTHETIC (calibrated); REAL anchors only where E-items say so
+po_lines,criticality,enum,CRITICAL / HIGH / MEDIUM / LOW,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+po_lines,ship_to_site,key,Receiving site,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+po_lines,line_status,enum,OPEN / CLOSED / CANCELLED / PARTIAL,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+po_lines,cancel_date,date,Cancel date (YYYY-MM-DD),SYNTHETIC (calibrated); REAL anchors only where E-items say so
+po_lines,provenance_tag,text,REAL / DERIVED / ASSUMED / SYNTHETIC tag with method,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+pr_approvals,pr_approval_id,key,Approval row key,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+pr_approvals,pr_id,key,FK to pr_headers.pr_id,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+pr_approvals,approval_level,int,Approval step number,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+pr_approvals,approver_role,enum,"Role of the approver (e.g. Dept Head, Procurement Manager, Finance Controller, COO)",SYNTHETIC (calibrated); REAL anchors only where E-items say so
+pr_approvals,approver_id,key,Synthetic user id of the approver,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+pr_approvals,submitted_date,date,Submitted date (YYYY-MM-DD),SYNTHETIC (calibrated); REAL anchors only where E-items say so
+pr_approvals,decision_date,date,Decision date (YYYY-MM-DD),SYNTHETIC (calibrated); REAL anchors only where E-items say so
+pr_approvals,decision,enum,APPROVED / REJECTED,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+pr_approvals,hours_to_decide,hours,Hours from submission to decision,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+pr_approvals,comment,text,Approver comment,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+pr_approvals,provenance_tag,text,REAL / DERIVED / ASSUMED / SYNTHETIC tag with method,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+pr_headers,pr_id,key,FK to pr_headers.pr_id,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+pr_headers,requester_id,key,Synthetic user id of the requester,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+pr_headers,department_id,key,Department code,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+pr_headers,site_id,key,FK to company_sites_departments.site_id,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+pr_headers,pr_created_date,date,Pr created date (YYYY-MM-DD),SYNTHETIC (calibrated); REAL anchors only where E-items say so
+pr_headers,pr_approved_date,date,Pr approved date (YYYY-MM-DD),SYNTHETIC (calibrated); REAL anchors only where E-items say so
+pr_headers,pr_type,enum,Requisition type,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+pr_headers,priority,enum,NORMAL / URGENT,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+pr_headers,currency,ISO,PKR or USD,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+pr_headers,total_estimated_value_PKR,PKR,Estimated value,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+pr_headers,approval_levels_required,int,Levels needed by value,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+pr_headers,status,enum,Document / case status,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+pr_headers,cost_center,text,Cost centre,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+pr_headers,budget_check_flag,0/1,Budget check passed,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+pr_headers,provenance_tag,text,REAL / DERIVED / ASSUMED / SYNTHETIC tag with method,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+pr_lines,pr_line_id,key,FK to pr_lines.pr_line_id,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+pr_lines,pr_id,key,FK to pr_headers.pr_id,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+pr_lines,line_no,int,Line number within the document,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+pr_lines,material_id,key,FK to materials_machines.material_id,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+pr_lines,bom_version,text,BOM version used (1.1),SYNTHETIC (calibrated); REAL anchors only where E-items say so
+pr_lines,requested_qty,ordering uom,Requested quantity,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+pr_lines,uom,text,Unit of measure of the quantity on this row,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+pr_lines,required_by_date,date,Required by date (YYYY-MM-DD),SYNTHETIC (calibrated); REAL anchors only where E-items say so
+pr_lines,estimated_unit_price_PKR,PKR/uom,Estimated price,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+pr_lines,estimated_value_PKR,PKR,Estimated value,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+pr_lines,suggested_supplier_id,key,Suggested supplier,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+pr_lines,need_driver,enum,MRP / REPLENISH / MAINTENANCE / PROJECT,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+pr_lines,sourcing_method_planned,enum,Planned sourcing method,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+pr_lines,line_status,enum,OPEN / CLOSED / CANCELLED / PARTIAL,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+pr_lines,provenance_tag,text,REAL / DERIVED / ASSUMED / SYNTHETIC tag with method,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+product_bom,bom_id,key,BOM id,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+product_bom,version,text,BOM version (v1.1),SYNTHETIC (calibrated); REAL anchors only where E-items say so
+product_bom,effective_from,date,Version effective date,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+product_bom,parent_sku,key,Parent SKU (FV-MG-200),SYNTHETIC (calibrated); REAL anchors only where E-items say so
+product_bom,component_id,key,Component material id,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+product_bom,component_name,text,Component name,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+product_bom,level,int,BOM level,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+product_bom,component_type,enum,Raw material / Packaging,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+product_bom,quantity_per_parent,comp uom,Quantity per finished pack (net),SYNTHETIC (calibrated); REAL anchors only where E-items say so
+product_bom,parent_output_uom,text,Finished unit: pack,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+product_bom,component_uom,text,Component UOM,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+product_bom,ordering_uom,text,Unit in which the item is bought,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+product_bom,conversion_factor,ratio,Component uom to ordering uom,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+product_bom,gross_usage,comp uom per pack,Quantity per pack including scrap (qty / yield),SYNTHETIC (calibrated); REAL anchors only where E-items say so
+product_bom,scrap_yield_percent,%,Process yield,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+product_bom,net_requirement,uom,Net requirement per output,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+product_bom,sourcing_type,enum,Make/Buy and source type,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+product_bom,lead_time_days,days,Planning lead time,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+product_bom,unit_cost_PKR,PKR,Unit cost,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+product_bom,cost_uom,text,UOM of cost,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+product_bom,MOQ,qty,Minimum order quantity,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+product_bom,MOQ_uom,text,MOQ unit,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+product_bom,criticality,enum,CRITICAL / HIGH / MEDIUM / LOW,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+product_bom,provenance_tag,text,REAL / DERIVED / ASSUMED / SYNTHETIC tag with method,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+product_bom,source_or_assumption,text,Source or assumption note,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+product_bom,low_base_high_range,text,Low/base/high range,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+product_bom,sku_id,key,SKU id,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+product_bom,sku_name,text,SKU name,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+product_bom,net_volume_ml,ml,Net volume per pack,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+product_bom,packs_per_shipper,count,Packs per shipper (27),SYNTHETIC (calibrated); REAL anchors only where E-items say so
+product_bom,shippers_per_pallet,count,Shippers per pallet (60),SYNTHETIC (calibrated); REAL anchors only where E-items say so
+quality_inspections,inspection_id,key,FK to quality_inspections.inspection_id,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+quality_inspections,grn_line_id,key,FK to grn_lines.grn_line_id,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+quality_inspections,po_line_id,key,FK to po_lines.po_line_id,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+quality_inspections,material_id,key,FK to materials_machines.material_id,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+quality_inspections,inspection_date,date,Inspection date (YYYY-MM-DD),SYNTHETIC (calibrated); REAL anchors only where E-items say so
+quality_inspections,inspector_id,key,Inspector,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+quality_inspections,inspection_type,enum,INCOMING / SKIP / COA_ONLY,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+quality_inspections,sample_size,count,Sample size,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+quality_inspections,defects_found,count,Defects found,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+quality_inspections,defect_rate_pct,%,Defects / sample,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+quality_inspections,received_qty,ordering uom,Quantity received,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+quality_inspections,accepted_qty,ordering uom,Quantity accepted after inspection,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+quality_inspections,rejected_qty,ordering uom,Quantity rejected,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+quality_inspections,inspection_result,enum,PASS / CONDITIONAL / FAIL,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+quality_inspections,coa_verified_flag,0/1,Certificate of analysis verified,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+quality_inspections,provenance_tag,text,REAL / DERIVED / ASSUMED / SYNTHETIC tag with method,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+rfq_events,rfq_id,key,FK to rfq_events.rfq_id (null when no RFQ),SYNTHETIC (calibrated); REAL anchors only where E-items say so
+rfq_events,rfq_type,enum,TENDER (annual) or SPOT,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+rfq_events,material_id,key,FK to materials_machines.material_id,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+rfq_events,category,text,Category,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+rfq_events,issue_date,date,Issue date (YYYY-MM-DD),SYNTHETIC (calibrated); REAL anchors only where E-items say so
+rfq_events,bid_deadline,date,Deadline,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+rfq_events,award_date,date,Award date (YYYY-MM-DD),SYNTHETIC (calibrated); REAL anchors only where E-items say so
+rfq_events,n_suppliers_invited,count,Suppliers invited,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+rfq_events,n_bids_received,count,Bids received,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+rfq_events,estimated_annual_qty,ordering uom,Estimated annual quantity,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+rfq_events,currency,ISO,PKR or USD,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+rfq_events,requested_by,key,Requester,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+rfq_events,related_pr_line_id,key,PR line for a spot RFQ,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+rfq_events,status,enum,Document / case status,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+rfq_events,contract_year,year,Contract year for tenders,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+rfq_events,provenance_tag,text,REAL / DERIVED / ASSUMED / SYNTHETIC tag with method,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+shipments_asn,asn_id,key,FK to shipments_asn.asn_id,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+shipments_asn,po_line_id,key,FK to po_lines.po_line_id,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+shipments_asn,po_id,key,FK to po_headers.po_id,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+shipments_asn,supplier_id,key,FK to supplier_master.supplier_id,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+shipments_asn,shipment_seq,int,Shipment number against the PO line,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+shipments_asn,shipped_qty,ordering uom,Quantity shipped,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+shipments_asn,uom,text,Unit of measure of the quantity on this row,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+shipments_asn,ship_date,date,Ship date (YYYY-MM-DD),SYNTHETIC (calibrated); REAL anchors only where E-items say so
+shipments_asn,eta_date,date,Estimated arrival,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+shipments_asn,actual_arrival_date,date,Actual arrival,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+shipments_asn,transport_mode,enum,ROAD / SEA / AIR,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+shipments_asn,carrier_ref,text,Carrier reference,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+shipments_asn,bill_of_lading_no,text,Bill of lading (imports),SYNTHETIC (calibrated); REAL anchors only where E-items say so
+shipments_asn,customs_clearance_days,days,Customs clearance days,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+shipments_asn,lot_batch_no,text,Lot / batch,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+shipments_asn,pallets_or_packages,count,Pallets or packages,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+shipments_asn,asn_status,enum,Advance ship notice status,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+shipments_asn,provenance_tag,text,REAL / DERIVED / ASSUMED / SYNTHETIC tag with method,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+sourcing_awards,award_id,key,Award key,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+sourcing_awards,rfq_id,key,FK to rfq_events.rfq_id (null when no RFQ),SYNTHETIC (calibrated); REAL anchors only where E-items say so
+sourcing_awards,supplier_id,key,FK to supplier_master.supplier_id,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+sourcing_awards,material_id,key,FK to materials_machines.material_id,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+sourcing_awards,award_date,date,Award date (YYYY-MM-DD),SYNTHETIC (calibrated); REAL anchors only where E-items say so
+sourcing_awards,award_type,enum,TENDER / SPOT,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+sourcing_awards,awarded_share_pct,%,Share awarded,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+sourcing_awards,award_unit_price_ccy,ccy/uom,Awarded price,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+sourcing_awards,currency,ISO,PKR or USD,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+sourcing_awards,initial_unit_price_ccy,ccy/uom,Initial bid price,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+sourcing_awards,expected_qty,ordering uom,Expected quantity,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+sourcing_awards,negotiated_saving_PKR,PKR,Contract price vs initial bid saving on the line,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+sourcing_awards,contract_id,key,FK to contracts_price_agreements.contract_id (null = off contract),SYNTHETIC (calibrated); REAL anchors only where E-items say so
+sourcing_awards,award_basis,text,Basis of award,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+sourcing_awards,provenance_tag,text,REAL / DERIVED / ASSUMED / SYNTHETIC tag with method,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+supplier_bids,bid_id,key,Bid key,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+supplier_bids,rfq_id,key,FK to rfq_events.rfq_id (null when no RFQ),SYNTHETIC (calibrated); REAL anchors only where E-items say so
+supplier_bids,supplier_id,key,FK to supplier_master.supplier_id,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+supplier_bids,bid_date,date,Bid date (YYYY-MM-DD),SYNTHETIC (calibrated); REAL anchors only where E-items say so
+supplier_bids,currency,ISO,PKR or USD,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+supplier_bids,initial_unit_price_ccy,ccy/uom,First bid price,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+supplier_bids,final_unit_price_ccy,ccy/uom,Price after negotiation,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+supplier_bids,quoted_lead_time_days,days,Lead time quoted by supplier,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+supplier_bids,quoted_payment_terms_days,days,Payment terms quoted,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+supplier_bids,compliant_flag,0/1,Meets specification,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+supplier_bids,is_winner,0/1,Awarded,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+supplier_bids,provenance_tag,text,REAL / DERIVED / ASSUMED / SYNTHETIC tag with method,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+supplier_communications,comm_id,key,Communication key,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+supplier_communications,related_type,enum,PO / NCR / INVOICE / RFQ,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+supplier_communications,related_id,key,Id of the related document,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+supplier_communications,comm_date,date,Comm date (YYYY-MM-DD),SYNTHETIC (calibrated); REAL anchors only where E-items say so
+supplier_communications,direction,enum,OUTBOUND / INBOUND,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+supplier_communications,channel,enum,EMAIL / PORTAL / PHONE,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+supplier_communications,sender_role,text,Sender role,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+supplier_communications,subject,text,Subject,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+supplier_communications,body_summary,text,Short summary (synthetic),SYNTHETIC (calibrated); REAL anchors only where E-items say so
+supplier_communications,sentiment,enum,NEUTRAL / NEGATIVE / POSITIVE,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+supplier_communications,provenance_tag,text,REAL / DERIVED / ASSUMED / SYNTHETIC tag with method,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+supplier_disruption_events,event_id,key,Event key EVT-01..05,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+supplier_disruption_events,supplier_scope,text,Suppliers affected,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+supplier_disruption_events,start_date,date,Start date (YYYY-MM-DD),SYNTHETIC (calibrated); REAL anchors only where E-items say so
+supplier_disruption_events,end_date,date,End date (YYYY-MM-DD),SYNTHETIC (calibrated); REAL anchors only where E-items say so
+supplier_disruption_events,added_delay_days,days,Extra delay,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+supplier_disruption_events,description,text,Description (SYNTHETIC scenario event),SYNTHETIC (calibrated); REAL anchors only where E-items say so
+supplier_disruption_events,provenance_tag,text,REAL / DERIVED / ASSUMED / SYNTHETIC tag with method,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+supplier_master,supplier_id,key,FK to supplier_master.supplier_id,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+supplier_master,supplier_name,text,Supplier name (fictional except SUP-001),SYNTHETIC (calibrated); REAL anchors only where E-items say so
+supplier_master,category,text,Supply category,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+supplier_master,country_of_origin,text,Country,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+supplier_master,local_import,enum,LOCAL / IMPORT,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+supplier_master,currency,ISO,PKR or USD,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+supplier_master,payment_terms_days,days,Payment terms,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+supplier_master,quoted_lead_time_days,days,Lead time quoted by supplier,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+supplier_master,lead_time_sd_fraction,fraction,Lead-time SD as fraction of quoted,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+supplier_master,on_time_probability,prob,Probability a delivery is on time (parameter),SYNTHETIC (calibrated); REAL anchors only where E-items say so
+supplier_master,defect_rate,fraction,Defect probability (parameter),SYNTHETIC (calibrated); REAL anchors only where E-items say so
+supplier_master,short_ship_rate,fraction,Short-shipment probability (parameter),SYNTHETIC (calibrated); REAL anchors only where E-items say so
+supplier_master,price_factor_vs_base,ratio,Price vs base,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+supplier_master,invoice_error_rate,fraction,Invoice error probability (parameter),SYNTHETIC (calibrated); REAL anchors only where E-items say so
+supplier_master,ncr_response_days_mean,days,Mean NCR response days,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+supplier_master,sole_source_flag,0/1,Only supplier for at least one BOM item,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+supplier_master,qualification_status,enum,APPROVED / CONDITIONAL,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+supplier_master,provenance_tag,text,REAL / DERIVED / ASSUMED / SYNTHETIC tag with method,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+supplier_master,site_scope,text,Sites served,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+supplier_master,onboarding_date,date,Onboarding date,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+supplier_master,contact_role,text,Supplier contact role,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+supplier_master,risk_tier,enum,Risk tier,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+supplier_master,bank_country,text,Bank country,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+three_way_match_exceptions,exception_id,key,FK to three_way_match_exceptions.exception_id,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+three_way_match_exceptions,invoice_line_id,key,FK to invoice_lines.invoice_line_id,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+three_way_match_exceptions,invoice_id,key,FK to invoice_headers.invoice_id,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+three_way_match_exceptions,po_line_id,key,FK to po_lines.po_line_id,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+three_way_match_exceptions,exception_type,enum,PRICE / QUANTITY / TAX / DUPLICATE / DISCOUNT,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+three_way_match_exceptions,detected_date,date,Detected date (YYYY-MM-DD),SYNTHETIC (calibrated); REAL anchors only where E-items say so
+three_way_match_exceptions,po_value_ccy,ccy,PO value,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+three_way_match_exceptions,invoice_value_ccy,ccy,Invoice value,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+three_way_match_exceptions,variance_qty,qty,Quantity variance,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+three_way_match_exceptions,variance_amount_PKR,PKR,Variance,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+three_way_match_exceptions,held_amount_PKR,PKR,Amount held from payment,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+three_way_match_exceptions,resolution_action,enum,CREDIT_NOTE / ACCEPT / REJECT,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+three_way_match_exceptions,resolved_date,date,Resolved date (YYYY-MM-DD),SYNTHETIC (calibrated); REAL anchors only where E-items say so
+three_way_match_exceptions,resolution_days,days,Detected to resolved,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+three_way_match_exceptions,status,enum,Document / case status,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+three_way_match_exceptions,owner_id,key,Owner,SYNTHETIC (calibrated); REAL anchors only where E-items say so
+three_way_match_exceptions,provenance_tag,text,REAL / DERIVED / ASSUMED / SYNTHETIC tag with method,SYNTHETIC (calibrated); REAL anchors only where E-items say so
