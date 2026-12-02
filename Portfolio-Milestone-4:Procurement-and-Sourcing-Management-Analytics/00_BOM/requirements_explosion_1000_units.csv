@@ -1,0 +1,12 @@
+component_id,component_name,component_uom,ordering_uom,quantity_per_parent,scrap_yield_percent,gross_per_1000,ordering_qty_1000,unit_cost_PKR,cost_PKR_1000
+RM-001,Treated Water,ml,L,153.8,97.0,158556.701,158.556701,2.5,396.39
+RM-002,Granulated Sugar,g,kg,21.0,97.0,21649.4845,21.6494845,125.0,2706.19
+RM-003,Mango Pulp / Concentrate,g,kg,24.0,97.0,24742.268,24.742268,480.0,11876.29
+RM-004,Citric Acid (Anhydrous),g,kg,0.38,97.0,391.75260000000003,0.39175260000000006,360.0,141.03
+RM-005,Ascorbic Acid (Vitamin C),g,kg,0.038,97.0,39.1753,0.0391753,1100.0,43.09
+RM-006,Permitted Mango Flavour,g,kg,0.08,97.0,82.4742,0.0824742,1800.0,148.45
+RM-007,Beta-Carotene Colour,g,kg,0.0048,97.0,4.9485,0.004948500000000001,4500.0,22.27
+PK-001,Tetra Pak 200 ml Sleeve,unit,unit,1.0,99.5,1005.0250999999998,1005.0250999999998,10.0,10050.25
+PK-002,Polypropylene Straw (110 mm),unit,unit,1.0,100.0,1000.0,1000.0,0.8,800.0
+PK-003,Shipper Carton (27-pack),unit,unit,0.037037,100.0,37.037,37.037,160.0,5925.92
+PK-004,PE Shrink Film,kg,kg,0.002,100.0,2.0,2.0,400.0,800.0

@@ -1,0 +1,2 @@
+bom_id,version,sku_id,effective_from,effective_to,plant,output_basis,parent_output_uom,overall_yield_pct,approved_by,approval_date,notes
+BOM-001,1.1,FV-MG-200,2024-01-01,2024-12-31,Shekhupura,1 finished 200 ml carton,carton,97.0,Student — IBA MGT-353,2024-01-01,Illustrative BOM v1.0 | Not Nestlé proprietary data

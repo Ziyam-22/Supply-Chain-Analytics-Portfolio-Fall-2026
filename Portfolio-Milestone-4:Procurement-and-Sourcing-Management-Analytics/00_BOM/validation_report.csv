@@ -1,0 +1,11 @@
+check,status,detail
+V1 BOM component IDs exist in material master,PASS,11 components
+V2 No zero/negative quantities,PASS,
+V3 No circular BOM (single level; parent not a component),PASS,
+"V4 Yield in (0,100]",PASS,
+V5 gross_usage = quantity / yield,PASS,gross-up arithmetic recomputed
+"V6 Cost roll-up per 1,000 packs",PASS,PKR 32.91 per pack (M2 value 32.91)
+V7 Equipment links reference valid equipment & materials,PASS,52 links
+V8 All purchasable materials have >=1 supplier,PASS,"75 purchasable materials, 30 suppliers"
+V9 Supplier shares sum to 1 per material,PASS,
+V10 Version = 1.1 everywhere,PASS,
