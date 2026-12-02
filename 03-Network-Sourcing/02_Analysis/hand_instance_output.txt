@@ -1,0 +1,7 @@
+route costs: {'P1-D1-Z1': 1035, 'P1-D1-Z2': 1055, 'P1-D2-Z1': 1069, 'P1-D2-Z2': 1053, 'P2-D1-Z1': 1135, 'P2-D1-Z2': 1155, 'P2-D2-Z1': 1129, 'P2-D2-Z2': 1113}
+cheapest DC per plant-zone: {('P1', 'Z1'): (1035, 'D1'), ('P1', 'Z2'): (1053, 'D2'), ('P2', 'Z1'): (1129, 'D2'), ('P2', 'Z2'): (1113, 'D2')}
+P1 advantage per shipper: {'Z1': 94, 'Z2': 60}
+brute force (step 10): cost 1290600 P1->Z1 500 P1->Z2 100 P2->Z1 0 P2->Z2 600
+HiGHS LP: cost 1290600.0 {'P1-D1-Z1': np.float64(500.0), 'P1-D2-Z2': np.float64(100.0), 'P2-D2-Z2': np.float64(600.0)}
+shadow price of P1 capacity (PKR/shipper): -60.0 | P2: -0.0
+CHECK PASSED: hand/brute-force = LP

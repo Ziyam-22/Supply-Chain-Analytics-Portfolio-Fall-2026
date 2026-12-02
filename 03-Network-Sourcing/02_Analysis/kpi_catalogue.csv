@@ -1,0 +1,13 @@
+kpi_id,kpi,formula,grain,filters_slicers,exclusions,double_count_or_misuse_risk
+K01,On-time delivery %,Delivered shipments with delivered_date <= promised_date / delivered shipments,shipment,"tier, month, dest zone",Excludes PLANNED/IN_TRANSIT (open) and cancelled,Never average monthly % across months; recompute from counts
+K02,In-full %,Delivered shipments with received >= shipped (net of short/damage) / delivered shipments,shipment,"tier, month, zone",Excludes open cases,Both tiers move the same cartons; do not combine tiers
+K03,OTIF %,Shipments both on time and in full / delivered shipments,shipment,"tier, month, zone",Excludes open cases,"OTIF <= min(K01,K02); report per tier"
+K04,Freight PKR per shipper,sum(freight_PKR) / sum(quantity_shipped_shippers),shipment,"tier, lane, month",Excludes Dec 2026 (projected),"Plant-DC and DC-zone freight are different legs: add, never average"
+K05,Distribution cost per shipper,(freight both tiers + handling + holding + DC fixed + capex + exit) / delivered shippers,model scenario,"scenario, model",Production cost excluded,Holding is an M2-linked estimate; DC fixed is annualised
+K06,Operating cost,production + distribution cost + take-or-pay shortfall,model scenario,"scenario, model",Unserved volume not costed here,Compare models only with K07 when unserved volume differs
+K07,Economic cost,"operating cost + unserved shippers x PKR 1,485 ex-factory revenue",model scenario,"scenario, model",-,Lower operating cost can come from serving less; use K07
+K08,Unserved shippers,"demand - delivered, summed over zone-months",zone-month,"scenario, model, zone",-,"Model result under stated capacities, not a forecast"
+K09,DC utilisation (peak / average),monthly DC throughput / monthly throughput capacity; max and mean over 12 months,DC-month,"scenario, model, DC",Closed DCs,100% peak is an optimiser artefact; keep operating buffer
+K10,Weighted transit days,sum(shippers x ceil(road km / 350)) / shippers on DC-zone lanes,lane,"scenario, model",-,"Service window: metros 1 day, others 2 days"
+K11,Tonne-km,sum(shippers x 0.005986 t x road km) over both tiers,lane,"scenario, model, tier",-,Counting tier 1 and tier 2 together is correct (different legs) but do not add shipments
+K12,Safety stock / ROP (M2 link),SS = Z x sqrt(L x sd_d^2 + d^2 x sd_L^2); ROP = d x L + SS,DC,DC,Candidate DCs use closest-zone catchment,Parameters carried from M2; scale is about 46x M2

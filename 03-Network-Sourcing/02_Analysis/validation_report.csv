@@ -1,0 +1,36 @@
+check,status,detail
+"V01a shipments >= 15,000",PASS,"27,465 rows (25,000 optional target: met)"
+V01b >= 24 months of zone demand,PASS,36 months x 12 zones = 432 rows
+V01c 8-15 zones and 3-6 candidate DCs,PASS,"12 zones, 4 candidate DCs"
+V02 primary keys unique (12 tables),PASS,no duplicates
+V03 foreign keys resolve (14 relations),PASS,all resolve
+V04a dispatch <= promised and dispatch <= delivered,PASS,"26,908 delivered rows checked"
+V04b dispatch dates inside 2024-01-01..2026-12-31,PASS,2024-01-01 .. 2026-12-31
+V04c no delivered_date later than 2026-11-30 for DELIVERED,PASS,open cases preserved as IN_TRANSIT / PLANNED
+V05a quantity > 0 and <= truck capacity,PASS,max load 1919 shippers
+V05b received + damage + short = shipped (delivered rows),PASS,identity holds
+V05c weight identity tonnes = shippers x 0.005986,PASS,UOM conversion consistent
+V06a freight recomputes from rate table (+-1 PKR),PASS,max abs diff 0.50 PKR
+V06b freight >= minimum charge,PASS,"total freight PKR 245,428,021"
+V07 seasonal index mean = 1.0 per zone-year,PASS,max |mean-1| = 1.67e-07 over 36 zone-years
+V08a 2025 demand reconciles to derived volume anchor (<=0.1%),PASS,"demand 1,876,744 vs anchor 1,876,746 shippers (-0.000%)"
+V08b zone demand re-aggregates to M2 DC shares (<=0.5 pp),PASS,max deviation 0.003 pp
+V09 fulfilled <= unconstrained; lost = difference,PASS,network fill rate 0.9960
+"V10 sum(tier-2 shipments) = fulfilled demand, every zone-month",PASS,max diff 0 shippers across 432 zone-months
+V11a DC stock identity closing = opening + receipts - issues,PASS,max abs diff 0
+V11b no negative stock,PASS,min closing stock 367
+V11c DC issues = sum(tier-2 shipped) (exact),PASS,no inflation on join
+V11d DC receipts = sum(tier-1 received) for fully closed months (<=2026-10),PASS,max diff 0.0; Nov/Dec 2026 keep open in-transit/planned loads by design
+V12 nulls only where status is open (IN_TRANSIT/PLANNED); core columns complete,PASS,"557 open shipments preserved ({'DELIVERED': 26908, 'PLANNED': 537, 'IN_TRANSIT': 20})"
+"V13a DC->zone on-time delivery near REAL 90.7% (E4), +-2 pp",PASS,90.605% (tier-1 plant->DC 74.5%; M2 range 48-98%)
+V13b damage incidence 1-3% of shipments,PASS,1.95%
+V14 road-km anchors (haversine x 1.30) in plausible ranges,PASS,L-P01-DC-KHI=1330; L-P01-DC-LHR=54; L-P01-DC-ISB=307; L-DC-KHI-Z08=1344
+V15a P01 monthly capacity >= peak monthly demand (base),PASS,"cap 244,400 vs peak demand 213,351; +20% demand = 256,021"
+V15b existing-DC throughput >= peak monthly demand,PASS,"287,500 vs 213,351"
+V15c baseline DC-month issues within DC throughput capacity,PASS,0 breaches
+V15d min commitment <= avg monthly demand,PASS,"93,800 vs mean 156,441"
+V16 fact_lane_month totals equal shipments (no double counting),PASS,"720 lane-months; freight PKR 245,428,021"
+V17a Ramadan months match configured dates,PASS,"['2024-03', '2024-04', '2025-03', '2026-02', '2026-03']"
+V17b every row of 10 core tables carries a provenance_tag,PASS,all tagged
+"V18 inventory_params: safety stock > 0, ROP >= demand during LT, M2 link columns filled for existing DCs",PASS,"SS range 195-3,242 shippers"
+V19 every zone has >=1 feasible DC lane and every baseline lane is service-feasible,PASS,"feasible DC options per zone: min 2, max 10"

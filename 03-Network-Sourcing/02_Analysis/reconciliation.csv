@@ -1,0 +1,3 @@
+tier,period,shipments_qty,model_qty,qty_gap_pct,shipments_freight_PKR,model_freight_PKR,freight_gap_pct,shipments_PKR_per_shipper,model_PKR_per_shipper
+PLANT_DC,Jan-Nov 2026,1849165,1822270,-1.45,58675006,57384113,-2.2,31.73,31.49
+DC_ZONE,Jan-Nov 2026,1814520,1822270,0.43,26392042,26249431,-0.54,14.54,14.4

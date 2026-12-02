@@ -1,0 +1,107 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>M3 Distribution Network Dashboards - FV-MG-200</title>
+<style>
+:root{--bg:#fff;--ink:#191919;--ink2:#666;--grid:#e6e6e6;--s1:#257de0;--s2:#f47230;--s3:#00b894;--s4:#f2a600;--bad:#ec4647;--good:#008a17;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#191919;--ink:#efefef;--ink2:#9c9c9c;--grid:#333;--s1:#338ced;--s2:#e76624;--s3:#00a888;--s4:#d28e05;--bad:#eb6263;--good:#0aac23;color-scheme:dark}}
+body{margin:0;font:14px/1.45 system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+header{padding:12px 20px;border-bottom:1px solid var(--grid)}h1{font-size:18px;margin:0}
+.label{font-size:12px;color:var(--bad);font-style:italic;margin-top:2px}
+nav{display:flex;gap:4px;padding:8px 20px;border-bottom:1px solid var(--grid)}nav button{border:0;background:none;color:var(--ink2);padding:8px 14px;font:inherit;cursor:pointer;border-bottom:2px solid transparent}
+nav button.on{color:var(--ink);border-color:var(--s1);font-weight:600}
+.filters{display:flex;gap:16px;flex-wrap:wrap;padding:10px 20px;align-items:center}.filters label{font-size:12px;color:var(--ink2);display:flex;flex-direction:column;gap:2px}
+select,input{font:inherit;background:var(--bg);color:var(--ink);border:1px solid var(--grid);border-radius:4px;padding:3px 6px}
+main{padding:0 20px 30px}section{display:none}section.on{display:block}
+.tiles{display:flex;gap:12px;flex-wrap:wrap;margin:8px 0 14px}.tile{border:1px solid var(--grid);border-radius:6px;padding:10px 14px;min-width:150px}.tile b{display:block;font-size:22px}.tile span{font-size:12px;color:var(--ink2)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(420px,1fr));gap:18px}.card{border:1px solid var(--grid);border-radius:6px;padding:10px 12px}.card h3{font-size:14px;margin:0 0 6px}
+.insight{background:rgba(37,125,224,.08);border-left:3px solid var(--s1);padding:8px 12px;margin:12px 0;border-radius:2px}.rec{background:rgba(0,138,23,.08);border-left:3px solid var(--good);padding:8px 12px;margin:12px 0;border-radius:2px}
+svg text{fill:var(--ink2);font-size:11px}.tt{position:fixed;pointer-events:none;background:var(--ink);color:var(--bg);padding:4px 8px;border-radius:4px;font-size:12px;display:none;z-index:9}
+table{border-collapse:collapse;font-size:12px;width:100%}td,th{padding:3px 8px;border-bottom:1px solid var(--grid);text-align:right}th:first-child,td:first-child{text-align:left}
+.legend{display:flex;gap:12px;font-size:12px;color:var(--ink2);margin-bottom:4px;flex-wrap:wrap}.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px}
+details{font-size:12px;margin-top:6px}
+</style></head><body>
+<header><h1>Fruita Vitals Mango 200 ml (FV-MG-200) - Distribution Network Optimisation</h1><div class="label">Illustrative model built from public information and synthetic data. Not company internal data.</div></header>
+<nav id="nav"><button data-t="dm" class="on">Distribution Manager</button><button data-t="coo">COO</button><button data-t="ceo">CEO</button></nav>
+<div class="filters">
+<label>Scenario<select id="fScen"></select></label><label>Network model<select id="fModel"></select></label>
+<label>From month<select id="fFrom"></select></label><label>To month<select id="fTo"></select></label>
+<label>Tier (service KPIs)<select id="fTier"><option value="DC_ZONE">DC to zone</option><option value="PLANT_DC">Plant to DC</option></select></label></div>
+<main>
+<section id="dm" class="on"><div class="tiles" id="dmT"></div><div class="grid">
+<div class="card"><h3>DC peak vs average utilisation (selected scenario and model)</h3><div id="cUtil"></div></div>
+<div class="card"><h3>OTIF % and on-time % by month (actual 2024 - Nov 2026, synthetic)</h3><div class="legend"><span><i style="background:var(--s1)"></i>OTIF</span><span><i style="background:var(--s2)"></i>On-time</span></div><div id="cOtif"></div></div>
+<div class="card"><h3>Freight PKR per shipper by month</h3><div id="cFr"></div></div>
+<div class="card"><h3>Monthly throughput by DC (selected scenario and model)</h3><div id="cFlow"></div></div></div>
+<div class="insight" id="dmI"></div><div class="rec" id="dmR"></div></section>
+<section id="coo"><div class="tiles" id="cooT"></div><div class="grid">
+<div class="card"><h3>Economic cost by network model (selected scenario), PKR million</h3><div id="cCost"></div></div>
+<div class="card"><h3>Unserved volume by scenario and model, thousand shippers</h3><div class="legend" id="lgM"></div><div id="cUnmet"></div></div>
+<div class="card"><h3>Lowest-OTIF zones (DC to zone, selected months)</h3><div id="cZone"></div></div>
+<div class="card"><h3>Open DCs by model (selected scenario)</h3><div id="cOpen"></div></div></div>
+<div class="insight" id="cooI"></div><div class="rec" id="cooR"></div></section>
+<section id="ceo"><div class="tiles" id="ceoT"></div><div class="grid">
+<div class="card"><h3>Economic cost saving vs as-is by scenario (MILP multi-source; operating cost + lost revenue), PKR million</h3><div id="cSave"></div></div>
+<div class="card"><h3>Sensitivity: saving % under top-five assumptions</h3><div id="cSens"></div></div></div>
+<div class="insight" id="ceoI"></div><div class="rec" id="ceoR"></div></section>
+</main><div class="tt" id="tt"></div>
+<script>
+const D=/*DATA*/null;const $=s=>document.querySelector(s);const fmt=(v,d=0)=>Number(v).toLocaleString('en-US',{maximumFractionDigits:d});
+const MODELS=['AS-IS','LP','MILP-multi','MILP-single'],MC={'AS-IS':'var(--s1)','LP':'var(--s2)','MILP-multi':'var(--s3)','MILP-single':'var(--s4)'};
+const SC=[...new Set(D.scen.map(r=>r.scenario_id))],SN={};D.scen.forEach(r=>SN[r.scenario_id]=r.scenario);
+const months=[...new Set(D.kpi.map(r=>r.month))].sort();
+function opts(el,list,lab,sel){el.innerHTML=list.map(v=>`<option value="${v}">${lab?lab(v):v}</option>`).join('');if(sel!==undefined)el.value=sel}
+opts($('#fScen'),SC,v=>v+' - '+SN[v],'S0');opts($('#fModel'),MODELS,null,'MILP-multi');opts($('#fFrom'),months,null,'2025-01');opts($('#fTo'),months,null,months[months.length-1]);
+const tt=$('#tt');function tip(e,t){tt.style.display='block';tt.innerHTML=t;tt.style.left=e.clientX+12+'px';tt.style.top=e.clientY+12+'px'}function hide(){tt.style.display='none'}
+function bind(root){root.querySelectorAll('[data-t]').forEach(n=>{n.addEventListener('mousemove',e=>tip(e,n.dataset.t));n.addEventListener('mouseleave',hide)})}
+// generic grouped horizontal bars: rows [{label, vals:[{name,v,c}]}]
+function hbars(el,rows,unit,max){const W=470,rowH=rows[0].vals.length*13+10,H=rows.length*rowH+20,L=118;const m=max||Math.max(...rows.flatMap(r=>r.vals.map(v=>v.v)),1e-9)*1.12;
+let s=`<svg viewBox="0 0 ${W} ${H}" width="100%" role="img">`;for(let i=0;i<=4;i++){const x=L+(W-L-10)*i/4;s+=`<line x1="${x}" x2="${x}" y1="0" y2="${H-18}" stroke="var(--grid)"/><text x="${x}" y="${H-5}" text-anchor="${i==4?'end':'middle'}">${fmt(m*i/4,m<5?2:0)}</text>`}
+rows.forEach((r,i)=>{const y=i*rowH+4;s+=`<text x="${L-6}" y="${y+rowH/2}" text-anchor="end">${r.label}</text>`;r.vals.forEach((v,k)=>{const w=Math.max(0,(W-L-10)*v.v/m);s+=`<rect x="${L}" y="${y+k*13}" width="${w}" height="11" rx="2" fill="${v.c}" data-t="${r.label} - ${v.name}: ${fmt(v.v,2)} ${unit}"/>`;if(r.vals.every(q=>q.v==0)){if(k==0)s+=`<text x="${L+4}" y="${y+9}">none</text>`}else if(w>0||v.v<0||r.vals.length==1)s+=`<text x="${L+w+4}" y="${y+k*13+9}">${fmt(v.v,m<5?2:0)}</text>`})});el.innerHTML=s+'</svg>';bind(el)}
+function lines(el,series,xs,unit,pct){const W=460,H=190,L=44,B=24,T=8;const all=series.flatMap(s=>s.v.filter(v=>v!=null));const lo=pct?Math.floor(Math.min(...all)/5)*5:Math.min(...all)*0.95,hi=pct?100:Math.max(...all)*1.05;
+const X=i=>L+(W-L-8)*i/Math.max(xs.length-1,1),Y=v=>T+(H-T-B)*(1-(v-lo)/(hi-lo));let s=`<svg viewBox="0 0 ${W} ${H}" width="100%">`;
+for(let i=0;i<=4;i++){const v=lo+(hi-lo)*i/4;s+=`<line x1="${L}" x2="${W-8}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--grid)"/><text x="${L-4}" y="${Y(v)+4}" text-anchor="end">${fmt(v,pct?0:1)}</text>`}
+const st=Math.ceil(xs.length/8);xs.forEach((x,i)=>{if(i%st==0)s+=`<text x="${X(i)}" y="${H-8}" text-anchor="middle">${x.slice(2)}</text>`});
+series.forEach(se=>{s+=`<polyline fill="none" stroke="${se.c}" stroke-width="2" points="${se.v.map((v,i)=>v==null?'':X(i)+','+Y(v)).join(' ')}"/>`});
+xs.forEach((x,i)=>{s+=`<rect x="${X(i)-(W-L)/xs.length/2}" y="${T}" width="${(W-L)/xs.length}" height="${H-T-B}" fill="transparent" data-t="${x}: ${series.map(se=>se.n+' '+fmt(se.v[i],pct?1:2)+unit).join(' | ')}"/>`});el.innerHTML=s+'</svg>';bind(el)}
+function table(rows,cols){return `<details><summary>Table view</summary><table><tr>${cols.map(c=>`<th>${c}</th>`).join('')}</tr>${rows.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</table></details>`}
+const get=(sid,m)=>D.scen.find(r=>r.scenario_id==sid&&r.model==m);
+function render(){const sid=$('#fScen').value,mod=$('#fModel').value,f=$('#fFrom').value,t=$('#fTo').value,tier=$('#fTier').value;
+const ms=months.filter(m=>m>=f&&m<=t);const K=D.kpi.filter(r=>r.tier==tier&&ms.includes(r.month));
+const agg=a=>({otif:100*a.reduce((s,r)=>s+r.otif,0)/Math.max(1,a.reduce((s,r)=>s+r.n,0)),ot:100*a.reduce((s,r)=>s+r.ot,0)/Math.max(1,a.reduce((s,r)=>s+r.n,0)),fr:a.reduce((s,r)=>s+r.fr,0)/Math.max(1,a.reduce((s,r)=>s+r.qty,0)),n:a.reduce((s,r)=>s+r.n,0)});
+const A=agg(K),cur=get(sid,mod),asis=get(sid,'AS-IS');
+// DM
+$('#dmT').innerHTML=[['OTIF %',fmt(A.otif,1)+'%','shipments delivered, selected months'],['On-time %',fmt(A.ot,1)+'%',''],['Freight / shipper','PKR '+fmt(A.fr,2),tier],['Shipments',fmt(A.n),'delivered'],['Avg transit (model)',fmt(cur.wtd_transit_days,2)+' d',mod+', '+sid]].map(x=>`<div class="tile"><span>${x[0]}</span><b>${x[1]}</b><span>${x[2]}</span></div>`).join('');
+const U=D.util.filter(r=>r.scenario_id==sid&&r.model==mod&&r.open==1);
+hbars($('#cUtil'),U.map(r=>({label:r.dc_id,vals:[{name:'Peak',v:(r.peak_utilisation||0)*100,c:'var(--s1)'},{name:'Average',v:(r.avg_utilisation||0)*100,c:'var(--s2)'}]})),'%',110);
+$('#cUtil').insertAdjacentHTML('beforeend',table(U.map(r=>[r.dc_id,fmt((r.peak_utilisation||0)*100,0)+'%',fmt((r.avg_utilisation||0)*100,0)+'%',fmt(r.annual_throughput_shippers)]),['Node','Peak','Average','Annual shippers']));
+lines($('#cOtif'),[{n:'OTIF',c:'var(--s1)',v:K.map(r=>100*r.otif/r.n)},{n:'On-time',c:'var(--s2)',v:K.map(r=>100*r.ot/r.n)}],K.map(r=>r.month),'%',true);
+lines($('#cFr'),[{n:'Freight/shipper',c:'var(--s1)',v:K.map(r=>r.fr/r.qty)}],K.map(r=>r.month),' PKR',false);
+const FL=D.flows.filter(r=>r.scenario_id==sid&&r.model==mod),dcs=[...new Set(FL.map(r=>r.origin_id))].sort(),fm=[...new Set(FL.map(r=>r.month))].sort();
+const palette=['var(--s1)','var(--s2)','var(--s3)','var(--s4)'];
+lines($('#cFlow'),dcs.slice(0,4).map((d,i)=>({n:d,c:palette[i],v:fm.map(m=>(FL.find(r=>r.origin_id==d&&r.month==m)||{shippers:0}).shippers/1000)})),fm,'k',false);
+$('#cFlow').insertAdjacentHTML('afterbegin',`<div class="legend">${dcs.slice(0,4).map((d,i)=>`<span><i style="background:${palette[i]}"></i>${d}</span>`).join('')}${dcs.length>4?'<span>(top 4 of '+dcs.length+' shown; others in table)</span>':''}</div>`);
+$('#cFlow').insertAdjacentHTML('beforeend',table(fm.map(m=>[m,...dcs.map(d=>fmt((FL.find(r=>r.origin_id==d&&r.month==m)||{shippers:0}).shippers))]),['Month',...dcs]));
+$('#dmI').innerHTML=`<b>Insight:</b> On-time delivery is ${fmt(A.ot,1)}% and OTIF ${fmt(A.otif,1)}% in the selected months (public reference: 90.7% on-time). Peak-month DC utilisation, not average, is what limits the network - see the bars: ${U.filter(r=>r.peak_utilisation>0.9).map(r=>r.dc_id).join(', ')||'no DC above 90% peak'}. Note: the optimiser fills its cheapest DCs to the capacity limit, so 100% peak is a model result, not a recommended operating point; keep a buffer in practice.`;
+$('#dmR').innerHTML=`<b>Recommendation:</b> Plan replenishment to peak (May-Jul) not average, and watch DCs above 90% peak utilisation for overflow routing.`;
+// COO
+const un=cur.unmet_shippers;$('#cooT').innerHTML=[['Operating cost','PKR '+fmt(cur.operating_cost/1e6,0)+' M',mod+' '+sid],['Economic cost (incl. lost revenue)','PKR '+fmt(cur.economic_cost/1e6,0)+' M',''],['Unserved','' +fmt(un/1000,1)+' k shippers',''],['Open DCs',cur.open_dcs,''],['vs as-is (economic)',fmt((asis.economic_cost-cur.economic_cost)/1e6,1)+' M','positive = cheaper than as-is']].map(x=>`<div class="tile"><span>${x[0]}</span><b>${x[1]}</b><span>${x[2]}</span></div>`).join('');
+hbars($('#cCost'),MODELS.map(m=>({label:m,vals:[{name:'Economic cost',v:get(sid,m).economic_cost/1e6||0,c:MC[m]}]})),'PKR M',Math.max(...MODELS.map(m=>get(sid,m).economic_cost/1e6||0))*1.1);
+$('#lgM').innerHTML=MODELS.map(m=>`<span><i style="background:${MC[m]}"></i>${m}</span>`).join('');
+hbars($('#cUnmet'),SC.map(s=>({label:s+' '+SN[s].split(' (')[0].replace('DC Karachi unavailable','Karachi DC out').replace('Volume freight discount','Freight disc.').slice(0,13),vals:MODELS.map(m=>({name:m,v:(get(s,m).unmet_shippers||0)/1000,c:MC[m]}))})),'k shippers');
+const Z=D.zone.map(z=>({z:z.dest_id,o:100*z.otif/z.n})).sort((a,b)=>a.o-b.o).slice(0,6);hbars($('#cZone'),Z.map(z=>({label:z.z,vals:[{name:'OTIF',v:z.o,c:'var(--s2)'}]})),'%',100);
+const O=D.scen.filter(r=>r.scenario_id==sid);$('#cOpen').innerHTML=table(O.map(r=>[r.model,r.open_dcs,(r.open_dc_list||'').replace(/DC-/g,'')]),['Model','# DCs','Open DCs']);$('#cOpen').firstChild.open=true;
+const s4=get('S4','AS-IS'),s4m=get('S4','MILP-multi');
+$('#cooI').innerHTML=`<b>Insight:</b> The real operating risk is concentration, not cost. If DC-KHI is lost (S4), as-is leaves ${fmt(s4.unmet_shippers/1000,0)}k shippers unserved; the best optimised design still leaves ${fmt(s4m.unmet_shippers/1000,0)}k. A Plant-outage in Jun-Jul (S3) also strands ${fmt(get('S3','MILP-multi').unmet_shippers/1000,0)}k even with P02.`;
+$('#cooR').innerHTML=`<b>Recommendation:</b> Fund a Karachi-area contingency (second DC or 3PL standby) and pre-build inventory ahead of the Jun-Jul peak; these matter more than the cost saving.`;
+// CEO
+const sv=SC.map(s=>({label:s,vals:[{name:'Saving',v:(get(s,'AS-IS').economic_cost-get(s,'MILP-multi').economic_cost)/1e6,c:'var(--s3)'}]}));hbars($('#cSave'),sv,'PKR M');
+const SH={A1:'Freight',A2:'DC fixed',A3:'Circuity',A4:'Km/day',A5:'Handling'};const S=D.sens.filter(r=>r.assumption!='BASE');hbars($('#cSens'),S.map(r=>({label:SH[r.assumption.split(' ')[0]]+' '+r.setting.split('=')[1],vals:[{name:'Saving %',v:r.saving_pct,c:r.reverses_recommendation=='no'?'var(--s1)':'var(--s4)'}]})),'%');
+$('#cSens').insertAdjacentHTML('afterbegin','<div class="legend"><span><i style="background:var(--s1)"></i>same DC set</span><span><i style="background:var(--s4)"></i>DC set changes</span></div>');
+$('#cSens').insertAdjacentHTML('beforeend',table(S.map(r=>[r.assumption,r.setting,fmt(r.saving_pct,2)+'%',r.n_open,r.reverses_recommendation]),['Assumption','Setting','Saving','# DCs','Reverses?']));
+const b0=get('S0','AS-IS'),m0=get('S0','MILP-multi');
+$('#ceoT').innerHTML=[['Base annual operating cost','PKR '+fmt(b0.operating_cost/1e6,0)+' M','as-is'],['Saving, multi-source MILP','PKR '+fmt((b0.operating_cost-m0.operating_cost)/1e6,1)+' M',fmt(100*(1-m0.operating_cost/b0.operating_cost),2)+'% of total'],['Distribution cost','PKR '+fmt(b0.distribution_cost/1e6,0)+' M','as-is'],['Saving on distribution cost',fmt(100*(1-m0.distribution_cost/b0.distribution_cost),1)+'%',''],['DCs','8 to '+m0.open_dcs,'multi-source MILP']].map(x=>`<div class="tile"><span>${x[0]}</span><b>${x[1]}</b><span>${x[2]}</span></div>`).join('');
+$('#ceoI').innerHTML=`<b>Insight:</b> Network redesign saves about ${fmt(100*(1-m0.operating_cost/b0.operating_cost),1)}% of total cost (production dominates), but ~${fmt(100*(1-m0.distribution_cost/b0.distribution_cost),0)}% of distribution cost. In disruption scenarios the optimised network is far better once lost revenue is counted. The cost saving stays positive in all 10 sensitivity cases; the exact DC list changes in 4.`;
+$('#ceoR').innerHTML=`<b>Recommendation:</b> Move to about 7 DCs (consolidate, add Gujranwala and Sargodha as options), but treat the DC list as provisional until real lease, freight and capacity data confirm it. Prioritise Karachi resilience over cost savings.`;}
+document.querySelectorAll('select').forEach(e=>e.onchange=render);
+$('#nav').onclick=e=>{const t=e.target.dataset.t;if(!t)return;document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b==e.target));document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id==t))};
+render();
+</script></body></html>
