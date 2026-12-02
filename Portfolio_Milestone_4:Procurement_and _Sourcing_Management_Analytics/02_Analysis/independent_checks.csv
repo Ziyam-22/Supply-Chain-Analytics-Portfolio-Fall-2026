@@ -1,0 +1,4 @@
+check,analysis_pipeline_value,independent_value,abs_difference,tolerance,result,independent_method
+1 OTIF % (all 36 months),77.154,77.154,0.0001,0.05,PASS,stdlib csv on po_lines + grn_lines; last receipt <= promised AND summed received >= 98% of ordered; denominator = non-cancelled lines with a receipt
+2 PPV PKR M (negative = favourable),-80.636,-80.636,0.0001,0.05,PASS,stdlib csv on po_lines only; sum((unit_price_PKR - standard_price_PKR) x ordered_qty) over non-cancelled lines
+3 AP balance PKR M at 30 Nov 2026,152.818,152.818,0.0004,0.05,PASS,"stdlib csv on invoice_headers, credit_debit_notes, payment_allocations; per invoice max(0, total - credits + debits - allocated)"

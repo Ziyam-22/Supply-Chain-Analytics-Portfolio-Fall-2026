@@ -1,0 +1,25 @@
+kpi_id,kpi,formula,grain,filters_slicers,exclusions,double_count_or_misuse_risk
+K01,Committed spend,Sum of PO-line ordered value incl. tax over non-cancelled lines,PO line,"month, category group, supplier, site",Cancelled lines,Do not add invoiced or paid to it; they are later stages of the same money
+K02,Invoiced / paid / credit notes,Sum invoice total; sum payment allocations; credit minus debit notes,invoice line / allocation,"month, supplier",Duplicate invoices excluded from valid spend,Invoice-line to GRN-line join can multiply rows: aggregate children to PO-line first
+K03,AP balance and ageing,"Invoiced total - net credit notes - paid, bucketed by due date at 30 Nov 2026",invoice,"supplier, ageing bucket",Duplicates,"Partial payments: use allocations, never the payment header total"
+K04,DPO,AP balance / invoiced last 365 days x 365,company,none,n/a,Based on invoiced not COGS: not comparable to published DPO
+K05,On-time %,Lines whose LAST GRN date <= promised date / lines with a receipt,PO line,"supplier, material, month of PO",Open lines without receipt,Averaging monthly % gives the wrong total; recompute from counts
+K06,In-full %,Lines with total received qty >= 98% of ordered / lines with a receipt,PO line,"supplier, material",Open lines,Partial shipments across several GRNs must be summed first
+K07,OTIF %,Lines both on-time and in-full / lines with a receipt,PO line,"supplier, material, month",Open lines,"OTIF <= min(on-time, in-full)"
+K08,Lead-time variance,"First GRN date - PO issue date, minus quoted lead time; mean and SD",PO line,"supplier, material",Open lines,"Use first receipt, not last, otherwise split deliveries inflate it"
+K09,Quality acceptance %,Accepted qty / received qty,GRN line,"supplier, material",Pending inspection qty,"Quantity-weighted, not average of line percentages"
+K10,NCR count / response / resolution days,NCR cases; response and resolution date differences,NCR,"supplier, severity",Open NCRs for resolution days,One NCR can relate to several GRN lines
+K11,PR-to-PO cycle days,PO issue date - PR approved date,PO line,"month, category",Cancelled lines,A PR line can split across POs: measure at PO line
+K12,PO approval days,PO approved date - PO created date,PO,"month, approval levels",n/a,"Calendar days, not working days"
+K13,PPV,(PO unit price - standard price) x ordered qty; negative = favourable,PO line,"material, supplier",Services without standard,"Standard price is an index benchmark (ASSUMED), not a company standard"
+K14,Negotiated savings,"Sum of (initial bid - awarded price) x expected qty, taken to PO lines pro rata",award / PO line,"supplier, category",Lines without RFQ,"Savings baseline is the bid price: report as negotiated, not realised"
+K15,Realised savings,Negotiated savings - leakage + credit-note recoveries,company,supplier,n/a,Different from PPV; never add the two
+K16,Maverick spend %,Spend on lines with off_contract_flag=1 / committed spend,PO line,"category, supplier",n/a,Emergency spot buys with no contract are included by design
+K17,Contract compliance %,Spend on contract call-offs / spend where a valid contract existed,PO line,"supplier, material",Materials without contracts,Differs from 100% - maverick if denominator changes
+K18,Leakage,Maverick premium + missed discounts + invoice over-billing (net of recoveries for 'unrecovered'),PO line,"supplier, type",n/a,Three components overlap on one line only if both price and discount errors occur; sum is at line level
+K19,Three-way-match exception rate,Invoice lines with an exception / invoice lines,invoice line,"type, supplier",Duplicates counted once,One line can carry two exceptions: count distinct lines
+K20,"Supplier concentration (top-5 share, HHI)","Top five suppliers' spend share; sum of squared shares x 10,000",supplier,category,n/a,Compute within category for risk; company-wide HHI hides sole-source items
+K21,Sole-source spend share,Spend with suppliers who are the only source for a BOM item / total,supplier-material,n/a,Non-BOM items,Depends on the supplier-material map assumption
+K22,Supply-risk score,"Sole source x40 + import x25 + (100-OTIF) + 2 x (100-quality %), capped 0-100",supplier,n/a,n/a,Heuristic composite (ASSUMED weights); use for ranking only
+K23,Total procurement cost (scenario),Spend + FX/material shock + leakage + quality cost + holding cost + lost production + programme cost,"company, LTM","scenario, decision",n/a,Margin loss and holding cost are ASSUMED; do not compare with accounting spend
+K24,Open order value,Ordered value of PO lines with open quantity,PO line,supplier,Closed/cancelled,Includes only lines the data marks open; some are deliberate
