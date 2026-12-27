@@ -1,0 +1,25 @@
+﻿scenario,model,DCs,operating_cost_PKR_m,unserved_shippers_per_year,cost_including_lost_sales_PKR_m,tonne_km
+Base,AS-IS,8,2202.3,0,2202.3,7734822
+Base,LP,8,2198.5,0,2198.5,7718078
+Base,MILP-multi,7,2190.2,0,2190.2,8069971
+Base,MILP-single,6,2195.6,0,2195.6,7878489
+Fuel +15%,AS-IS,8,2208.6,0,2208.6,7734822
+Fuel +15%,LP,8,2205,0,2205,7615916
+Fuel +15%,MILP-multi,7,2196.9,0,2196.9,8041036
+Fuel +15%,MILP-single,6,2202.4,0,2202.4,7878489
+Demand +20%,AS-IS,8,2591.1,38640,2648.4,9129956
+Demand +20%,LP,8,2633.1,0,2633.1,9136938
+Demand +20%,MILP-multi,9,2628.3,0,2628.3,9712128
+Demand +20%,MILP-single,8,2635.8,0,2635.8,8993983
+Plant outage (P01 offline Jun-Jul),AS-IS,8,1743,411351,2353.8,6117992
+Plant outage (P01 offline Jun-Jul),LP,8,1959.5,225531,2294.4,6498092
+Plant outage (P01 offline Jun-Jul),MILP-multi,8,1948.9,225531,2283.8,6914889
+Plant outage (P01 offline Jun-Jul),MILP-single,5,1955,225531,2289.9,6593859
+DC Karachi unavailable,AS-IS,7,1611.6,525740,2392.3,3460569
+DC Karachi unavailable,LP,7,1650.4,483327,2368.2,3813266
+DC Karachi unavailable,MILP-multi,7,1761.5,375066,2318.5,5007517
+DC Karachi unavailable,MILP-single,6,1766.7,375066,2323.6,4855582
+"Volume freight discount (5% on lanes >=20,000/month)",AS-IS,8,2200.2,0,2200.2,7734822
+"Volume freight discount (5% on lanes >=20,000/month)",LP,8,2196.8,0,2196.8,7718078
+"Volume freight discount (5% on lanes >=20,000/month)",MILP-multi,7,2188.3,0,2188.3,8069971
+"Volume freight discount (5% on lanes >=20,000/month)",MILP-single,5,2193.3,0,2193.3,8102705

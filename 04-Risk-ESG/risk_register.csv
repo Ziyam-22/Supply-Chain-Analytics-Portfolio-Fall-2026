@@ -1,0 +1,8 @@
+﻿rank,risk,area,likelihood,impact,score,evidence,preventive_action,owner
+1,Karachi DC unavailable,Network,3,5,15,"525,740 shippers unserved (as-is)",3PL standby site; pre-build stock,"COO, 90 days"
+2,Flavour supplier outage (sole source),Supplier,3,5,15,availability falls to 86.8%,Second source 20%; +10 days cover,"Procurement, Q1"
+3,Ramadan demand surge in Feb 2027,Demand,4,3,12,Feb forecast 153k shippers,Raise ROPs in January; weekly reforecast,"Planning, Jan"
+4,"Tetra Pak sleeve disruption (sole source, 30% of spend)",Supplier,2,5,10,line stops; no alternative,Safety stock at 99.9% (z 3.09); OEM contract SLA,Procurement
+5,Savings leakage,Process,5,2,10,PKR 54.3 m over 36 months,Block off-contract POs,"Procurement, now"
+6,Plant outage in peak (Jun–Jul),Operations,2,4,8,411k shippers unserved as-is,Use Kabirwala backup; pre-build,Operations
+7,Import / FX shock (+15%),Commercial,3,2,6,PKR 22.6 m extra cost,Hedge 50% of USD spend,Finance
