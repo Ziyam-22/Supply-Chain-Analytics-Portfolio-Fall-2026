@@ -1,0 +1,30 @@
+﻿kpi,meaning,formula,period,unit,source
+Revenue 2025,Sales to customers after discounts and taxes.,Reported in the income statement,Jan to Dec 2025,PKR,"Annual Report 2025, p. 66 (REAL)"
+Gross margin,Share of revenue left after the cost of making the goods.,Gross profit ÷ revenue = 72.3 ÷ 199.1,Jan to Dec 2025,%,"Annual Report 2025, p. 66 (REAL)"
+Inventory,"Value of all Nestlé Pakistan stock, all products. Turnover shows how many times a year it is sold and replaced.",Turnover = cost of goods sold ÷ average inventory = 126.8 ÷ 25.7,31 Dec 2025; average of 2024 and 2025,PKR; times a year,"Annual Report 2025, pp. 65–66 (REAL)"
+Cash conversion cycle,Days between paying suppliers and getting cash from customers.,DIO + DSO − DPO = 73.9 + 4.9 − 69.5,Year 2025,Days,"Annual Report 2025, pp. 64–66 and Note 11 (REAL inputs)"
+Procurement spend (LTM),"Value of purchase orders placed in the last twelve months, including tax, without cancelled lines.",Sum of committed value of PO lines,Dec 2025 to Nov 2026,PKR million,Milestone 4 PO lines (SYNTHETIC)
+Finished-goods inventory,"Mango 200 ml stock at the 8 distribution centres, at material cost. Turnover here is only for this juice, so it is far faster than the company's 4.9.",Shippers × 27 packs × PKR 32.91. Turnover = 2026 demand ÷ average month-end stock. Cover = stock ÷ daily demand,Stock on 30 Nov 2026; average of Jan to Nov 2026,PKR; times a year; days,Milestone 3 DC stock (SYNTHETIC)
+Supplier OTIF,On time in full: the order came by the promised date and at least 98% of the quantity arrived.,OTIF lines ÷ received lines. Cancelled and not-yet-received lines are left out,Jan 2024 to Nov 2026 (36-month data set),% of PO lines; target 95% (my assumption),Milestone 4 PO and receipt lines (SYNTHETIC)
+Forecast accuracy,How close the monthly forecast was on months the model had never seen.,100% − MAPE. MAPE = average of |actual − forecast| ÷ actual,Jun to Nov 2026 (6 unseen months),%,Monthly demand model on Milestone 3 demand
+Service level (fill rate),Share of customer demand that was delivered from stock.,1 − lost shippers ÷ demanded shippers,Jan to Nov 2026,% of shippers,Milestone 3 demand (SYNTHETIC)
+Stockout risk,"Distribution centres whose stock is below the reorder point, so stock may run out before the next truck.",Count of DCs where stock on hand < reorder point,30 Nov 2026,DCs out of 8,Milestone 3 stock; Milestone 2 formula
+High-risk POs,Open order lines that need action now.,"Already overdue, or risk of 50% or more. An import not shipped 21 days before its due date counts as high risk",Open orders on 30 Nov 2026,PO lines,Milestone 4 open orders and the ML model
+Savings leakage,Savings that were negotiated but lost before they reached the company.,Off-contract (maverick) premium + missed discounts + invoice over-billing,Jan 2024 to Nov 2026,PKR million,Milestone 4 (SYNTHETIC)
+PR-to-PO cycle,Days from raising a purchase request to issuing the purchase order.,Average of (PO issue date − PR created date),Filter period,Days,Milestone 4 PR and PO headers (SYNTHETIC)
+Price variance (PPV),Difference between the price paid and the standard price.,(PO price − standard price) × quantity. Negative is good,Filter period,PKR million,Milestone 4 PO lines (SYNTHETIC)
+Open POs,Order lines not fully received yet. Overdue means the promised date has passed.,Count and remaining value of open lines,30 Nov 2026 (year filter does not apply),PO lines; PKR million,Milestone 4 (SYNTHETIC)
+Quality acceptance,Share of received quantity that passed inspection.,Accepted quantity ÷ received quantity,Filter period,%,Milestone 4 receipts and inspections (SYNTHETIC)
+Supplier concentration,"How much spend depends on a few suppliers. HHI above 1,500 is usually read as moderately concentrated.","HHI = sum of (supplier share of spend)² × 10,000",Filter period,"Index, 0 to 10,000",Milestone 4 (SYNTHETIC)
+Contract compliance,Share of spend bought through an agreed contract or proper sourcing route.,1 − off-contract spend ÷ total spend,Filter period,% of spend,Milestone 4 (SYNTHETIC)
+Payables,Money owed to suppliers. DPO is the average number of days taken to pay.,DPO = payables ÷ (last-12-month invoices ÷ 365),30 Nov 2026 (filters do not apply),PKR million; days,Milestone 4 invoices and payments (SYNTHETIC)
+Discount opportunity,Early-payment and volume discounts that were agreed but not taken.,Agreed discount − discount actually received,Filter period,PKR million,Milestone 4 (SYNTHETIC)
+Open POs scored,Every open order line gets a chance of being late from the model.,Count of open PO lines,30 Nov 2026,PO lines,Milestone 4 and the ML model
+Act now,"Open orders that are already overdue, or have a risk of 50% or more.",Overdue + high risk,30 Nov 2026,PO lines,ML model plus two hard rules
+Monitor,"Open orders with a medium risk. Check them, but do not expedite yet.",Risk from 25% to below 50%,30 Nov 2026,PO lines,ML model
+Ranking power (AUC),"If I pick one late and one on-time order at random, the chance that the model gives the late one the higher risk.","0.50 = coin toss, 1.00 = perfect",Tested on 2026 orders,0 to 1,"ML model, unseen test set"
+Monthly demand,Forecast demand for the chosen month after the demand change.,"Forecast × (1 + change). Capacity = 244,400 shippers a month",Chosen planning month,Shippers,Forecast model; capacity assumed
+DC safety stock,Extra stock kept for late trucks and busy weeks.,Z × √(lead time × daily demand variation² + daily demand² × lead time variation²),Chosen planning month,Shippers,Milestone 2 formula
+DCs below reorder point,DCs that need an order under this scenario.,Reorder point = daily demand × lead time + safety stock,30 Nov stock vs chosen month,DCs out of 8,Milestones 2 and 3
+Production at risk,Production days lost if the delay is longer than the safety stock.,Delay days − safety stock days. Margin = lost packs × PKR 22.09,Chosen planning month,Days; PKR million,Milestone 4 lead times; margin assumed
+Extra material stock needed,More material the plant must hold under this scenario.,Change in material reorder points × standard price,Chosen planning month,PKR million,Milestone 4 materials
