@@ -1,0 +1,305 @@
+rank,po_line_id,material_id,material,category_group,criticality,supplier,supplier_local_import,promised_date,days_to_due,value_PKR,shipped,ml_risk,final_risk,band,score
+1,PO-012438-L1,RM-006,Permitted Mango Flavour,Direct materials,HIGH,"Euroflavours AG (fictional, Switzerland)",IMPORT,2026-11-29,-1,56757.02,False,0.297,1.0,Overdue,21.3931
+2,PO-012717-L2,SV-001,OEM Preventive Maintenance Visit (filler),Services,CRITICAL,Tetra Pak Pakistan Ltd,LOCAL,2026-11-26,-4,187545.66,False,0.1255,1.0,Overdue,21.0924
+3,PO-012684-L1,SV-001,OEM Preventive Maintenance Visit (filler),Services,CRITICAL,Tetra Pak Pakistan Ltd,LOCAL,2026-11-22,-8,187545.66,False,0.114,1.0,Overdue,21.0924
+4,PO-012307-L1,MRO-005,RO Membrane 8-inch,MRO spares,HIGH,"Global Sealing Solutions GmbH (fictional, Germany)",IMPORT,2026-11-24,-6,224819.8,True,0.2796,1.0,Overdue,16.0555
+5,PO-012430-L1,MRO-017,Homogeniser Piston,MRO spares,HIGH,Sensor & Control Systems Karachi (fictional),LOCAL,2026-11-19,-11,57315.83,True,0.2228,1.0,Overdue,14.2748
+6,PO-012149-L1,MRO-004,Homogeniser Seals Set,MRO spares,HIGH,"Global Sealing Solutions GmbH (fictional, Germany)",IMPORT,2026-11-21,-9,54748.33,True,0.286,1.0,Overdue,14.2151
+7,PO-012755-L2,SV-004,Customs Clearing & Freight Forwarding,Services,HIGH,SeaLink Clearing & Forwarding (fictional),LOCAL,2026-11-27,-3,30608.41,False,0.1328,1.0,Overdue,13.4575
+8,PO-012263-L1,MRO-016,Homogeniser Valve Set,MRO spares,HIGH,"Global Sealing Solutions GmbH (fictional, Germany)",IMPORT,2026-11-25,-5,30577.82,True,0.2634,1.0,Overdue,13.4562
+9,PO-012707-L4,MRO-019,Aseptic Valve Diaphragm,MRO spares,HIGH,Lahore Industrial Spares (fictional),LOCAL,2026-11-27,-3,20054.8,False,0.1939,1.0,Overdue,12.9067
+10,PO-012755-L1,SV-004,Customs Clearing & Freight Forwarding,Services,HIGH,SeaLink Clearing & Forwarding (fictional),LOCAL,2026-11-27,-3,17190.24,False,0.1352,1.0,Overdue,12.7058
+11,PO-012712-L1,SV-003,External Lab Testing (micro / heavy metals),Services,MEDIUM,Pak Testing Laboratories (fictional),LOCAL,2026-11-24,-6,61819.92,False,0.1247,1.0,Overdue,9.5823
+12,PO-012740-L1,SV-003,External Lab Testing (micro / heavy metals),Services,MEDIUM,Pak Testing Laboratories (fictional),LOCAL,2026-11-26,-4,33947.73,False,0.1158,1.0,Overdue,9.0616
+13,PO-012533-L4,MRO-020,Straw Gripper Set,MRO spares,MEDIUM,"Global Sealing Solutions GmbH (fictional, Germany)",IMPORT,2026-11-29,-1,16006.74,True,0.264,1.0,Overdue,8.4086
+14,PO-012663-L1,MRO-014,Steam Trap,MRO spares,MEDIUM,Lahore Industrial Spares (fictional),LOCAL,2026-11-23,-7,15154.3,False,0.2005,1.0,Overdue,8.3611
+15,PO-012652-L3,MRO-010,UV Lamp (water treatment),MRO spares,MEDIUM,Lahore Industrial Spares (fictional),LOCAL,2026-11-22,-8,14271.9,True,0.1906,1.0,Overdue,8.309
+16,PO-012692-L2,MRO-012,Tank Gasket Set (blending),MRO spares,MEDIUM,"Global Sealing Solutions GmbH (fictional, Germany)",IMPORT,2026-12-12,12,17677.06,False,0.273,0.9681,High,8.2237
+17,PO-012669-L2,RM-006,Permitted Mango Flavour,Direct materials,HIGH,"Euroflavours AG (fictional, Switzerland)",IMPORT,2026-12-13,13,127465.83,True,0.2883,0.2883,Medium,6.6234
+18,PO-012524-L1,RM-006,Permitted Mango Flavour,Direct materials,HIGH,"Euroflavours AG (fictional, Switzerland)",IMPORT,2026-12-10,10,70814.35,True,0.2945,0.2945,Medium,6.4278
+19,PO-012659-L1,RM-006,Permitted Mango Flavour,Direct materials,HIGH,"Euroflavours AG (fictional, Switzerland)",IMPORT,2026-12-13,13,67273.63,True,0.2926,0.2926,Medium,6.3574
+20,PO-012669-L1,RM-006,Permitted Mango Flavour,Direct materials,HIGH,"Euroflavours AG (fictional, Switzerland)",IMPORT,2026-12-09,9,95599.37,True,0.281,0.281,Medium,6.2983
+21,PO-012688-L1,RM-003,Mango Pulp/Concentrate,Direct materials,HIGH,"Gulf Fruit Ingredients FZE (fictional, UAE)",IMPORT,2026-12-16,16,3274367.9,True,0.3161,0.3161,Medium,6.1777
+22,PO-012623-L1,RM-003,Mango Pulp/Concentrate,Direct materials,HIGH,"Gulf Fruit Ingredients FZE (fictional, UAE)",IMPORT,2026-12-09,9,1964620.74,True,0.3191,0.3191,Medium,6.025
+23,PO-012774-L1,RM-003,Mango Pulp/Concentrate,Direct materials,HIGH,"Gulf Fruit Ingredients FZE (fictional, UAE)",IMPORT,2026-12-11,11,2073766.33,True,0.3107,0.3107,Medium,5.8873
+24,PO-012730-L2,PK-001,Tetra Pak 200 ml Sleeve,Packaging,CRITICAL,Tetra Pak Pakistan Ltd,LOCAL,2026-12-06,6,1056319.79,False,0.1614,0.1614,Low,5.8325
+25,PO-012805-L3,PK-001,Tetra Pak 200 ml Sleeve,Packaging,CRITICAL,Tetra Pak Pakistan Ltd,LOCAL,2026-12-12,12,1056319.79,False,0.1603,0.1603,Low,5.7947
+26,PO-012730-L3,PK-001,Tetra Pak 200 ml Sleeve,Packaging,CRITICAL,Tetra Pak Pakistan Ltd,LOCAL,2026-12-04,4,1258593.79,False,0.1575,0.1575,Low,5.7637
+27,PO-012854-L1,PK-001,Tetra Pak 200 ml Sleeve,Packaging,CRITICAL,Tetra Pak Pakistan Ltd,LOCAL,2026-12-15,15,1056319.79,False,0.1594,0.1594,Low,5.76
+28,PO-012770-L6,PK-001,Tetra Pak 200 ml Sleeve,Packaging,CRITICAL,Tetra Pak Pakistan Ltd,LOCAL,2026-12-04,4,1168694.23,False,0.1579,0.1579,Low,5.7486
+29,PO-012744-L3,PK-001,Tetra Pak 200 ml Sleeve,Packaging,CRITICAL,Tetra Pak Pakistan Ltd,LOCAL,2026-12-03,3,1303543.57,False,0.1563,0.1563,Low,5.7355
+30,PO-012805-L4,PK-001,Tetra Pak 200 ml Sleeve,Packaging,CRITICAL,Tetra Pak Pakistan Ltd,LOCAL,2026-12-07,7,1168694.23,False,0.1574,0.1574,Low,5.7295
+31,PO-012787-L3,PK-001,Tetra Pak 200 ml Sleeve,Packaging,CRITICAL,Tetra Pak Pakistan Ltd,LOCAL,2026-12-08,8,966420.23,False,0.1586,0.1586,Low,5.6948
+32,PO-012758-L2,PK-001,Tetra Pak 200 ml Sleeve,Packaging,CRITICAL,Tetra Pak Pakistan Ltd,LOCAL,2026-12-03,3,921470.45,False,0.1588,0.1588,Low,5.6827
+33,PO-012744-L2,PK-001,Tetra Pak 200 ml Sleeve,Packaging,CRITICAL,Tetra Pak Pakistan Ltd,LOCAL,2026-12-04,4,943945.34,True,0.1581,0.1581,Low,5.6672
+34,PO-012770-L4,PK-001,Tetra Pak 200 ml Sleeve,Packaging,CRITICAL,Tetra Pak Pakistan Ltd,LOCAL,2026-12-07,7,786621.12,False,0.1599,0.1599,Low,5.6557
+35,PO-012770-L5,PK-001,Tetra Pak 200 ml Sleeve,Packaging,CRITICAL,Tetra Pak Pakistan Ltd,LOCAL,2026-12-04,4,741671.34,False,0.1586,0.1586,Low,5.5849
+36,PO-012749-L1,MRO-001,Tetra Pak Sealing Jaw Set,MRO spares,CRITICAL,"Global Sealing Solutions GmbH (fictional, Germany)",IMPORT,2027-01-02,33,162744.85,True,0.2587,0.2587,Medium,5.3926
+37,PO-012627-L1,MRO-001,Tetra Pak Sealing Jaw Set,MRO spares,CRITICAL,"Global Sealing Solutions GmbH (fictional, Germany)",IMPORT,2026-12-20,20,163593.63,True,0.2568,0.2568,Medium,5.3561
+38,PO-012708-L1,MRO-001,Tetra Pak Sealing Jaw Set,MRO spares,CRITICAL,"Global Sealing Solutions GmbH (fictional, Germany)",IMPORT,2027-01-01,32,173845.54,False,0.2545,0.2545,Medium,5.3342
+39,PO-012653-L1,MRO-001,Tetra Pak Sealing Jaw Set,MRO spares,CRITICAL,"Global Sealing Solutions GmbH (fictional, Germany)",IMPORT,2026-12-30,30,162006.46,True,0.2534,0.2534,Medium,5.2806
+40,PO-012692-L1,MRO-001,Tetra Pak Sealing Jaw Set,MRO spares,CRITICAL,"Global Sealing Solutions GmbH (fictional, Germany)",IMPORT,2027-01-09,40,85796.45,False,0.2605,0.2605,Medium,5.1402
+41,PO-012445-L2,MRO-011,Multimedia Filter Media,MRO spares,LOW,"Global Sealing Solutions GmbH (fictional, Germany)",IMPORT,2026-11-26,-4,136909.62,True,0.2654,1.0,Overdue,5.1364
+42,PO-012610-L1,MRO-001,Tetra Pak Sealing Jaw Set,MRO spares,CRITICAL,"Global Sealing Solutions GmbH (fictional, Germany)",IMPORT,2026-12-27,27,87659.86,True,0.2549,0.2549,Medium,5.0393
+43,PO-012533-L1,MRO-001,Tetra Pak Sealing Jaw Set,MRO spares,CRITICAL,"Global Sealing Solutions GmbH (fictional, Germany)",IMPORT,2026-12-21,21,84082.16,False,0.2556,0.2556,Medium,5.0345
+44,PO-012365-L1,MRO-001,Tetra Pak Sealing Jaw Set,MRO spares,CRITICAL,"Global Sealing Solutions GmbH (fictional, Germany)",IMPORT,2026-12-08,8,81035.8,True,0.2552,0.2552,Medium,5.0105
+45,PO-012358-L1,RM-005,Ascorbic Acid (Vit C),Direct materials,HIGH,Karachi ChemTrade Importers (fictional),IMPORT,2026-12-05,5,64137.14,True,0.3328,0.3328,Medium,4.7997
+46,PO-012745-L1,RM-003,Mango Pulp/Concentrate,Direct materials,HIGH,Sindh Fruit Pulp Processors (fictional),LOCAL,2026-12-10,10,3629916.61,False,0.2396,0.2396,Low,4.7144
+47,PO-012822-L1,RM-003,Mango Pulp/Concentrate,Direct materials,HIGH,Gujrat Fruit Concentrates (fictional),LOCAL,2026-12-18,18,4170520.89,False,0.2362,0.2362,Low,4.692
+48,PO-012768-L1,LG-005,Corner Boards,Logistics packaging,LOW,Pallet Pak Pakistan (fictional),LOCAL,2026-11-28,-2,45613.62,True,0.1778,1.0,Overdue,4.6591
+49,PO-012855-L1,RM-003,Mango Pulp/Concentrate,Direct materials,HIGH,Sindh Fruit Pulp Processors (fictional),LOCAL,2026-12-23,23,2341881.68,False,0.2433,0.2433,Low,4.649
+50,PO-012773-L2,RM-003,Mango Pulp/Concentrate,Direct materials,HIGH,Gujrat Fruit Concentrates (fictional),LOCAL,2026-12-09,9,3664764.03,False,0.235,0.235,Low,4.6274
+51,PO-012591-L1,RM-003,Mango Pulp/Concentrate,Direct materials,HIGH,Sindh Fruit Pulp Processors (fictional),LOCAL,2026-12-02,2,2107693.52,False,0.2435,0.2435,Low,4.6199
+52,PO-012619-L1,RM-003,Mango Pulp/Concentrate,Direct materials,HIGH,Sindh Fruit Pulp Processors (fictional),LOCAL,2026-12-04,4,1698807.01,False,0.2469,0.2469,Low,4.615
+53,PO-012859-L1,RM-003,Mango Pulp/Concentrate,Direct materials,HIGH,Gujrat Fruit Concentrates (fictional),LOCAL,2026-12-18,18,3012042.87,False,0.2366,0.2366,Low,4.5982
+54,PO-012759-L1,RM-003,Mango Pulp/Concentrate,Direct materials,HIGH,Sindh Fruit Pulp Processors (fictional),LOCAL,2026-12-17,17,1639317.18,False,0.2465,0.2465,Low,4.5956
+55,PO-012610-L3,MRO-005,RO Membrane 8-inch,MRO spares,HIGH,"Global Sealing Solutions GmbH (fictional, Germany)",IMPORT,2026-12-27,27,214185.81,True,0.2873,0.2873,Medium,4.5941
+56,PO-012637-L1,RM-003,Mango Pulp/Concentrate,Direct materials,HIGH,Sindh Fruit Pulp Processors (fictional),LOCAL,2026-12-01,1,2341881.68,True,0.2403,0.2403,Low,4.5918
+57,PO-012855-L2,RM-003,Mango Pulp/Concentrate,Direct materials,HIGH,Sindh Fruit Pulp Processors (fictional),LOCAL,2026-12-20,20,2693163.94,False,0.2376,0.2376,Low,4.5829
+58,PO-012414-L7,MRO-039,Bearing & Fastener Assortment,MRO spares,LOW,"Global Sealing Solutions GmbH (fictional, Germany)",IMPORT,2026-11-14,-16,36456.64,True,0.2803,1.0,Overdue,4.5618
+59,PO-012780-L1,MRO-001,Tetra Pak Sealing Jaw Set,MRO spares,CRITICAL,Sensor & Control Systems Karachi (fictional),LOCAL,2026-12-20,20,201557.3,False,0.2109,0.2109,Low,4.4738
+60,PO-012790-L1,RM-003,Mango Pulp/Concentrate,Direct materials,HIGH,Gujrat Fruit Concentrates (fictional),LOCAL,2026-12-16,16,1274325.83,False,0.2433,0.2433,Low,4.4565
+61,PO-012746-L1,RM-003,Mango Pulp/Concentrate,Direct materials,HIGH,Gujrat Fruit Concentrates (fictional),LOCAL,2026-12-10,10,1621869.24,False,0.2385,0.2385,Low,4.4431
+62,PO-012731-L1,RM-003,Mango Pulp/Concentrate,Direct materials,HIGH,Sindh Fruit Pulp Processors (fictional),LOCAL,2026-12-08,8,1053846.76,False,0.2436,0.2436,Low,4.4015
+63,PO-012469-L1,RM-004,Citric Acid (Anhydrous),Direct materials,HIGH,Nutri Ingredients Shanghai (fictional),IMPORT,2026-12-06,6,163368.72,True,0.2791,0.2791,Medium,4.3646
+64,PO-012533-L2,MRO-005,RO Membrane 8-inch,MRO spares,HIGH,"Global Sealing Solutions GmbH (fictional, Germany)",IMPORT,2026-12-29,29,62815.41,True,0.3025,0.3025,Medium,4.3542
+65,PO-012749-L2,MRO-029,Glue Unit Nozzle,MRO spares,LOW,"Global Sealing Solutions GmbH (fictional, Germany)",IMPORT,2026-12-20,20,25576.76,False,0.2777,0.9681,High,4.2672
+66,PO-012781-L1,MRO-001,Tetra Pak Sealing Jaw Set,MRO spares,CRITICAL,Pneumatic & Hydraulic House (fictional),LOCAL,2026-12-17,17,192522.57,False,0.2007,0.2007,Low,4.2432
+67,PO-012376-L4,MRO-039,Bearing & Fastener Assortment,MRO spares,LOW,"Global Sealing Solutions GmbH (fictional, Germany)",IMPORT,2026-11-15,-15,15961.76,True,0.2896,1.0,Overdue,4.2031
+68,PO-012710-L3,MRO-032,Proximity Sensor,MRO spares,LOW,Sensor & Control Systems Karachi (fictional),LOCAL,2026-11-27,-3,11962.39,False,0.2109,1.0,Overdue,4.0778
+69,PO-012560-L1,MRO-004,Homogeniser Seals Set,MRO spares,HIGH,"Global Sealing Solutions GmbH (fictional, Germany)",IMPORT,2026-12-31,31,51277.92,False,0.2878,0.2878,Medium,4.0672
+70,PO-012692-L3,MRO-016,Homogeniser Valve Set,MRO spares,HIGH,"Global Sealing Solutions GmbH (fictional, Germany)",IMPORT,2027-01-10,41,29872.78,False,0.2955,0.2955,Medium,3.9673
+71,PO-012836-L1,MRO-016,Homogeniser Valve Set,MRO spares,HIGH,"Global Sealing Solutions GmbH (fictional, Germany)",IMPORT,2027-01-19,50,29723.03,False,0.2944,0.2944,Medium,3.9512
+72,PO-012749-L4,MRO-034,Conductivity Sensor (CIP),MRO spares,HIGH,"Global Sealing Solutions GmbH (fictional, Germany)",IMPORT,2027-01-13,44,22289.13,True,0.3028,0.3028,Medium,3.9504
+73,PO-012653-L2,MRO-018,Sterile Air Filter,MRO spares,HIGH,"Global Sealing Solutions GmbH (fictional, Germany)",IMPORT,2026-12-17,17,34645.04,True,0.2894,0.2894,Medium,3.9411
+74,PO-012778-L2,MRO-003,Plate HEX Gasket Set,MRO spares,HIGH,"Global Sealing Solutions GmbH (fictional, Germany)",IMPORT,2027-01-03,34,76713.2,False,0.2686,0.2686,Medium,3.9361
+75,PO-012571-L1,MRO-003,Plate HEX Gasket Set,MRO spares,HIGH,"Global Sealing Solutions GmbH (fictional, Germany)",IMPORT,2026-12-27,27,76072.56,True,0.2688,0.2688,Medium,3.9359
+76,PO-012677-L1,MRO-004,Homogeniser Seals Set,MRO spares,HIGH,"Global Sealing Solutions GmbH (fictional, Germany)",IMPORT,2027-01-08,39,34309.51,False,0.2883,0.2883,Medium,3.9222
+77,PO-012627-L2,MRO-003,Plate HEX Gasket Set,MRO spares,HIGH,"Global Sealing Solutions GmbH (fictional, Germany)",IMPORT,2026-12-28,28,76679.29,True,0.2664,0.2664,Medium,3.9036
+78,PO-012504-L1,MRO-003,Plate HEX Gasket Set,MRO spares,HIGH,"Global Sealing Solutions GmbH (fictional, Germany)",IMPORT,2026-12-06,6,74188.19,True,0.2629,0.2629,Medium,3.8419
+79,PO-012836-L2,MRO-018,Sterile Air Filter,MRO spares,HIGH,"Global Sealing Solutions GmbH (fictional, Germany)",IMPORT,2026-12-24,24,29950.08,True,0.2846,0.2846,Medium,3.8219
+80,PO-012460-L2,MRO-017,Homogeniser Piston,MRO spares,HIGH,"Global Sealing Solutions GmbH (fictional, Germany)",IMPORT,2026-12-16,16,24700.43,True,0.2889,0.2889,Medium,3.8078
+81,PO-012548-L3,MRO-035,Valve Actuator (CIP),MRO spares,HIGH,"Global Sealing Solutions GmbH (fictional, Germany)",IMPORT,2026-12-14,14,41973.44,True,0.2721,0.2721,Medium,3.7738
+82,PO-012707-L1,IC-003,Food-grade Lubricant H1,Indirect / MRO consumables,LOW,Lahore Industrial Spares (fictional),LOCAL,2026-11-26,-4,5739.8,True,0.2041,1.0,Overdue,3.7589
+83,PO-012677-L2,MRO-004,Homogeniser Seals Set,MRO spares,HIGH,"Global Sealing Solutions GmbH (fictional, Germany)",IMPORT,2027-01-11,42,18237.87,False,0.2924,0.2924,Medium,3.7374
+84,PO-012476-L1,MRO-004,Homogeniser Seals Set,MRO spares,HIGH,"Global Sealing Solutions GmbH (fictional, Germany)",IMPORT,2026-12-12,12,55593.81,True,0.2622,0.2622,Medium,3.7319
+85,PO-012642-L1,MRO-019,Aseptic Valve Diaphragm,MRO spares,HIGH,"Global Sealing Solutions GmbH (fictional, Germany)",IMPORT,2026-12-21,21,45687.75,True,0.2656,0.2656,Medium,3.7122
+86,PO-012762-L1,MRO-003,Plate HEX Gasket Set,MRO spares,HIGH,"Global Sealing Solutions GmbH (fictional, Germany)",IMPORT,2027-01-11,42,38480.41,False,0.2691,0.2691,Medium,3.7022
+87,PO-012610-L2,MRO-003,Plate HEX Gasket Set,MRO spares,HIGH,"Global Sealing Solutions GmbH (fictional, Germany)",IMPORT,2026-12-31,31,36654.67,True,0.2701,0.2701,Medium,3.6979
+88,PO-012445-L1,MRO-003,Plate HEX Gasket Set,MRO spares,HIGH,"Global Sealing Solutions GmbH (fictional, Germany)",IMPORT,2026-12-14,14,40385.42,True,0.2676,0.2676,Medium,3.6977
+89,PO-012475-L1,MRO-017,Homogeniser Piston,MRO spares,HIGH,"Global Sealing Solutions GmbH (fictional, Germany)",IMPORT,2026-12-10,10,24291.62,True,0.2809,0.2809,Medium,3.6956
+90,PO-012533-L5,MRO-035,Valve Actuator (CIP),MRO spares,HIGH,"Global Sealing Solutions GmbH (fictional, Germany)",IMPORT,2026-12-18,18,27915.54,True,0.2769,0.2769,Medium,3.6931
+91,PO-012778-L1,MRO-003,Plate HEX Gasket Set,MRO spares,HIGH,"Global Sealing Solutions GmbH (fictional, Germany)",IMPORT,2027-01-02,33,39346.39,True,0.2679,0.2679,Medium,3.6929
+92,PO-012414-L1,MRO-004,Homogeniser Seals Set,MRO spares,HIGH,"Global Sealing Solutions GmbH (fictional, Germany)",IMPORT,2026-12-09,9,17544.75,True,0.2882,0.2882,Medium,3.6694
+93,PO-012366-L1,MRO-004,Homogeniser Seals Set,MRO spares,HIGH,"Global Sealing Solutions GmbH (fictional, Germany)",IMPORT,2026-12-09,9,35241.46,True,0.2688,0.2688,Medium,3.6668
+94,PO-012627-L4,MRO-019,Aseptic Valve Diaphragm,MRO spares,HIGH,"Global Sealing Solutions GmbH (fictional, Germany)",IMPORT,2026-12-11,11,46366.13,True,0.2609,0.2609,Medium,3.6521
+95,PO-012762-L2,MRO-019,Aseptic Valve Diaphragm,MRO spares,HIGH,"Global Sealing Solutions GmbH (fictional, Germany)",IMPORT,2026-12-24,24,37242.1,False,0.2635,0.2635,Medium,3.6137
+96,PO-012722-L1,MRO-019,Aseptic Valve Diaphragm,MRO spares,HIGH,"Global Sealing Solutions GmbH (fictional, Germany)",IMPORT,2026-12-13,13,44159.32,True,0.2573,0.2573,Medium,3.5848
+97,PO-012429-L1,MRO-004,Homogeniser Seals Set,MRO spares,HIGH,"Global Sealing Solutions GmbH (fictional, Germany)",IMPORT,2026-12-05,5,36561.95,True,0.2605,0.2605,Medium,3.5656
+98,PO-012849-L2,MRO-033,CIP Pump Seal,MRO spares,HIGH,"Global Sealing Solutions GmbH (fictional, Germany)",IMPORT,2026-12-24,24,28219.15,True,0.2599,0.2599,Medium,3.4706
+99,PO-012708-L2,MRO-033,CIP Pump Seal,MRO spares,HIGH,"Global Sealing Solutions GmbH (fictional, Germany)",IMPORT,2026-12-16,16,28455.29,True,0.259,0.259,Medium,3.4604
+100,PO-012710-L1,MRO-005,RO Membrane 8-inch,MRO spares,HIGH,Sensor & Control Systems Karachi (fictional),LOCAL,2026-12-16,16,75997.03,False,0.2327,0.2327,Low,3.4078
+101,PO-012627-L5,MRO-019,Aseptic Valve Diaphragm,MRO spares,HIGH,"Global Sealing Solutions GmbH (fictional, Germany)",IMPORT,2026-12-07,7,19738.07,True,0.2619,0.2619,Medium,3.3742
+102,PO-012627-L6,MRO-019,Aseptic Valve Diaphragm,MRO spares,HIGH,"Global Sealing Solutions GmbH (fictional, Germany)",IMPORT,2026-12-08,8,18676.29,True,0.2626,0.2626,Medium,3.3644
+103,PO-012797-L3,MRO-023,Inkjet Print Head,MRO spares,HIGH,Sensor & Control Systems Karachi (fictional),LOCAL,2026-12-23,23,52266.6,False,0.2341,0.2341,Low,3.3138
+104,PO-012805-L1,MRO-002,Jaw Induction Wire,MRO spares,CRITICAL,Tetra Pak Pakistan Ltd,LOCAL,2027-01-01,32,53690.43,False,0.1751,0.1751,Low,3.3137
+105,PO-012683-L2,MRO-002,Jaw Induction Wire,MRO spares,CRITICAL,Tetra Pak Pakistan Ltd,LOCAL,2026-12-17,17,56516.24,False,0.1711,0.1711,Low,3.2532
+106,PO-012831-L1,MRO-002,Jaw Induction Wire,MRO spares,CRITICAL,Tetra Pak Pakistan Ltd,LOCAL,2026-12-27,27,48038.8,False,0.1729,0.1729,Low,3.237
+107,PO-012629-L1,MRO-017,Homogeniser Piston,MRO spares,HIGH,Sensor & Control Systems Karachi (fictional),LOCAL,2026-12-09,9,59855.09,False,0.224,0.224,Low,3.2108
+108,PO-012702-L1,MRO-002,Jaw Induction Wire,MRO spares,CRITICAL,Tetra Pak Pakistan Ltd,LOCAL,2026-12-12,12,56516.24,False,0.168,0.168,Low,3.194
+109,PO-012702-L3,MRO-002,Jaw Induction Wire,MRO spares,CRITICAL,Tetra Pak Pakistan Ltd,LOCAL,2026-12-15,15,53690.43,False,0.1682,0.1682,Low,3.1814
+110,PO-012770-L2,MRO-002,Jaw Induction Wire,MRO spares,CRITICAL,Tetra Pak Pakistan Ltd,LOCAL,2026-12-25,25,36735.56,False,0.1734,0.1734,Low,3.1671
+111,PO-012744-L1,MRO-002,Jaw Induction Wire,MRO spares,CRITICAL,Tetra Pak Pakistan Ltd,LOCAL,2026-12-23,23,31083.93,False,0.1758,0.1758,Low,3.1594
+112,PO-012821-L1,MRO-002,Jaw Induction Wire,MRO spares,CRITICAL,Tetra Pak Pakistan Ltd,LOCAL,2026-12-22,22,38130.23,False,0.1706,0.1706,Low,3.1257
+113,PO-012636-L2,MRO-007,Strip Applicator Knife,MRO spares,HIGH,Tetra Pak Pakistan Ltd,LOCAL,2026-12-14,14,61326.73,False,0.2167,0.2167,Low,3.1121
+114,PO-012702-L2,MRO-002,Jaw Induction Wire,MRO spares,CRITICAL,Tetra Pak Pakistan Ltd,LOCAL,2026-12-18,18,25432.31,False,0.1741,0.1741,Low,3.0683
+115,PO-012776-L4,MRO-017,Homogeniser Piston,MRO spares,HIGH,Lahore Industrial Spares (fictional),LOCAL,2026-12-17,17,81794.02,False,0.2079,0.2079,Low,3.0637
+116,PO-012787-L2,MRO-007,Strip Applicator Knife,MRO spares,HIGH,Tetra Pak Pakistan Ltd,LOCAL,2026-12-21,21,61326.73,False,0.2121,0.2121,Low,3.0459
+117,PO-012466-L3,MRO-002,Jaw Induction Wire,MRO spares,CRITICAL,Tetra Pak Pakistan Ltd,LOCAL,2026-12-02,2,19780.68,True,0.1769,0.1769,Low,3.0398
+118,PO-012805-L2,MRO-002,Jaw Induction Wire,MRO spares,CRITICAL,Tetra Pak Pakistan Ltd,LOCAL,2026-12-24,24,22606.5,False,0.1745,0.1745,Low,3.0388
+119,PO-012683-L1,MRO-002,Jaw Induction Wire,MRO spares,CRITICAL,Tetra Pak Pakistan Ltd,LOCAL,2026-12-15,15,25432.31,False,0.1723,0.1723,Low,3.0366
+120,PO-012758-L1,MRO-007,Strip Applicator Knife,MRO spares,HIGH,Tetra Pak Pakistan Ltd,LOCAL,2026-12-18,18,45995.05,False,0.2149,0.2149,Low,3.0059
+121,PO-012788-L1,RM-002,Granulated Sugar,Direct materials,MEDIUM,Indus Valley Sugar Mills (fictional),LOCAL,2026-12-03,3,2707339.09,False,0.2334,0.2334,Low,3.0025
+122,PO-012770-L1,MRO-002,Jaw Induction Wire,MRO spares,CRITICAL,Tetra Pak Pakistan Ltd,LOCAL,2026-12-24,24,16954.87,False,0.1773,0.1773,Low,2.9995
+123,PO-012814-L1,MRO-018,Sterile Air Filter,MRO spares,HIGH,Sensor & Control Systems Karachi (fictional),LOCAL,2026-12-04,4,24227.9,False,0.2277,0.2277,Low,2.9945
+124,PO-012555-L1,MRO-007,Strip Applicator Knife,MRO spares,HIGH,Tetra Pak Pakistan Ltd,LOCAL,2026-12-09,9,30663.37,False,0.2218,0.2218,Low,2.9848
+125,PO-012730-L1,MRO-002,Jaw Induction Wire,MRO spares,CRITICAL,Tetra Pak Pakistan Ltd,LOCAL,2026-12-13,13,25432.31,False,0.1693,0.1693,Low,2.9839
+126,PO-012613-L1,MRO-023,Inkjet Print Head,MRO spares,HIGH,Pneumatic & Hydraulic House (fictional),LOCAL,2026-12-07,7,25280.47,False,0.2257,0.2257,Low,2.9805
+127,PO-012522-L3,MRO-007,Strip Applicator Knife,MRO spares,HIGH,Tetra Pak Pakistan Ltd,LOCAL,2026-12-02,2,30663.37,False,0.2204,0.2204,Low,2.967
+128,PO-012711-L2,MRO-034,Conductivity Sensor (CIP),MRO spares,HIGH,Pneumatic & Hydraulic House (fictional),LOCAL,2026-12-07,7,18149.27,False,0.2274,0.2274,Low,2.9054
+129,PO-012770-L3,MRO-009,Servo Drive Belt (filler),MRO spares,HIGH,Tetra Pak Pakistan Ltd,LOCAL,2026-12-29,29,22344.14,False,0.2218,0.2218,Low,2.8941
+130,PO-012806-L1,RM-002,Granulated Sugar,Direct materials,MEDIUM,Indus Valley Sugar Mills (fictional),LOCAL,2026-12-03,3,1624403.46,True,0.233,0.233,Low,2.8936
+131,PO-012603-L4,MRO-009,Servo Drive Belt (filler),MRO spares,HIGH,Tetra Pak Pakistan Ltd,LOCAL,2026-12-04,4,33516.21,True,0.2125,0.2125,Low,2.8853
+132,PO-012835-L2,MRO-034,Conductivity Sensor (CIP),MRO spares,HIGH,Lahore Industrial Spares (fictional),LOCAL,2026-12-18,18,17405.59,False,0.2263,0.2263,Low,2.8785
+133,PO-012630-L3,MRO-016,Homogeniser Valve Set,MRO spares,HIGH,Pneumatic & Hydraulic House (fictional),LOCAL,2026-12-03,3,36911.02,False,0.21,0.21,Low,2.8779
+134,PO-012603-L3,MRO-007,Strip Applicator Knife,MRO spares,HIGH,Tetra Pak Pakistan Ltd,LOCAL,2026-12-05,5,22997.53,False,0.2182,0.2182,Low,2.855
+135,PO-012658-L1,MRO-002,Jaw Induction Wire,MRO spares,CRITICAL,Tetra Pak Pakistan Ltd,LOCAL,2026-12-10,10,11303.25,False,0.1755,0.1755,Low,2.8453
+136,PO-012580-L1,MRO-002,Jaw Induction Wire,MRO spares,CRITICAL,Tetra Pak Pakistan Ltd,LOCAL,2026-12-08,8,23458.38,False,0.1626,0.1626,Low,2.8423
+137,PO-012618-L1,MRO-009,Servo Drive Belt (filler),MRO spares,HIGH,Tetra Pak Pakistan Ltd,LOCAL,2026-12-09,9,22344.14,False,0.2174,0.2174,Low,2.8361
+138,PO-012636-L1,MRO-007,Strip Applicator Knife,MRO spares,HIGH,Tetra Pak Pakistan Ltd,LOCAL,2026-12-05,5,22997.53,False,0.2153,0.2153,Low,2.8166
+139,PO-012612-L1,MRO-017,Homogeniser Piston,MRO spares,HIGH,Sensor & Control Systems Karachi (fictional),LOCAL,2026-12-08,8,30217.82,False,0.2088,0.2088,Low,2.8068
+140,PO-012844-L1,RM-002,Granulated Sugar,Direct materials,MEDIUM,Punjab Refined Sugar Co. (fictional),LOCAL,2026-12-05,5,1320655.27,False,0.2285,0.2285,Low,2.7966
+141,PO-012780-L6,MRO-034,Conductivity Sensor (CIP),MRO spares,HIGH,Sensor & Control Systems Karachi (fictional),LOCAL,2026-12-25,25,9082.14,False,0.2337,0.2337,Low,2.7745
+142,PO-012710-L4,MRO-034,Conductivity Sensor (CIP),MRO spares,HIGH,Sensor & Control Systems Karachi (fictional),LOCAL,2026-12-16,16,9094.53,False,0.2323,0.2323,Low,2.7588
+143,PO-012572-L2,MRO-034,Conductivity Sensor (CIP),MRO spares,HIGH,Sensor & Control Systems Karachi (fictional),LOCAL,2026-12-04,4,9076.14,False,0.2322,0.2322,Low,2.7574
+144,PO-012628-L1,MRO-036,HPLC Column,MRO spares,MEDIUM,"Global Sealing Solutions GmbH (fictional, Germany)",IMPORT,2027-01-01,32,64667.05,True,0.2854,0.2854,Medium,2.7455
+145,PO-012814-L2,MRO-034,Conductivity Sensor (CIP),MRO spares,HIGH,Sensor & Control Systems Karachi (fictional),LOCAL,2026-12-24,24,8907.34,False,0.23,0.23,Low,2.7259
+146,PO-012762-L3,MRO-036,HPLC Column,MRO spares,MEDIUM,"Global Sealing Solutions GmbH (fictional, Germany)",IMPORT,2027-01-05,36,67364.0,False,0.2815,0.2815,Medium,2.7182
+147,PO-012797-L2,MRO-019,Aseptic Valve Diaphragm,MRO spares,HIGH,Sensor & Control Systems Karachi (fictional),LOCAL,2026-12-05,5,20350.44,False,0.2085,0.2085,Low,2.6949
+148,PO-012840-L1,MRO-016,Homogeniser Valve Set,MRO spares,HIGH,Pneumatic & Hydraulic House (fictional),LOCAL,2026-12-21,21,35708.91,False,0.1959,0.1959,Low,2.6762
+149,PO-012650-L1,RM-007,Beta-Carotene Colour,Direct materials,MEDIUM,ColorBio Singapore Pte (fictional),IMPORT,2026-12-14,14,36175.24,True,0.2893,0.2893,Medium,2.6379
+150,PO-012556-L1,RM-007,Beta-Carotene Colour,Direct materials,MEDIUM,ColorBio Singapore Pte (fictional),IMPORT,2026-12-05,5,36175.24,True,0.2893,0.2893,Medium,2.6374
+151,PO-012805-L5,SV-001,OEM Preventive Maintenance Visit (filler),Services,CRITICAL,Tetra Pak Pakistan Ltd,LOCAL,2026-12-02,2,187545.66,False,0.1237,0.1237,Low,2.6097
+152,PO-012781-L5,MRO-019,Aseptic Valve Diaphragm,MRO spares,HIGH,Pneumatic & Hydraulic House (fictional),LOCAL,2026-12-03,3,30915.26,True,0.1928,0.1928,Low,2.5972
+153,PO-012627-L8,MRO-036,HPLC Column,MRO spares,MEDIUM,"Global Sealing Solutions GmbH (fictional, Germany)",IMPORT,2026-12-29,29,33673.76,True,0.2856,0.2856,Medium,2.5857
+154,PO-012850-L1,MRO-015,PT100 Temperature Probe,MRO spares,HIGH,Pneumatic & Hydraulic House (fictional),LOCAL,2026-12-09,9,18233.43,False,0.2013,0.2013,Low,2.5732
+155,PO-012391-L4,MRO-036,HPLC Column,MRO spares,MEDIUM,"Global Sealing Solutions GmbH (fictional, Germany)",IMPORT,2026-12-01,1,35551.64,True,0.2803,0.2803,Medium,2.5508
+156,PO-012794-L1,MRO-018,Sterile Air Filter,MRO spares,HIGH,Lahore Industrial Spares (fictional),LOCAL,2026-12-03,3,12195.8,False,0.2065,0.2065,Low,2.5311
+157,PO-012490-L2,MRO-025,Vision Camera Light Unit,MRO spares,MEDIUM,"Global Sealing Solutions GmbH (fictional, Germany)",IMPORT,2026-12-13,13,24856.96,True,0.2875,0.2875,Medium,2.527
+158,PO-012414-L2,MRO-006,Agitator Shaft Seal,MRO spares,MEDIUM,"Global Sealing Solutions GmbH (fictional, Germany)",IMPORT,2026-12-09,9,26369.26,True,0.2829,0.2829,Medium,2.5011
+159,PO-012595-L1,MRO-027,Shrink Tunnel Heating Element,MRO spares,MEDIUM,"Global Sealing Solutions GmbH (fictional, Germany)",IMPORT,2026-12-09,9,38753.12,True,0.2701,0.2701,Medium,2.4786
+160,PO-012797-L1,MRO-015,PT100 Temperature Probe,MRO spares,HIGH,Sensor & Control Systems Karachi (fictional),LOCAL,2026-12-04,4,9862.84,True,0.2067,0.2067,Low,2.4769
+161,PO-012571-L2,MRO-006,Agitator Shaft Seal,MRO spares,MEDIUM,"Global Sealing Solutions GmbH (fictional, Germany)",IMPORT,2026-12-13,13,17261.51,True,0.2912,0.2912,Medium,2.4675
+162,PO-012627-L3,MRO-006,Agitator Shaft Seal,MRO spares,MEDIUM,"Global Sealing Solutions GmbH (fictional, Germany)",IMPORT,2027-01-03,34,17527.25,True,0.2907,0.2907,Medium,2.4672
+163,PO-012566-L1,MRO-009,Servo Drive Belt (filler),MRO spares,HIGH,Tetra Pak Pakistan Ltd,LOCAL,2026-12-08,8,11172.07,False,0.2019,0.2019,Low,2.4514
+164,PO-012653-L4,MRO-021,Straw Cutting Blade,MRO spares,MEDIUM,"Global Sealing Solutions GmbH (fictional, Germany)",IMPORT,2026-12-18,18,29963.6,True,0.273,0.273,Medium,2.4445
+165,PO-012560-L2,MRO-006,Agitator Shaft Seal,MRO spares,MEDIUM,"Global Sealing Solutions GmbH (fictional, Germany)",IMPORT,2026-12-19,19,18475.85,True,0.2858,0.2858,Medium,2.4391
+166,PO-012560-L6,MRO-031,Palletiser Drive Chain,MRO spares,MEDIUM,"Global Sealing Solutions GmbH (fictional, Germany)",IMPORT,2026-12-06,6,21992.4,True,0.2794,0.2794,Medium,2.4268
+167,PO-012722-L2,MRO-020,Straw Gripper Set,MRO spares,MEDIUM,"Global Sealing Solutions GmbH (fictional, Germany)",IMPORT,2026-12-24,24,31864.18,False,0.2663,0.2663,Medium,2.3981
+168,PO-012560-L4,MRO-012,Tank Gasket Set (blending),MRO spares,MEDIUM,"Global Sealing Solutions GmbH (fictional, Germany)",IMPORT,2026-12-09,9,22220.11,True,0.275,0.275,Medium,2.3904
+169,PO-012376-L1,MRO-006,Agitator Shaft Seal,MRO spares,MEDIUM,"Global Sealing Solutions GmbH (fictional, Germany)",IMPORT,2026-12-01,1,16920.67,True,0.2827,0.2827,Medium,2.3904
+170,PO-012825-L1,MRO-027,Shrink Tunnel Heating Element,MRO spares,MEDIUM,"Global Sealing Solutions GmbH (fictional, Germany)",IMPORT,2026-12-26,26,20914.48,True,0.2745,0.2745,Medium,2.3715
+171,PO-012587-L1,MRO-020,Straw Gripper Set,MRO spares,MEDIUM,"Global Sealing Solutions GmbH (fictional, Germany)",IMPORT,2026-12-04,4,32433.75,True,0.2621,0.2621,Medium,2.3645
+172,PO-012813-L3,MRO-038,Load Cell (weigh system),MRO spares,MEDIUM,"Global Sealing Solutions GmbH (fictional, Germany)",IMPORT,2026-12-24,24,20520.58,False,0.2738,0.2738,Medium,2.3614
+173,PO-012610-L4,MRO-012,Tank Gasket Set (blending),MRO spares,MEDIUM,"Global Sealing Solutions GmbH (fictional, Germany)",IMPORT,2026-12-10,10,19044.91,True,0.2752,0.2752,Medium,2.3554
+174,PO-012533-L3,MRO-012,Tank Gasket Set (blending),MRO spares,MEDIUM,"Global Sealing Solutions GmbH (fictional, Germany)",IMPORT,2026-11-30,0,20369.99,True,0.271,0.271,Medium,2.3354
+175,PO-012776-L6,MRO-019,Aseptic Valve Diaphragm,MRO spares,HIGH,Lahore Industrial Spares (fictional),LOCAL,2026-12-03,3,13189.87,False,0.1884,0.1884,Low,2.3292
+176,PO-012780-L3,MRO-015,PT100 Temperature Probe,MRO spares,HIGH,Sensor & Control Systems Karachi (fictional),LOCAL,2026-12-03,3,4902.36,False,0.2101,0.2101,Low,2.3265
+177,PO-012692-L5,MRO-021,Straw Cutting Blade,MRO spares,MEDIUM,"Global Sealing Solutions GmbH (fictional, Germany)",IMPORT,2026-12-19,19,16384.58,True,0.2747,0.2747,Medium,2.3158
+178,PO-012778-L4,MRO-012,Tank Gasket Set (blending),MRO spares,MEDIUM,"Global Sealing Solutions GmbH (fictional, Germany)",IMPORT,2026-12-21,21,18236.9,True,0.2717,0.2717,Medium,2.3153
+179,PO-012653-L3,MRO-021,Straw Cutting Blade,MRO spares,MEDIUM,"Global Sealing Solutions GmbH (fictional, Germany)",IMPORT,2026-12-13,13,17118.24,True,0.273,0.273,Medium,2.3113
+180,PO-012548-L2,MRO-028,Shrink Tunnel Belt,MRO spares,MEDIUM,"Global Sealing Solutions GmbH (fictional, Germany)",IMPORT,2026-12-01,1,12680.0,True,0.2766,0.2766,Medium,2.2702
+181,PO-012826-L1,MRO-015,PT100 Temperature Probe,MRO spares,HIGH,Sensor & Control Systems Karachi (fictional),LOCAL,2026-12-06,6,9908.57,False,0.1888,0.1888,Low,2.2639
+182,PO-012824-L1,MRO-033,CIP Pump Seal,MRO spares,HIGH,Lahore Industrial Spares (fictional),LOCAL,2026-12-06,6,10905.93,False,0.1857,0.1857,Low,2.2493
+183,PO-012810-L2,IC-001,Hydrogen Peroxide 35% (package sterilant),Indirect / MRO consumables,HIGH,Punjab Industrial Chemicals (fictional),LOCAL,2026-12-04,4,24502.28,False,0.1706,0.1706,Low,2.2468
+184,PO-012810-L1,IC-001,Hydrogen Peroxide 35% (package sterilant),Indirect / MRO consumables,HIGH,Punjab Industrial Chemicals (fictional),LOCAL,2026-12-05,5,21747.0,False,0.17,0.17,Low,2.2121
+185,PO-012778-L3,MRO-006,Agitator Shaft Seal,MRO spares,MEDIUM,"Global Sealing Solutions GmbH (fictional, Germany)",IMPORT,2027-01-15,46,8919.12,False,0.2785,0.2785,Medium,2.2003
+186,PO-012750-L1,MRO-014,Steam Trap,MRO spares,MEDIUM,"Global Sealing Solutions GmbH (fictional, Germany)",IMPORT,2026-12-21,21,20100.09,False,0.2497,0.2497,Low,2.1488
+187,PO-012792-L1,IC-001,Hydrogen Peroxide 35% (package sterilant),Indirect / MRO consumables,HIGH,Punjab Industrial Chemicals (fictional),LOCAL,2026-12-03,3,12201.94,False,0.1713,0.1713,Low,2.0996
+188,PO-012787-L1,IC-001,Hydrogen Peroxide 35% (package sterilant),Indirect / MRO consumables,HIGH,Tetra Pak Pakistan Ltd,LOCAL,2026-12-05,5,12648.35,False,0.1697,0.1697,Low,2.0878
+189,PO-012763-L1,MRO-025,Vision Camera Light Unit,MRO spares,MEDIUM,Sensor & Control Systems Karachi (fictional),LOCAL,2026-12-22,22,28096.72,False,0.2307,0.2307,Low,2.0526
+190,PO-012588-L1,MRO-006,Agitator Shaft Seal,MRO spares,MEDIUM,Sensor & Control Systems Karachi (fictional),LOCAL,2026-12-08,8,21685.78,False,0.2357,0.2357,Low,2.0443
+191,PO-012691-L2,MRO-025,Vision Camera Light Unit,MRO spares,MEDIUM,Lahore Industrial Spares (fictional),LOCAL,2026-12-10,10,18817.39,False,0.2182,0.2182,Low,1.8653
+192,PO-012848-L4,MRO-025,Vision Camera Light Unit,MRO spares,MEDIUM,Lahore Industrial Spares (fictional),LOCAL,2026-12-21,21,19549.13,False,0.2151,0.2151,Low,1.8457
+193,PO-012780-L5,MRO-026,Vision Lens,MRO spares,MEDIUM,Sensor & Control Systems Karachi (fictional),LOCAL,2026-12-26,26,13372.59,False,0.2217,0.2217,Low,1.8297
+194,PO-012839-L1,MRO-038,Load Cell (weigh system),MRO spares,MEDIUM,Pneumatic & Hydraulic House (fictional),LOCAL,2026-12-06,6,33798.22,False,0.2019,0.2019,Low,1.8283
+195,PO-012851-L2,SV-004,Customs Clearing & Freight Forwarding,Services,HIGH,SeaLink Clearing & Forwarding (fictional),LOCAL,2026-12-06,6,30608.41,False,0.1342,0.1342,Low,1.8056
+196,PO-012851-L1,SV-004,Customs Clearing & Freight Forwarding,Services,HIGH,SeaLink Clearing & Forwarding (fictional),LOCAL,2026-12-05,5,30608.41,False,0.1337,0.1337,Low,1.7997
+197,PO-012780-L2,MRO-013,Level Sensor,MRO spares,MEDIUM,Sensor & Control Systems Karachi (fictional),LOCAL,2026-12-05,5,16178.72,False,0.2114,0.2114,Low,1.7794
+198,PO-012816-L2,MRO-038,Load Cell (weigh system),MRO spares,MEDIUM,Pneumatic & Hydraulic House (fictional),LOCAL,2026-12-06,6,23410.27,False,0.2033,0.2033,Low,1.7767
+199,PO-012780-L4,MRO-025,Vision Camera Light Unit,MRO spares,MEDIUM,Sensor & Control Systems Karachi (fictional),LOCAL,2026-12-20,20,9754.16,False,0.2218,0.2218,Low,1.7694
+200,PO-012818-L1,SV-004,Customs Clearing & Freight Forwarding,Services,HIGH,SeaLink Clearing & Forwarding (fictional),LOCAL,2026-12-03,3,18313.45,False,0.1361,0.1361,Low,1.7407
+201,PO-012829-L1,SV-004,Customs Clearing & Freight Forwarding,Services,HIGH,SeaLink Clearing & Forwarding (fictional),LOCAL,2026-12-02,2,18814.82,False,0.1357,0.1357,Low,1.74
+202,PO-012781-L8,MRO-028,Shrink Tunnel Belt,MRO spares,MEDIUM,Pneumatic & Hydraulic House (fictional),LOCAL,2026-12-04,4,15703.72,False,0.2073,0.2073,Low,1.7395
+203,PO-012827-L2,MRO-028,Shrink Tunnel Belt,MRO spares,MEDIUM,Pneumatic & Hydraulic House (fictional),LOCAL,2026-12-07,7,15512.19,False,0.2073,0.2073,Low,1.7376
+204,PO-012761-L2,MRO-028,Shrink Tunnel Belt,MRO spares,MEDIUM,Lahore Industrial Spares (fictional),LOCAL,2026-12-02,2,15403.19,True,0.2057,0.2057,Low,1.723
+205,PO-012783-L3,SV-004,Customs Clearing & Freight Forwarding,Services,HIGH,SeaLink Clearing & Forwarding (fictional),LOCAL,2026-12-01,1,15304.2,False,0.137,0.137,Low,1.7203
+206,PO-012827-L1,MRO-021,Straw Cutting Blade,MRO spares,MEDIUM,Pneumatic & Hydraulic House (fictional),LOCAL,2026-12-06,6,16725.13,False,0.202,0.202,Low,1.7059
+207,PO-012816-L1,MRO-013,Level Sensor,MRO spares,MEDIUM,Pneumatic & Hydraulic House (fictional),LOCAL,2026-12-04,4,15811.8,False,0.2007,0.2007,Low,1.6855
+208,PO-012781-L3,MRO-013,Level Sensor,MRO spares,MEDIUM,Pneumatic & Hydraulic House (fictional),LOCAL,2026-12-03,3,15983.2,False,0.1999,0.1999,Low,1.6809
+209,PO-012781-L2,MRO-008,Pneumatic Cylinder (filler),MRO spares,MEDIUM,Pneumatic & Hydraulic House (fictional),LOCAL,2026-12-03,3,18728.04,True,0.193,0.193,Low,1.6488
+210,PO-012812-L1,MRO-013,Level Sensor,MRO spares,MEDIUM,Lahore Industrial Spares (fictional),LOCAL,2026-12-06,6,15190.42,False,0.197,0.197,Low,1.6473
+211,PO-012823-L1,IC-006,Lab Reagent & Media Kit,Indirect / MRO consumables,MEDIUM,LabCentral Instruments (fictional),LOCAL,2026-12-05,5,14484.54,False,0.1964,0.1964,Low,1.6345
+212,PO-012748-L1,IC-008,Inkjet Ink & Make-up Fluid,Indirect / MRO consumables,MEDIUM,Lahore Industrial Spares (fictional),LOCAL,2026-12-13,13,21851.13,False,0.1812,0.1812,Low,1.5724
+213,PO-012781-L6,MRO-020,Straw Gripper Set,MRO spares,MEDIUM,Pneumatic & Hydraulic House (fictional),LOCAL,2026-12-04,4,11914.9,False,0.1925,0.1925,Low,1.5696
+214,PO-012674-L2,IC-008,Inkjet Ink & Make-up Fluid,Indirect / MRO consumables,MEDIUM,LabCentral Instruments (fictional),LOCAL,2026-12-11,11,11077.25,False,0.1936,0.1936,Low,1.5661
+215,PO-012761-L3,MRO-031,Palletiser Drive Chain,MRO spares,MEDIUM,Lahore Industrial Spares (fictional),LOCAL,2026-12-02,2,6598.96,True,0.2037,0.2037,Low,1.5564
+216,PO-012798-L1,MRO-028,Shrink Tunnel Belt,MRO spares,MEDIUM,Pneumatic & Hydraulic House (fictional),LOCAL,2026-12-04,4,7725.03,True,0.2002,0.2002,Low,1.5564
+217,PO-012777-L1,MRO-031,Palletiser Drive Chain,MRO spares,MEDIUM,Lahore Industrial Spares (fictional),LOCAL,2026-12-04,4,6608.57,False,0.2024,0.2024,Low,1.5464
+218,PO-012776-L3,MRO-012,Tank Gasket Set (blending),MRO spares,MEDIUM,Lahore Industrial Spares (fictional),LOCAL,2026-12-02,2,7996.04,True,0.1967,0.1967,Low,1.5356
+219,PO-012608-L1,IC-008,Inkjet Ink & Make-up Fluid,Indirect / MRO consumables,MEDIUM,Lahore Industrial Spares (fictional),LOCAL,2026-12-03,3,10925.57,False,0.1845,0.1845,Low,1.4903
+220,PO-012675-L2,IC-008,Inkjet Ink & Make-up Fluid,Indirect / MRO consumables,MEDIUM,Lahore Industrial Spares (fictional),LOCAL,2026-12-10,10,10925.57,False,0.1843,0.1843,Low,1.4884
+221,PO-012835-L1,IC-008,Inkjet Ink & Make-up Fluid,Indirect / MRO consumables,MEDIUM,Lahore Industrial Spares (fictional),LOCAL,2027-01-02,33,6895.4,False,0.1936,0.1936,Low,1.4864
+222,PO-012812-L2,MRO-020,Straw Gripper Set,MRO spares,MEDIUM,Lahore Industrial Spares (fictional),LOCAL,2026-12-05,5,7836.76,False,0.1895,0.1895,Low,1.4762
+223,PO-012795-L1,MRO-020,Straw Gripper Set,MRO spares,MEDIUM,Lahore Industrial Spares (fictional),LOCAL,2026-12-06,6,13986.47,False,0.1728,0.1728,Low,1.433
+224,PO-012834-L2,IC-005,Peracetic Sanitiser,Indirect / MRO consumables,MEDIUM,Punjab Industrial Chemicals (fictional),LOCAL,2026-12-08,8,16509.39,False,0.1696,0.1696,Low,1.4307
+225,PO-012570-L1,IC-008,Inkjet Ink & Make-up Fluid,Indirect / MRO consumables,MEDIUM,Lahore Industrial Spares (fictional),LOCAL,2026-12-03,3,5462.78,True,0.1894,0.1894,Low,1.4158
+226,PO-012848-L1,IC-008,Inkjet Ink & Make-up Fluid,Indirect / MRO consumables,MEDIUM,Lahore Industrial Spares (fictional),LOCAL,2026-12-21,21,6503.66,False,0.1837,0.1837,Low,1.4006
+227,PO-012846-L1,IC-002,Caustic Soda 50% (CIP),Indirect / MRO consumables,MEDIUM,Punjab Industrial Chemicals (fictional),LOCAL,2026-12-10,10,18766.12,False,0.1627,0.1627,Low,1.3907
+228,PO-012846-L2,IC-002,Caustic Soda 50% (CIP),Indirect / MRO consumables,MEDIUM,Punjab Industrial Chemicals (fictional),LOCAL,2026-12-06,6,21058.97,False,0.1607,0.1607,Low,1.3894
+229,PO-012834-L1,IC-004,Nitric Acid 60% (CIP acid),Indirect / MRO consumables,MEDIUM,Punjab Industrial Chemicals (fictional),LOCAL,2026-12-07,7,17772.26,False,0.1567,0.1567,Low,1.332
+230,PO-012628-L2,MRO-039,Bearing & Fastener Assortment,MRO spares,LOW,"Global Sealing Solutions GmbH (fictional, Germany)",IMPORT,2026-12-11,11,44330.29,True,0.2859,0.2859,Medium,1.3284
+231,PO-012560-L3,MRO-011,Multimedia Filter Media,MRO spares,LOW,"Global Sealing Solutions GmbH (fictional, Germany)",IMPORT,2026-12-10,10,68845.41,True,0.2739,0.2739,Medium,1.3249
+232,PO-012733-L3,IC-005,Peracetic Sanitiser,Indirect / MRO consumables,MEDIUM,Punjab Industrial Chemicals (fictional),LOCAL,2026-12-02,2,5836.65,True,0.1744,0.1744,Low,1.3136
+233,PO-012813-L1,MRO-011,Multimedia Filter Media,MRO spares,LOW,"Global Sealing Solutions GmbH (fictional, Germany)",IMPORT,2026-12-26,26,57078.87,False,0.2743,0.2743,Medium,1.3048
+234,PO-012849-L1,MRO-011,Multimedia Filter Media,MRO spares,LOW,"Global Sealing Solutions GmbH (fictional, Germany)",IMPORT,2026-12-27,27,58032.66,True,0.2728,0.2728,Medium,1.2997
+235,PO-012792-L2,IC-004,Nitric Acid 60% (CIP acid),Indirect / MRO consumables,MEDIUM,Punjab Industrial Chemicals (fictional),LOCAL,2026-12-03,3,9799.09,False,0.1578,0.1578,Low,1.2595
+236,PO-012810-L3,IC-002,Caustic Soda 50% (CIP),Indirect / MRO consumables,MEDIUM,Punjab Industrial Chemicals (fictional),LOCAL,2026-12-04,4,5961.42,False,0.1662,0.1662,Low,1.2547
+237,PO-012830-L1,SV-008,Halal / Food-safety Certification Audit,Services,MEDIUM,Halal Assure Consultants (fictional),LOCAL,2026-12-03,3,67927.71,False,0.1298,0.1298,Low,1.2539
+238,PO-012737-L1,MRO-011,Multimedia Filter Media,MRO spares,LOW,"Global Sealing Solutions GmbH (fictional, Germany)",IMPORT,2026-12-17,17,118656.87,True,0.2459,0.2459,Low,1.2476
+239,PO-012845-L1,PK-003,Shipper Carton 27-pk,Packaging,LOW,Karachi Board Mills Packaging (fictional),LOCAL,2026-12-05,5,988988.53,False,0.207,0.207,Low,1.2412
+240,PO-012533-L6,MRO-040,Hose & Clamp Assortment,MRO spares,LOW,"Global Sealing Solutions GmbH (fictional, Germany)",IMPORT,2026-12-03,3,35589.07,True,0.2711,0.2711,Medium,1.2338
+241,PO-012813-L4,MRO-039,Bearing & Fastener Assortment,MRO spares,LOW,"Global Sealing Solutions GmbH (fictional, Germany)",IMPORT,2026-12-27,27,14251.52,False,0.2953,0.2953,Medium,1.2267
+242,PO-012677-L3,MRO-024,Inkjet Filter Kit,MRO spares,LOW,"Global Sealing Solutions GmbH (fictional, Germany)",IMPORT,2026-12-09,9,19159.22,True,0.2859,0.2859,Medium,1.2245
+243,PO-012610-L6,MRO-040,Hose & Clamp Assortment,MRO spares,LOW,"Global Sealing Solutions GmbH (fictional, Germany)",IMPORT,2026-12-15,15,25225.65,True,0.2769,0.2769,Medium,1.2189
+244,PO-012810-L4,IC-004,Nitric Acid 60% (CIP acid),Indirect / MRO consumables,MEDIUM,Punjab Industrial Chemicals (fictional),LOCAL,2026-12-05,5,5721.21,False,0.1614,0.1614,Low,1.2132
+245,PO-012749-L3,MRO-032,Proximity Sensor,MRO spares,LOW,"Global Sealing Solutions GmbH (fictional, Germany)",IMPORT,2026-12-24,24,19309.43,True,0.2817,0.2817,Medium,1.2074
+246,PO-012833-L1,PK-003,Shipper Carton 27-pk,Packaging,LOW,Karachi Board Mills Packaging (fictional),LOCAL,2026-12-03,3,822953.79,False,0.204,0.204,Low,1.2067
+247,PO-012775-L1,PK-003,Shipper Carton 27-pk,Packaging,LOW,Karachi Board Mills Packaging (fictional),LOCAL,2026-12-01,1,608985.8,False,0.2084,0.2084,Low,1.2055
+248,PO-012610-L5,MRO-032,Proximity Sensor,MRO spares,LOW,"Global Sealing Solutions GmbH (fictional, Germany)",IMPORT,2026-12-10,10,16828.48,True,0.2815,0.2815,Medium,1.1897
+249,PO-012796-L1,MRO-029,Glue Unit Nozzle,MRO spares,LOW,"Global Sealing Solutions GmbH (fictional, Germany)",IMPORT,2026-12-20,20,20124.29,True,0.2746,0.2746,Medium,1.182
+250,PO-012490-L3,MRO-032,Proximity Sensor,MRO spares,LOW,"Global Sealing Solutions GmbH (fictional, Germany)",IMPORT,2026-12-03,3,14752.51,True,0.2826,0.2826,Medium,1.1783
+251,PO-012692-L7,MRO-029,Glue Unit Nozzle,MRO spares,LOW,"Global Sealing Solutions GmbH (fictional, Germany)",IMPORT,2026-12-17,17,16135.08,True,0.28,0.28,Medium,1.1781
+252,PO-012692-L6,MRO-022,Hot-melt Adhesive,MRO spares,LOW,"Global Sealing Solutions GmbH (fictional, Germany)",IMPORT,2026-12-15,15,27164.92,True,0.2653,0.2653,Medium,1.1765
+253,PO-012813-L2,MRO-032,Proximity Sensor,MRO spares,LOW,"Global Sealing Solutions GmbH (fictional, Germany)",IMPORT,2026-12-25,25,14514.14,True,0.2802,0.2802,Medium,1.1663
+254,PO-012627-L7,MRO-029,Glue Unit Nozzle,MRO spares,LOW,"Global Sealing Solutions GmbH (fictional, Germany)",IMPORT,2026-12-05,5,16119.3,True,0.2767,0.2767,Medium,1.1642
+255,PO-012836-L3,MRO-040,Hose & Clamp Assortment,MRO spares,LOW,"Global Sealing Solutions GmbH (fictional, Germany)",IMPORT,2026-12-30,30,16830.82,True,0.2752,0.2752,Medium,1.1631
+256,PO-012587-L2,MRO-022,Hot-melt Adhesive,MRO spares,LOW,"Global Sealing Solutions GmbH (fictional, Germany)",IMPORT,2026-12-06,6,25458.62,True,0.2638,0.2638,Medium,1.1623
+257,PO-012800-L2,SV-003,External Lab Testing (micro / heavy metals),Services,MEDIUM,Pak Testing Laboratories (fictional),LOCAL,2026-12-02,2,39737.59,False,0.1256,0.1256,Low,1.1557
+258,PO-012817-L2,SV-003,External Lab Testing (micro / heavy metals),Services,MEDIUM,Pak Testing Laboratories (fictional),LOCAL,2026-12-03,3,33446.14,False,0.1275,0.1275,Low,1.1533
+259,PO-012750-L2,MRO-024,Inkjet Filter Kit,MRO spares,LOW,"Global Sealing Solutions GmbH (fictional, Germany)",IMPORT,2026-12-20,20,18452.56,True,0.2701,0.2701,Medium,1.1524
+260,PO-012828-L1,SV-002,Calibration & Metrology Service,Services,MEDIUM,CalibrTech Services (fictional),LOCAL,2026-12-02,2,25939.67,False,0.1302,0.1302,Low,1.1494
+261,PO-012841-L3,SV-005,Inbound Local Trucking,Services,MEDIUM,Highway Carriers (fictional),LOCAL,2026-12-04,4,31627.22,False,0.1266,0.1266,Low,1.139
+262,PO-012709-L1,MRO-039,Bearing & Fastener Assortment,MRO spares,LOW,"Global Sealing Solutions GmbH (fictional, Germany)",IMPORT,2026-12-16,16,16287.3,True,0.2688,0.2688,Medium,1.132
+263,PO-012843-L1,PK-003,Shipper Carton 27-pk,Packaging,LOW,Gujranwala Corrugators (fictional),LOCAL,2026-12-05,5,1134105.78,False,0.1867,0.1867,Low,1.1301
+264,PO-012841-L2,SV-005,Inbound Local Trucking,Services,MEDIUM,Highway Carriers (fictional),LOCAL,2026-12-04,4,26194.46,False,0.1267,0.1267,Low,1.1196
+265,PO-012843-L2,PK-003,Shipper Carton 27-pk,Packaging,LOW,Gujranwala Corrugators (fictional),LOCAL,2026-12-04,4,927904.73,False,0.1864,0.1864,Low,1.1122
+266,PO-012736-L1,MRO-022,Hot-melt Adhesive,MRO spares,LOW,"Global Sealing Solutions GmbH (fictional, Germany)",IMPORT,2026-12-15,15,14630.21,True,0.2648,0.2648,Medium,1.1028
+267,PO-012779-L1,MRO-022,Hot-melt Adhesive,MRO spares,LOW,"Global Sealing Solutions GmbH (fictional, Germany)",IMPORT,2026-12-21,21,35098.22,True,0.2423,0.2423,Low,1.1012
+268,PO-012808-L1,PK-004,PE Shrink Film,Packaging,LOW,Lahore PE Films (fictional),LOCAL,2026-12-04,4,380157.74,False,0.1972,0.1972,Low,1.1002
+269,PO-012858-L1,PK-004,PE Shrink Film,Packaging,LOW,Lahore PE Films (fictional),LOCAL,2026-12-07,7,380157.74,False,0.194,0.194,Low,1.0824
+270,PO-012832-L1,PK-002,Polypropylene Straw,Packaging,LOW,Lahore Straw Industries (fictional),LOCAL,2026-12-14,14,156476.01,False,0.2078,0.2078,Low,1.0793
+271,PO-012857-L1,PK-003,Shipper Carton 27-pk,Packaging,LOW,Gujranwala Corrugators (fictional),LOCAL,2026-12-07,7,446768.94,False,0.1908,0.1908,Low,1.0782
+272,PO-012809-L1,PK-002,Polypropylene Straw,Packaging,LOW,Faisalabad Polymer Straws (fictional),LOCAL,2026-12-11,11,185737.4,False,0.2043,0.2043,Low,1.0763
+273,PO-012771-L1,PK-002,Polypropylene Straw,Packaging,LOW,Lahore Straw Industries (fictional),LOCAL,2026-12-11,11,121703.57,False,0.2084,0.2084,Low,1.0599
+274,PO-012732-L1,PK-002,Polypropylene Straw,Packaging,LOW,Faisalabad Polymer Straws (fictional),LOCAL,2026-12-06,6,135081.75,False,0.2059,0.2059,Low,1.0565
+275,PO-012704-L1,PK-002,Polypropylene Straw,Packaging,LOW,Lahore Straw Industries (fictional),LOCAL,2026-12-01,1,139089.79,True,0.2042,0.2042,Low,1.0503
+276,PO-012860-L1,PK-002,Polypropylene Straw,Packaging,LOW,Faisalabad Polymer Straws (fictional),LOCAL,2026-12-14,14,118196.53,False,0.2066,0.2066,Low,1.0482
+277,PO-012842-L2,PK-002,Polypropylene Straw,Packaging,LOW,Lahore Straw Industries (fictional),LOCAL,2026-12-11,11,104650.22,False,0.2077,0.2077,Low,1.0424
+278,PO-012841-L1,SV-005,Inbound Local Trucking,Services,MEDIUM,Highway Carriers (fictional),LOCAL,2026-12-03,3,10542.41,False,0.1294,0.1294,Low,1.0413
+279,PO-012807-L1,PK-002,Polypropylene Straw,Packaging,LOW,Lahore Straw Industries (fictional),LOCAL,2026-12-10,10,104317.34,False,0.2064,0.2064,Low,1.0358
+280,PO-012856-L1,PK-002,Polypropylene Straw,Packaging,LOW,Lahore Straw Industries (fictional),LOCAL,2026-12-12,12,109131.06,False,0.205,0.205,Low,1.0327
+281,PO-012765-L1,MRO-011,Multimedia Filter Media,MRO spares,LOW,Pneumatic & Hydraulic House (fictional),LOCAL,2026-12-01,1,131529.68,True,0.1998,0.1998,Low,1.0226
+282,PO-012789-L1,PK-002,Polypropylene Straw,Packaging,LOW,Lahore Straw Industries (fictional),LOCAL,2026-12-09,9,86931.12,False,0.2068,0.2068,Low,1.0213
+283,PO-012842-L1,PK-002,Polypropylene Straw,Packaging,LOW,Lahore Straw Industries (fictional),LOCAL,2026-12-11,11,86931.12,False,0.205,0.205,Low,1.0123
+284,PO-012860-L2,PK-002,Polypropylene Straw,Packaging,LOW,Faisalabad Polymer Straws (fictional),LOCAL,2026-12-11,11,84426.09,False,0.205,0.205,Low,1.01
+285,PO-012837-L1,MRO-024,Inkjet Filter Kit,MRO spares,LOW,Sensor & Control Systems Karachi (fictional),LOCAL,2026-12-05,5,16894.39,False,0.2293,0.2293,Low,0.9693
+286,PO-012803-L1,LG-001,Pallet (reusable plastic/wooden),Logistics packaging,LOW,Pallet Pak Pakistan (fictional),LOCAL,2026-12-02,2,81924.97,False,0.189,0.189,Low,0.9285
+287,PO-012765-L2,MRO-040,Hose & Clamp Assortment,MRO spares,LOW,Pneumatic & Hydraulic House (fictional),LOCAL,2026-11-30,0,39010.88,True,0.1985,0.1985,Low,0.9112
+288,PO-012852-L1,LG-001,Pallet (reusable plastic/wooden),Logistics packaging,LOW,Pallet Pak Pakistan (fictional),LOCAL,2026-12-04,4,58517.83,False,0.1883,0.1883,Low,0.8977
+289,PO-012815-L1,MRO-032,Proximity Sensor,MRO spares,LOW,Sensor & Control Systems Karachi (fictional),LOCAL,2026-12-05,5,32546.28,False,0.1973,0.1973,Low,0.8904
+290,PO-012776-L7,MRO-024,Inkjet Filter Kit,MRO spares,LOW,Lahore Industrial Spares (fictional),LOCAL,2026-12-04,4,12652.29,False,0.2093,0.2093,Low,0.8586
+291,PO-012763-L2,MRO-032,Proximity Sensor,MRO spares,LOW,Sensor & Control Systems Karachi (fictional),LOCAL,2026-12-01,1,11070.49,True,0.2116,0.2116,Low,0.8559
+292,PO-012848-L3,MRO-024,Inkjet Filter Kit,MRO spares,LOW,Lahore Industrial Spares (fictional),LOCAL,2026-12-06,6,12573.35,False,0.205,0.205,Low,0.8404
+293,PO-012837-L2,MRO-032,Proximity Sensor,MRO spares,LOW,Sensor & Control Systems Karachi (fictional),LOCAL,2026-12-07,7,7751.15,False,0.2159,0.2159,Low,0.8396
+294,PO-012848-L2,MRO-022,Hot-melt Adhesive,MRO spares,LOW,Lahore Industrial Spares (fictional),LOCAL,2026-12-08,8,19439.32,False,0.1955,0.1955,Low,0.8383
+295,PO-012846-L3,IC-003,Food-grade Lubricant H1,Indirect / MRO consumables,LOW,Punjab Industrial Chemicals (fictional),LOCAL,2026-12-07,7,19714.32,False,0.194,0.194,Low,0.8333
+296,PO-012776-L1,IC-003,Food-grade Lubricant H1,Indirect / MRO consumables,LOW,Lahore Industrial Spares (fictional),LOCAL,2026-12-04,4,13236.79,False,0.2013,0.2013,Low,0.8296
+297,PO-012853-L1,LG-002,Stretch Film,Logistics packaging,LOW,WrapTech Packaging (fictional),LOCAL,2026-12-05,5,23525.64,False,0.188,0.188,Low,0.8219
+298,PO-012847-L1,IC-007,PPE & Hygiene Kit,Indirect / MRO consumables,LOW,Hygiene & Safety Traders (fictional),LOCAL,2026-12-09,9,17904.63,False,0.1914,0.1914,Low,0.8141
+299,PO-012850-L2,MRO-040,Hose & Clamp Assortment,MRO spares,LOW,Pneumatic & Hydraulic House (fictional),LOCAL,2026-12-07,7,12677.22,False,0.1972,0.1972,Low,0.8093
+300,PO-012838-L1,MRO-032,Proximity Sensor,MRO spares,LOW,Sensor & Control Systems Karachi (fictional),LOCAL,2026-12-05,5,13127.08,False,0.1942,0.1942,Low,0.7997
+301,PO-012776-L8,MRO-029,Glue Unit Nozzle,MRO spares,LOW,Lahore Industrial Spares (fictional),LOCAL,2026-12-03,3,9338.5,False,0.2004,0.2004,Low,0.7958
+302,PO-012804-L1,LG-005,Corner Boards,Logistics packaging,LOW,WrapTech Packaging (fictional),LOCAL,2026-12-02,2,16736.21,True,0.1802,0.1802,Low,0.7612
+303,PO-012793-L1,IC-007,PPE & Hygiene Kit,Indirect / MRO consumables,LOW,Hygiene & Safety Traders (fictional),LOCAL,2026-12-06,6,7161.85,False,0.197,0.197,Low,0.7594
+304,PO-012847-L2,SV-007,Pest Control & Hygiene Audit,Services,LOW,Hygiene & Safety Traders (fictional),LOCAL,2026-12-04,4,33986.64,False,0.1557,0.1557,Low,0.7056
